@@ -2,7 +2,7 @@
 module.exports = {
 	content: [
 		'./src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-		'./src/components/**/*.{js,ts,jsx,tsx,mdx}',
+		'./src/_components/**/*.{js,ts,jsx,tsx,mdx}',
 		'./src/app/**/*.{js,ts,jsx,tsx,mdx}',
 	],
 	theme: {
@@ -29,6 +29,13 @@ module.exports = {
 					yellow: '#FABF12',
 					lightGrey: '#F1F0EF',
 				},
+			},
+		},
+		container: {
+			center: true,
+			padding: '1.5rem',
+			screens: {
+				xl: '1280px',
 			},
 		},
 	},
