@@ -1,8 +1,9 @@
-import Navbar from '@/_components/navbar'
+import Header from '../components/header'
 import './globals.css'
 import type { Metadata } from 'next'
 import { Kanit } from 'next/font/google'
-import Footer from '@/_components/Footer'
+import Footer from '../components/Footer'
+import { Providers } from './components/providers'
 
 export const metadata: Metadata = {
 	title: 'Tonkit Lab',
@@ -22,10 +23,12 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang='th'>
-			<body className={`${kanitFont.variable} flex min-h-screen flex-col` }>
-				<Navbar />
-				{children}
-				<Footer />
+			<body className={`${kanitFont.variable} flex min-h-screen flex-col`}>
+				<Providers>
+					<Header />
+					{children}
+					<Footer />
+				</Providers>
 			</body>
 		</html>
 	)
