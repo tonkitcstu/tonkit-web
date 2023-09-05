@@ -16,7 +16,6 @@ import { Autoplay, Pagination, Navigation } from 'swiper/modules'
 
 const CurrentResearch = () => {
 	// TODO: fetch data from API
-	// demo data
 	const data = [
 		{
 			title: 'Research Title 1',
@@ -61,7 +60,6 @@ const CurrentResearch = () => {
 			link: '/',
 		},
 	]
-
 	return (
 		<main>
 			<div className='flex justify-between mb-2'>

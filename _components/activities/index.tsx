@@ -2,18 +2,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import React, { useRef, useState } from 'react'
-// Import Swiper React components
+import React from 'react'
+
 import { Swiper, SwiperSlide } from 'swiper/react'
 
-// Import Swiper styles
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 
-import './styles.css'
-
-// import required modules
 import { Autoplay, Pagination, Navigation } from 'swiper/modules'
 
 export default function Activities() {

@@ -1,5 +1,5 @@
 'use client'
-
+import React from 'react'
 import { Link as NextUILink } from '@nextui-org/link'
 import {
 	Navbar,
@@ -12,23 +12,10 @@ import {
 } from '@nextui-org/navbar'
 import Image from 'next/image'
 import { useState } from 'react'
-import TonkitLabLOGO from '../../public/images/tonkit-lab-logo.png'
 
 const Header = () => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-	const menuItems = [
-		'Profile',
-		'Dashboard',
-		'Activity',
-		'Analytics',
-		'System',
-		'Deployments',
-		'My Settings',
-		'Team Settings',
-		'Help & Feedback',
-		'Log Out',
-	]
 	return (
 		<header>
 			<Navbar 
@@ -43,7 +30,7 @@ const Header = () => {
 					/>
 					<NavbarBrand>
 						<NextUILink href='/'>
-							<Image src={TonkitLabLOGO} alt={'Tonkit Lab Logo'} width={120} />
+							<Image src='/tonkit-lab-logo.png' alt={'Tonkit Lab Logo'} width={120} height={0} />
 						</NextUILink>
 					</NavbarBrand>
 				</NavbarContent>
@@ -150,3 +137,4 @@ const Header = () => {
 }
 
 export default Header
+// FIXME: logo image error can't use src='../../public/images/tonkit-lab-logo.png'

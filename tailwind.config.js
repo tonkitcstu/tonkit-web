@@ -6,6 +6,7 @@ module.exports = {
 		'./_components/**/*.{ts,tsx,mdx}',
 		'./(screens)/**/*.{ts,tsx,mdx}',
 		'./app/**/*.{ts,tsx,mdx}',
+		"./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
 	],
 	theme: {
 		extend: {

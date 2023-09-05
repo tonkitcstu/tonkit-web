@@ -1,7 +1,9 @@
-import Activities from '@/components/activities'
-import CurrentResearch from '@/components/current-research'
-import Home from '@/components/home'
-import OurCoollaboration from '@/components/our-collaboration'
+import React from 'react'
+import Home from '../_components/Home'
+import Activities from '../_components/activities'
+import CurrentResearch from '../_components/current-research'
+import OurCoollaboration from '../_components/our-collaboration'
+
 export default function App() {
 	return (
 		<main className='container flex flex-col px-6 xl:max-w-screen-xl'>

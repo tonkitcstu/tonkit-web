@@ -1,4 +1,5 @@
 'use client'
+import React from 'react'
 import { Card, Image } from '@nextui-org/react'
 type CollabCardProps = {
 	image: string

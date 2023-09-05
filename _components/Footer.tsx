@@ -1,3 +1,5 @@
+import React from "react"
+
 const Footer = () => {
 	return (
 		<footer className='bg-[#2F3B97] h-[350px] text-white'>
@@ -11,28 +13,7 @@ const Footer = () => {
 							ประเทศไทย
 						</p>
 					</div>
-
-					{/* <div className='space-y-4'>
-						<h2 className='text-xl font-bold'>text</h2>
-
-						<ul className='space-y-2'>
-							<li>text</li>
-							<li>text</li>
-							<li>text</li>
-							<li>text</li>
-						</ul>
-					</div> */}
-
-					{/* <div>
-						<div className='flex gap-8 text-accent text-2xl pt-16'>
-							Facebook Twitter Pinterest Linkedin
-						</div>
-					</div> */}
 				</div>
-
-				{/* <div className='w-fit mx-auto pt-16 pb-8 text-[14px] sm:text-[16px]'>
-					&copy; Copyright 2023 All rights reserved
-				</div> */}
 			</div>
 		</footer>
 	)
