@@ -20,11 +20,10 @@
 			}
 		],
 		"paths": {
-			"@/*": ["./src/*"],
-			"@/components/*": ["./components/*"],
-			"@/screens/*": ["./src/(screens)/*"],
-			"@/utils/*": ["./src/_utils/*"],
-			"@/public/*": ["./public/*"]
+			"@/*": ["./*"],
+			"@/components/*": ["./_components/*"],
+			"@/screens/*": ["./(screens)/*"],
+			"@/utils/*": ["./_utils/*"]
 		}
 	},
 	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

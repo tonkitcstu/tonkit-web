@@ -10,8 +10,8 @@
 		"prepare": "husky install",
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build",
-		"check-format": "pnpm exec prettier src -c",
-		"format": "pnpm exec prettier src -w",
+		"check-format": "pnpm exec prettier ./*.{ts,tsx,css,module.css} -c",
+		"format": "pnpm exec prettier ./*.{ts,tsx,css,module.css} -w",
 		"open-browser": "start http://localhost:3000"
 	},
 	"dependencies": {
