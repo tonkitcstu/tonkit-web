@@ -2,7 +2,7 @@ import type { StorybookConfig } from '@storybook/nextjs'
 const path = require('path')
 
 const config: StorybookConfig = {
-	stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+	stories: ['../**/*.mdx', '../**/*.stories.@(mjs|ts|tsx)'],
 	addons: [
 		'@storybook/addon-links',
 		'@storybook/addon-essentials',
@@ -22,8 +22,8 @@ const config: StorybookConfig = {
 		resolve.modules = [path.resolve(__dirname, '..'), 'node_modules']
 		resolve.alias = {
 			...resolve.alias,
-			'@/screens': path.resolve(__dirname, '../src/(screens)'),
-			'@/components': path.resolve(__dirname, '../src/_utils'),
+			'@/screens': path.resolve(__dirname, '../(screens)'),
+			'@/components': path.resolve(__dirname, '../_utils'),
 		}
 		return config
 	},
