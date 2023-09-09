@@ -1,7 +1,9 @@
 import React from 'react'
-import ActivitySpotlights from '@/screens/Home/ActivitySpotlights'
-import CurrentResearch from '@/screens/Home/CurrentResearch'
-import Collaboration from '@/screens/Home/Collaboration'
+
+import ActivitySpotlights from './ActivitySpotlights'
+import CurrentResearch from './CurrentResearch'
+import Collaboration from './Collaboration'
+
 const Home = () => {
 	return (
 		<main className=''>

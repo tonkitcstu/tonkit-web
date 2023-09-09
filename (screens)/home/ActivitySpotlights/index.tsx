@@ -3,10 +3,6 @@ import Link from 'next/link'
 
 import React from 'react'
 
-import 'swiper/css'
-import 'swiper/css/pagination'
-import 'swiper/css/navigation'
-
 export default function Activities() {
 	return (
 		<main>
