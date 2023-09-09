@@ -1,22 +1,13 @@
 'use client'
-import Image from 'next/image'
 import Link from 'next/link'
 
 import React from 'react'
-
-import { Swiper, SwiperSlide } from 'swiper/react'
 
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 
-import { Autoplay, Pagination, Navigation } from 'swiper/modules'
-
 export default function Activities() {
-	const randomImageURLs = Array.from(
-		{ length: 20 },
-		(_, index) => `https://picsum.photos/id/${index}/1170/500`
-	)
 	return (
 		<main>
 			<div className='flex justify-between mb-2'>
@@ -30,33 +21,7 @@ export default function Activities() {
 					See All
 				</Link>
 			</div>
-			<Swiper
-				spaceBetween={30}
-				centeredSlides={true}
-				autoplay={{
-					delay: 2500,
-					disableOnInteraction: false,
-				}}
-				pagination={{
-					clickable: true,
-					dynamicBullets: true,
-				}}
-				navigation={true}
-				modules={[Autoplay, Pagination, Navigation]}
-				className='mySwiper'
-			>
-				{randomImageURLs.map((imageUrl, index) => (
-					<SwiperSlide key={index}>
-						<Image
-							src={imageUrl}
-							alt='Picture of the author'
-							width={1170}
-							height={500}
-							className='rounded-[clamp(0.625rem,0.107rem+2.21vw,1.875rem)]'
-						/>
-					</SwiperSlide>
-				))}
-			</Swiper>
+			{/* TODO: swiper */}
 		</main>
 	)
 }

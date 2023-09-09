@@ -2,7 +2,6 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Kanit } from 'next/font/google'
 
-import { Providers } from './providers'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import React from 'react'
@@ -26,11 +25,9 @@ export default function RootLayout({
 	return (
 		<html lang='th'>
 			<body className={`${kanitFont.variable} flex min-h-screen flex-col`}>
-				<Providers>
-					<Header />
-					{children}
-					<Footer />
-				</Providers>
+				<Header />
+				{children}
+				<Footer />
 			</body>
 		</html>
 	)
