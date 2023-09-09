@@ -1,9 +1,8 @@
 import React from 'react'
-import Activities from '../../_components/activities'
-import CurrentResearch from '../current-research'
-import OurCoollaboration from '../our-collaboration'
+import ActivitySpotlights from '@/screens/Home/ActivitySpotlights'
+import CurrentResearch from '@/screens/Home/CurrentResearch'
+import Collaboration from '@/screens/Home/Collaboration'
 const Home = () => {
-	
 	return (
 		// FIXME: Tailwind classes are not working in storybook
 		<main className=''>
@@ -18,13 +17,13 @@ const Home = () => {
 				</p>
 			</div>
 			<section className=' p-6 mt-20 lg:mt-52'>
-				<Activities />
+				<ActivitySpotlights />
 			</section>
 			<section className=' p-6 mt-20 lg:mt-52'>
 				<CurrentResearch />
 			</section>
 			<section className=' p-6 mt-20 lg:mt-52'>
-				<OurCoollaboration />
+				<Collaboration />
 			</section>
 		</main>
 	)

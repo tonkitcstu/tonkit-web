@@ -18,11 +18,7 @@ const Header = () => {
 
 	return (
 		<header>
-			<Navbar 
-				isBordered
-				onMenuOpenChange={setIsMenuOpen}
-				maxWidth='xl'
-			>
+			<Navbar isBordered onMenuOpenChange={setIsMenuOpen} maxWidth='xl'>
 				<NavbarContent>
 					<NavbarMenuToggle
 						aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -30,7 +26,12 @@ const Header = () => {
 					/>
 					<NavbarBrand>
 						<NextUILink href='/'>
-							<Image src='/tonkit-lab-logo.png' alt={'Tonkit Lab Logo'} width={120} height={0} />
+							<Image
+								src='/tonkit-lab-logo.png'
+								alt={'Tonkit Lab Logo'}
+								width={120}
+								height={0}
+							/>
 						</NextUILink>
 					</NavbarBrand>
 				</NavbarContent>
@@ -40,7 +41,7 @@ const Header = () => {
 						<NextUILink
 							className='font-medium'
 							color='foreground'
-							href='/activities'
+							href='/Home/Activities'
 						>
 							Activities
 						</NextUILink>

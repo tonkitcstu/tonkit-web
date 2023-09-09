@@ -1,5 +1,6 @@
 'use client'
 import React from 'react'
+
 import { Swiper, SwiperSlide } from 'swiper/react'
 
 import 'swiper/css'
@@ -7,53 +8,11 @@ import 'swiper/css/grid'
 import 'swiper/css/pagination'
 
 import { Grid, Pagination } from 'swiper/modules'
-import CollabCard from './CollabCard'
+import CollaborationCard from './CollaborationCard'
 
 export default function OurCoollaboration() {
 	// TODO: fetch data from API
-	// demo data
-	const data = [
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-		{
-			image: 'https://dummyimage.com/300x128/000/fff',
-			alt: 'dummy image',
-		},
-	]
+
 	return (
 		<main>
 			<div className='flex justify-center'>
@@ -93,11 +52,12 @@ export default function OurCoollaboration() {
 					modules={[Grid, Pagination]}
 					className='mySwiper'
 				>
-					{data?.map((item, index) => (
-						<SwiperSlide key={index}>
-							<CollabCard image={item.image} alt={item.alt} />
-						</SwiperSlide>
-					))}
+					<SwiperSlide>
+						<CollaborationCard
+							image='https://dummyimage.com/300x128/000/fff'
+							alt='dummy image'
+						/>
+					</SwiperSlide>
 				</Swiper>
 			</div>
 		</main>

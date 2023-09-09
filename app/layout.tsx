@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import { Kanit } from 'next/font/google'
 
 import { Providers } from './providers'
-import Footer from '../_components/Footer'
-import Header from '../_components/header'
+import Footer from '@/components/Footer'
+import Header from '@/components/Header'
 import React from 'react'
 
 export const metadata: Metadata = {
