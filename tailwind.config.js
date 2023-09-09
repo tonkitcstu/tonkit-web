@@ -1,12 +1,10 @@
 /** @type {import('tailwindcss').Config} */
-import {nextui} from "@nextui-org/react";
 
 module.exports = {
 	content: [
 		'./_components/**/*.{ts,tsx,mdx}',
 		'./(screens)/**/*.{ts,tsx,mdx}',
 		'./app/**/*.{ts,tsx,mdx}',
-		"./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
 	],
 	theme: {
 		extend: {
@@ -34,6 +32,7 @@ module.exports = {
 				},
 			},
 		},
+		//TODO: recheck
 		container: {
 			center: true,
 			padding: '1.5rem',
@@ -42,6 +41,6 @@ module.exports = {
 			},
 		},
 	},
-	darkMode: "class",
-	plugins: [nextui()],
+	darkMode: 'class',
+	plugins: [],
 }
