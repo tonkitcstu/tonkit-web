@@ -2,6 +2,10 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Kanit } from 'next/font/google'
 
+import Footer from '@/components/Footer'
+import Header from '@/components/Header'
+import React from 'react'
+
 export const metadata: Metadata = {
 	title: 'Tonkit Lab',
 	description: '',
@@ -20,7 +24,11 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang='th'>
-			<body className={`${kanitFont.variable}`}>{children}</body>
+			<body className={`${kanitFont.variable} flex min-h-screen flex-col`}>
+				<Header />
+				{children}
+				<Footer />
+			</body>
 		</html>
 	)
 }

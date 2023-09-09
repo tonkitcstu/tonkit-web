@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+
 module.exports = {
 	content: [
 		'./_components/**/*.{ts,tsx,mdx}',
@@ -31,6 +32,15 @@ module.exports = {
 				},
 			},
 		},
+		//TODO: recheck
+		container: {
+			center: true,
+			padding: '1.5rem',
+			screens: {
+				xl: '1280px',
+			},
+		},
 	},
+	darkMode: 'class',
 	plugins: [],
 }

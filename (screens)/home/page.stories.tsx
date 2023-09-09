@@ -1,3 +1,4 @@
+import React from 'react'
 import Home from '@/screens/home/page'
 import { Meta } from '@storybook/react'
 
