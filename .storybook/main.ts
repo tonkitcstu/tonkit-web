@@ -11,10 +11,13 @@ const config: StorybookConfig = {
 	],
 	framework: {
 		name: '@storybook/nextjs',
-		options: {},
+		options: {
+			nextConfigPath: '../next.config.js',
+		},
 	},
 	docs: {
 		autodocs: 'tag',
+		defaultName: 'Documentation',
 	},
 	webpackFinal: (config) => {
 		const resolve = config.resolve
@@ -22,8 +25,10 @@ const config: StorybookConfig = {
 		resolve.modules = [path.resolve(__dirname, '..'), 'node_modules']
 		resolve.alias = {
 			...resolve.alias,
-			'@/screens': path.resolve(__dirname, '../(screens)'),
 			'@/components': path.resolve(__dirname, '../_utils'),
+			'@/screens': path.resolve(__dirname, '../(screens)'),
+			'@/utils': path.resolve(__dirname, '../utils'),
+			'@/app': path.resolve(__dirname, '../app'),
 		}
 		return config
 	},

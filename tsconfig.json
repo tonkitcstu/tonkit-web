@@ -20,10 +20,10 @@
 			}
 		],
 		"paths": {
-			"@/*": ["./*"],
 			"@/components/*": ["./_components/*"],
 			"@/screens/*": ["./(screens)/*"],
-			"@/utils/*": ["./_utils/*"]
+			"@/utils/*": ["./_utils/*"],
+			"@/app/*": ["./app/*"]
 		}
 	},
 	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
