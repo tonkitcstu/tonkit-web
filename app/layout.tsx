@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import { Kanit } from 'next/font/google'
 
 import Footer from '@/components/Footer'
-import Header from '@/components/Header'
 import React from 'react'
+import Header from '@/screens/home/Header'
 
 export const metadata: Metadata = {
 	title: 'Tonkit Lab',
