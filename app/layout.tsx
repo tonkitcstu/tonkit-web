@@ -4,7 +4,8 @@ import { Kanit } from 'next/font/google'
 
 import Footer from '@/components/Footer'
 import React from 'react'
-import Header from '@/screens/home/Header'
+import Header from '@/components/Header'
+
 
 export const metadata: Metadata = {
 	title: 'Tonkit Lab',
@@ -17,6 +18,29 @@ const kanitFont = Kanit({
 	subsets: ['latin', 'thai'],
 })
 
+const menuData = [
+	{
+		title: 'Activities',
+		link: '/activities',
+	},
+	{
+		title: 'Research',
+		link: '/research',
+	},
+	{
+		title: 'Papers',
+		link: '/papers',
+	},
+	{
+		title: 'Gallery',
+		link: '/gallery',
+	},
+	{
+		title: 'Members',
+		link: '/members',
+	},
+]
+
 export default function RootLayout({
 	children,
 }: {
@@ -25,7 +49,10 @@ export default function RootLayout({
 	return (
 		<html lang='th'>
 			<body className={`${kanitFont.variable} flex min-h-screen flex-col`}>
-				<Header />
+				<Header
+					menuData={menuData}
+					className='pb-6 text-[21px] text-[#7E7D7D] py-2 px-6 text-center md:border-b-0  md:hover:text-gray-500 md:hover:bg-transparent'
+				/>
 				{children}
 				<Footer />
 			</body>
