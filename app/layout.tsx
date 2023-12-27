@@ -2,8 +2,6 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Kanit } from 'next/font/google'
 
-import Footer from '@/components/Footer'
-import Header from '@/components/Header'
 import Navbar from '@/components/Navbar'
 
 export const metadata: Metadata = {
@@ -25,10 +23,8 @@ export default function RootLayout({
   return (
     <html lang='th'>
       <body className={`${kanitFont.variable} flex min-h-screen flex-col`}>
-        <Header />
         <Navbar />
         {children}
-        <Footer />
       </body>
     </html>
   )

@@ -8,14 +8,17 @@ interface NavbarLinkProps extends React.PropsWithChildren {
 }
 
 function linkStyle(isActive: boolean) {
-  return "cursor-pointer"
+  const base = "text-xl cursor-pointer text-blue-900 decoration-amber-500 decoration-4"
+  return (isActive) ?
+    base.concat(" ", "underline") :
+    base.concat(" ", "hover:underline")
 }
 
 const NavbarLink: React.FunctionComponent<NavbarLinkProps> = (props) => {
   return (
     <div>
       <Link href={props.href} className={linkStyle(props.href === usePathname())}>
-        <h2 >{props.children}</h2>
+        {props.children}
       </Link>
     </div>
   );
