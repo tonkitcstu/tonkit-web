@@ -8,7 +8,7 @@ interface NavbarLinkProps extends React.PropsWithChildren {
 }
 
 function linkStyle(isActive: boolean) {
-  const base = "text-xl cursor-pointer text-blue-900 decoration-amber-500 decoration-4"
+  const base = "cursor-pointer text-blue-900 decoration-amber-500 decoration-4"
   return (isActive) ?
     base.concat(" ", "underline") :
     base.concat(" ", "hover:underline")
