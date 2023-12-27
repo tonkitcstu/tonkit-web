@@ -20,9 +20,8 @@
 			}
 		],
 		"paths": {
-			"@/components/*": ["./_components/*"],
+			"@/components/*": ["./components/*"],
 			"@/screens/*": ["./(screens)/*"],
-			"@/utils/*": ["./_utils/*"],
 			"@/app/*": ["./app/*"]
 		}
 	},
