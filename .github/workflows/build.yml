@@ -1,10 +1,9 @@
 name: TONKIT Web CI
 run-name: ${{ github.actor }} is building TONKIT Web
 on: 
-  - push:
-      branches:
-        - develop
-  - pull_request
+  push:
+     branches:
+       - develop
 jobs:
   cache-and-install-tools:
     runs-on: ubuntu-latest
