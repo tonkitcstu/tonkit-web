@@ -1,8 +1,10 @@
 name: TONKIT Web Build Verification
 run-name: ${{ github.actor }} 
 on: 
-  - push
-  - pull_request
+  push:
+    branches:
+       - 'develop' 
+  pull_request
 jobs:
   check-if-build-is-success:
     runs-on: ubuntu-latest
