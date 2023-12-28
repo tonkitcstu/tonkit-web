@@ -6,6 +6,7 @@ const nextConfig = {
   typescript: {
     tsconfigPath: './tsconfig.json',
   },
+  output: 'standalone',
 }
 
 module.exports = nextConfig
