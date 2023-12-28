@@ -1,11 +1,10 @@
-name: TONKIT Web CI
-run-name: ${{ github.actor }} is building TONKIT Web
+name: TONKIT Web Build Verification
+run-name: ${{ github.actor }} 
 on: 
-  push:
-     branches:
-       - develop
+  - push
+  - pull_request
 jobs:
-  cache-and-install-tools:
+  check-if-build-is-success:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code from repository. 
@@ -33,7 +32,7 @@ jobs:
       - name: Install dependencies.
         run: pnpm install
 
-      - name: Try build TONKIT Web.
+      - name: Try PNPM build.
         run: pnpm build
    
    
