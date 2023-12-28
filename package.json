@@ -7,17 +7,14 @@
 		"build": "next build",
 		"start": "next start",
 		"lint": "next lint",
-		"prepare": "husky install",
 		"check-format": "pnpm exec prettier ./*.{ts,tsx,css,module.css} -c",
-		"format": "pnpm exec prettier ./*.{ts,tsx,css,module.css} -w",
-		"open-browser": "start http://localhost:3000"
+		"format": "pnpm exec prettier ./*.{ts,tsx,css,module.css} -w"
 	},
 	"dependencies": {
 		"@types/react-dom": "18.2.18",
 		"autoprefixer": "10.4.16",
 		"eslint": "8.56.0",
 		"eslint-config-next": "14.0.4",
-		"framer-motion": "^10.16.16",
 		"next": "14.0.4",
 		"postcss": "8.4.32",
 		"react": "18.2.0",
@@ -32,9 +29,6 @@
 		"@typescript-eslint/eslint-plugin": "^6.16.0",
 		"@typescript-eslint/parser": "^6.16.0",
 		"eslint-config-prettier": "^9.1.0",
-		"eslint-plugin-storybook": "^0.6.15",
-		"husky": "^8.0.3",
-		"prettier": "3.1.1",
-		"storybook": "7.6.6"
+		"prettier": "3.1.1"
 	}
 }
