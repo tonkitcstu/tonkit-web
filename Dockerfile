@@ -1,3 +1,6 @@
+LABEL org.opencontainers.image.source=https://github.com/tonkitcstu/tonkit-web
+LABEL org.opencontainers.image.description="TONKIT Web"
+
 FROM node:18-alpine AS base
 
 # Install dependencies only when needed
