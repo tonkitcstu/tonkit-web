@@ -1,16 +1,14 @@
-// components/EmailItem.tsx
 import Image from 'next/image';
 import EmailIcon from '../../public/images/email-icon.png';
 
-interface EmailItemProps {
+interface ContactItemProps {
   title: string;
   email: string;
-  className?: string;
 }
 
-const EmailItem: React.FC<EmailItemProps> = ({ title, email,className }) => {
+const EmailItem: React.FC<ContactItemProps> = ({ title, email }) => {
   return (
-    <div className={`flex flex-row ${className}`}>
+    <div className="flex flex-row mb-11">
       <div>
         <Image src={EmailIcon} alt='Email Icon' className="w-12 h-12 lg:w-[58px] lg:h-[58px]" />
       </div>
