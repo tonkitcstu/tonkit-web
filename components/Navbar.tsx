@@ -1,5 +1,8 @@
 import NavbarLink from "./NavbarLink"
 
+interface NavbarLinkProps extends React.PropsWithChildren {
+  href: string
+}
 
 const Navbar: React.FunctionComponent = () => {
   return (
