@@ -1,45 +1,18 @@
 'use client'
 
-import { useState, FormEvent, ChangeEvent } from "react";
+import { useFormState } from 'react-dom'
 
-interface FormData {
-  name: string;
-  email: string;
-  topic: string;
-  message: string;
-}
+import { submitForm } from '@/app/actions/submitForm';
 
+const initialState = {
+  message: "",
+};
 const ContactForm = () => {
-  const [formData, setFormData] = useState<FormData>({
-    name: "",
-    email: "",
-    topic: "",
-    message: "",
-  });
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({ ...prevData, [name]: value }));
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    resetForm();
-  };
-
-  const resetForm = () => {
-    setFormData({
-      name: "",
-      email: "",
-      topic: "",
-      message: "",
-    });
-  };
-
+  const [state, formAction] = useFormState(submitForm, initialState);
   return (
     <div className="lg:flex-grow">
       <div className="w-[285px] h-[435px] lg:w-[535px] lg:h-[434px] rounded-[10px] bg-[#2F3B97] shadow-md">
-        <form onSubmit={handleSubmit}>
+        <form action={formAction}  key={Math.random()}>
           <div className="px-9 py-14">
             <div className="grid gap-6 mb-6 md:grid-cols-2">
               <div>
@@ -49,8 +22,6 @@ const ContactForm = () => {
                   className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "
                   placeholder="FIRST AND LAST NAME"
                   name="name"
-                  value={formData.name}
-                  onChange={handleChange}
                 />
               </div>
               <div>
@@ -60,8 +31,6 @@ const ContactForm = () => {
                   className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "
                   placeholder="EMAIL ADDRESS"
                   name="email"
-                  value={formData.email}
-                  onChange={handleChange}
                 />
               </div>
               <div className="col-span-2">
@@ -71,8 +40,6 @@ const ContactForm = () => {
                   className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 "
                   placeholder="CONTACT TOPIC"
                   name="topic"
-                  value={formData.topic}
-                  onChange={handleChange}
                 />
               </div>
             </div>
@@ -83,8 +50,6 @@ const ContactForm = () => {
                 className="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 "
                 placeholder="MESSAGE"
                 name="message"
-                value={formData.message}
-                onChange={handleChange}
               ></textarea>
             </div>
             <div className="flex justify-end mt-9">
