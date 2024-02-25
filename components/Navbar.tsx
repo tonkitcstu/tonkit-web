@@ -4,21 +4,21 @@ import NavbarLink from "./NavbarLink"
 const Navbar: React.FunctionComponent = () => {
   return (
     <nav className="py-16 px-20">
-      <ul className="flex justify-end space-x-10 md:text-xl">
+      <ul className="flex justify-end space-x-5 md:text-xl">
         <NavbarLink href="/">
-          HOME
+          Home
         </NavbarLink>
         <NavbarLink href="/activities">
-          ACTIVITIES
+          Activities
         </NavbarLink>
         <NavbarLink href="/projects">
-          PROJECTS
+          Projects
         </NavbarLink>
         <NavbarLink href="/papers">
-          PAPERS
+          Papers
         </NavbarLink>
         <NavbarLink href="/members">
-          MEMBERS
+          Members
         </NavbarLink>
       </ul>
     </nav>
