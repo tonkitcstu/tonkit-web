@@ -6,40 +6,35 @@ module.exports = {
     './app/**/*.{ts,tsx,mdx}',
   ],
   theme: {
-    extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      blue: {
+        DEFAULT: '#4456dd',
+        700: '#5b6be1',
+        600: '#7380e5',
+        500: '#8a95ea',
+        400: '#a2abee',
+        300: '#b9c0f2',
+        200: '#d0d5f6',
+        100: '#e8eafb',
       },
-      fontFamily: {
-        kanit: ['var(--kanit-font)'],
+      black: {
+        DEFAULT: '#2c2c2c',
+        700: '#464646',
+        600: '#616161',
+        500: '#7b7b7b',
+        400: '#959595',
+        300: '#b0b0b0',
+        200: '#cacaca',
+        100: '#fbfbfb',
       },
-      fontWeight: {
-        normal: '400',
-        medium: '500',
-        semibold: '600',
-        bold: '700',
-        extrabold: '800',
-      },
-      colors: {
-        primary: {
-          orange: '#F87F01',
-          blue: '#1750AC',
-          yellow: '#FABF12',
-          lightGrey: '#F1F0EF',
-        },
-      },
-    },
-    //TODO: recheck
-    container: {
-      center: true,
-      padding: '1.5rem',
-      screens: {
-        xl: '1280px',
+      carot: {
+        DEFAULT: '#FF9D73',
       },
     },
+    fontFamily: {
+      'kanit': ['Kanit', 'sans-serif']
+    }
   },
-  darkMode: 'class',
-  plugins: [],
 }
