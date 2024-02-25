@@ -1,17 +1,23 @@
 
 const Footer = () => {
   return (
-    <footer className='bg-[#2F3B97] h-[350px] text-white'>
-      <div className='pt-[90px] container '>
+    <footer className='bg-blue h-[350px] text-black-100'>
+      <div className='pt-[90px] pl-[90px]'>
         <div className='grid md:grid-cols-3 gap-16'>
-          <div className='space-y-4'>
+          <div className='space-y-1'>
             <h2 className='text-xl font-bold'>TONKIT LAB</h2>
-            <p className='leading-[1.8]'>
-              LC 109 TONKIT ROOM อาคารบรรยายเรียนรวม 2 (บร.2) Lecture Classroom
-              2 (LC.2) มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต คลองหลวงปทุมธานี 12120
-              ประเทศไทย
-            </p>
+            <h2 className='text-md font-bold'>Lecture Classroom 2 (LC.2)</h2>
+            <h2 className='text-md font-bold'>Thammasat University Rangsit Campus</h2>
+            <h2 className='text-md font-bold'>Khlongluang, Pathumthani 12120, Thailand</h2>
+
           </div>
+          <div className='space-y-1'>
+            <h2 className='text-xl font-bold'>ต้นคิดแลป</h2>
+            <h2 className='text-md font-bold'>อาคารบรรยายเรียนรวม 2 (บร.2) </h2>
+            <h2 className='text-md font-bold'>มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต</h2>
+            <h2 className='text-md font-bold'>คลองหลวงปทุมธานี 12120 ประเทศไทย </h2>
+          </div>
+
         </div>
       </div>
     </footer>
