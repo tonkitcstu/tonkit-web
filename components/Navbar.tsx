@@ -1,9 +1,5 @@
 import NavbarLink from "./NavbarLink"
 
-interface NavbarLinkProps extends React.PropsWithChildren {
-  href: string
-}
-
 const Navbar: React.FunctionComponent = () => {
   return (
     <nav className="py-16 px-20">

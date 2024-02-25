@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-interface PreviewCardProps extends React.PropsWithChildren {
+interface PreviewCardProps {
   Name: string,
   ImageSrc: string,
   ShortDescription: string,
