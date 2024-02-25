@@ -8,7 +8,7 @@ interface NavbarLinkProps extends React.PropsWithChildren {
 }
 
 function linkStyle(isActive: boolean) {
-  const base = "cursor-pointer rounded-md py-1 px-2"
+  const base = "cursor-pointer rounded-md py-1 px-2 text-base"
   return (isActive) ?
     base.concat(" ", "text-black-100 bg-blue") :
     base.concat(" ", "text-black-700 hover:bg-blue hover:text-black-100")

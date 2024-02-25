@@ -3,7 +3,7 @@ import NavbarLink from "./NavbarLink"
 
 const Navbar: React.FunctionComponent = () => {
   return (
-    <nav className="py-16 px-20">
+    <nav className="py-8 px-20">
       <ul className="flex justify-end space-x-5 md:text-xl">
         <NavbarLink href="/">
           Home
