@@ -1,24 +1,23 @@
-import React from 'react'
 import clsx from 'clsx'
 
-const variantMapper = {
+const statusMapper = {
 	onGoing: 'on going',
 	published: 'published',
 }
 
-type Variant = keyof typeof variantMapper
+type Status = keyof typeof statusMapper
 
-const Tag = ({ variant }: { variant: Variant }) => (
+const Tag = ({ status }: { status: Status }) => (
 	<span
 		className={clsx(
 			'inline-block w-fit text-center text-[12px] text-white rounded-full px-2',
 			{
-				'bg-primary-orange': variant === 'published',
-				'bg-primary-blue': variant === 'onGoing',
+				'bg-carot': status === 'published',
+				'bg-blue': status === 'onGoing',
 			}
 		)}
 	>
-		{variantMapper[variant]}
+		{statusMapper[status]}
 	</span>
 )
 export default Tag
