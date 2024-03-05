@@ -17,7 +17,6 @@ const Footer = () => {
             <h2 className='text-md font-bold'>มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต</h2>
             <h2 className='text-md font-bold'>คลองหลวงปทุมธานี 12120 ประเทศไทย </h2>
           </div>
-
         </div>
       </div>
     </footer>

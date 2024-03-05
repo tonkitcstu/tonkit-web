@@ -1,6 +1,7 @@
 import './globals.css'
 import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Tonkit Lab',
@@ -15,9 +16,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang='th'>
-      <body className={`font-kanit flex min-h-screen flex-col`}>
+      <body className={`font-kanit flex flex-col h-screen justify-between`}>
         <Navbar />
-        {children}
+        <main className='mb-auto'> {children} </main>
+        <Footer />
       </body>
     </html>
   )
