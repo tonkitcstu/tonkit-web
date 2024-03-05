@@ -1,6 +1,5 @@
 import NavbarLink from "./NavbarLink"
 
-
 const Navbar: React.FunctionComponent = () => {
   return (
     <nav className="py-8 px-20">
