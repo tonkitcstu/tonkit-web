@@ -17,8 +17,8 @@ const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
         className='max-h-52'
       />
       <div className='flex-col pr-3 pl-3 pt-4 pb-6 text-wrap border-2 border-gray-300 border-t-transparent rounded-b-lg'>
-        <h1 className='text-lg'>{props.Name}</h1>
-        <p className='text-lg text-gray-500 line-clamp-3'>{props.ShortDescription}</p>
+        <h1 className='text-md'>{props.Name}</h1>
+        <p className='text-md text-gray-500 line-clamp-3'>{props.ShortDescription}</p>
       </div>
     </div>
   )

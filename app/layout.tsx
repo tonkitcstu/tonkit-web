@@ -16,7 +16,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang='th'>
-      <body className={`font-kanit flex flex-col h-screen justify-between`}>
+      <body className={`font-kanit flex flex-col h-screen justify-between bg-white`}>
         <Navbar />
         <main className='mb-auto'> {children} </main>
         <Footer />

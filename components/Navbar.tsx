@@ -2,7 +2,7 @@ import NavbarLink from "./NavbarLink"
 
 const Navbar: React.FunctionComponent = () => {
   return (
-    <nav className="py-8 px-20">
+    <nav className="sticky z-50 top-0 py-4 px-20 bg-white mb-32">
       <ul className="flex justify-end space-x-5 md:text-xl">
         <NavbarLink href="/">
           Home
