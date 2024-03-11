@@ -3,6 +3,13 @@
 module.exports = {
 	content: ['./components/**/*.{ts,tsx,mdx}', './app/**/*.{ts,tsx,mdx}'],
 	theme: {
+		container: {
+			center: true,
+			padding: "1.5rem",
+			screens: {
+			xl: "1280px",
+			},
+		},
 		colors: {
 			transparent: 'transparent',
 			current: 'currentColor',
@@ -30,6 +37,7 @@ module.exports = {
 			error: '#F03D3E',
 			carot: {
 				DEFAULT: '#FF9D73',
+				700: '#F67944'
 			},
 		},
 		fontFamily: {
