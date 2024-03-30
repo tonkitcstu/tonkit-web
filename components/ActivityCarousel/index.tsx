@@ -1,10 +1,22 @@
 import Link from "next/link";
 import { getActivities } from "../../utils/rest/activities/GetActivities";
-// import Swiper from "../Swiper";
+import CustomSwiper from "./CustomSwiper";
 
 export default async function ActivityCarousel() {
     const activities = await getActivities();
-    console.log(activities?.data);
+    
+    const items = [
+        {
+            imageUrl: "https://media.wired.com/photos/59a459d3b345f64511c5e3d4/master/pass/MemeLoveTriangle_297886754.jpg",
+            title: "Activity Title",
+            description: "Activity Description"
+        },
+        {
+            imageUrl: "https://e3.365dm.com/19/09/1600x900/skynews-drew-scanlon-blinking-white-guy_4786055.jpg?20190925134801",
+            title: "Activity Title",
+            description: "Activity Description"
+        }
+    ]
     return (
         <div className="flex flex-col gap-6 text-start">
             <div className="flex justify-between">
@@ -17,7 +29,7 @@ export default async function ActivityCarousel() {
             </div>
 
             {/* TODO: Add Swiper here */}
-            {/* <Swiper items={[]} /> */}
+            <CustomSwiper items={items}/>
 
         </div>
     );
