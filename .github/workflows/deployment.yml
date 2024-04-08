@@ -26,6 +26,8 @@ jobs:
             echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
             ssh-keyscan -H ${{ secrets.SSH_HOST }} > ~/.ssh/known_hosts
       - name: Connect server and pull image
-        run: ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd ${{ secrets.WORK_DIR }} && touch test "
+        run: |
+            ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} 
+            touch test
       - name: clean up
         run: rm -rf ~/.ssh
