@@ -26,6 +26,15 @@ jobs:
             echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
             ssh-keyscan -H ${{ secrets.SSH_HOST }} > ~/.ssh/known_hosts
 
+      - name: Prune exists images and containers
+        run: |
+            ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
+              echo ${{ secrets.GITHUB_TOKEN }} | sudo docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin 
+              sudo docker stop $(sudo docker ps -aq) 
+              sudo docker rm -rf $(sudo docker ps -aq)
+              sudo docker rmi -f $(sudo docker images -aq)
+            EOF
+
       - name: Connect server and pull image
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
