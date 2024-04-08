@@ -27,6 +27,6 @@ jobs:
             ssh-keyscan -H ${{ secrets.SSH_HOST }} > ~/.ssh/known_hosts
       - name: Connect server and pull image
         run: |
-            ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "sudo docker ps > a"
+            ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "echo ${{ secret.GITHUB_TOKEN }} | sudo docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin > a"
       - name: clean up
         run: rm -rf ~/.ssh
