@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  workflow_run:
+    workflows: ["Build And Publish"]
+    branches: [develop]
+    types:
+      - completed
+
+env:
+  REGISTRY: ghcr.io
+  NAMESPACE: ${{ github.repository_owner }}
+  IMAGE_NAME: tonkit-web:${{ github.sha }}
+
+jobs:
+  deploy:
+    name: Deploy Tonkit Web
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install ssh keys
+        run: |
+            install -m 600 -D /dev/null ~/.ssh/id_rsa
+            echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+            ssh-keyscan -H ${{ secrets.SSH_HOST }} > ~/.ssh/known_hosts
+      - name: Connect server and pull image
+        run: ssh ${{ secrets.SSH_USER }}@{{ secrets.SSH_HOST }} "cd ${{ secrets.WORK_DIR }} && touch test "
+      - name: clean up
+        run: rm -rf ~/.ssh
