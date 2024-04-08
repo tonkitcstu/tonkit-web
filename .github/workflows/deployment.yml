@@ -29,8 +29,8 @@ jobs:
       - name: Connect server and pull image
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
-              echo ${{ secrets.GITHUB_TOKEN }} | sudo docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin > a
-              echo "hello " > b
+              echo ${{ secrets.GITHUB_TOKEN }} | sudo docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin 
+              sudo docker pull ghcr.io/tonkitcstu/tonkit-web:246d9eec19d263e900281b917f8f1ba524c28384 
             EOF
       - name: clean up
         run: rm -rf ~/.ssh
