@@ -30,9 +30,9 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
               echo ${{ secrets.GITHUB_TOKEN }} | sudo docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin 
-              sudo docker stop $(sudo docker ps -aq) 
-              sudo docker rm -rf $(sudo docker ps -aq)
-              sudo docker rmi -f $(sudo docker images -aq)
+              sudo docker stop $(sudo docker ps -aq) > /var/log/release.log
+              sudo docker rm -rf $(sudo docker ps -aq) >> /var/log/release.log  
+              sudo docker rmi -f $(sudo docker images -aq) >> /var/log/release.log
             EOF
 
       - name: Connect server and pull image
