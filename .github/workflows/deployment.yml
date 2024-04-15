@@ -3,13 +3,13 @@ name: Release
 on:
   workflow_run:
     workflows: ["Build And Publish"]
-    branches: ['develop']
     types: ['completed']
+    branches: ['master']
 
 env:
   REGISTRY: ghcr.io
   NAMESPACE: ${{ github.repository_owner }}
-  IMAGE_NAME: tonkit-web:${{ github.event.pull_request.head.sha }}
+  IMAGE_NAME: tonkit-web:${{ github.sha }}
 
 jobs:
   deploy:
