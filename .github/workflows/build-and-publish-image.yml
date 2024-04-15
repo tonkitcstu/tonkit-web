@@ -3,6 +3,8 @@ name: Build And Publish
 on:
   push:
     branches: ['master']
+  pull-request:
+    branches: ['master']
 
 env:
   REGISTRY: ghcr.io
