@@ -1,7 +1,8 @@
 name: Build And Publish
 
 on:
-  push:
+  pull_request:
+    types: ['closed']
     branches: ['master']
 
 env:
@@ -15,7 +16,8 @@ jobs:
     permissions:
       contents: read
       packages: write
-
+    
+    if: github.event.pull_request.merged == true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
