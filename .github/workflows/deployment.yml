@@ -1,13 +1,11 @@
 name: Release
 
 on:
-  push:
-    branches: ['develop']
-  # workflow_run:
-  #   workflows: ["Build And Publish"]
-  #   branches: [develop]
-  #   types:
-  #     - completed
+  workflow_run:
+    workflows: ["Build And Publish"]
+    branches: [main]
+    types:
+      - completed
 
 env:
   REGISTRY: ghcr.io
