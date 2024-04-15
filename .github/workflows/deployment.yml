@@ -3,7 +3,7 @@ name: Release
 on:
   workflow_run:
     workflows: ["Build And Publish"]
-    branches: [master]
+    branches: [develop]
     types:
       - completed
 
