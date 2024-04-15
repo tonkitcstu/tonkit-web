@@ -10,7 +10,7 @@ on:
 env:
   REGISTRY: ghcr.io
   NAMESPACE: ${{ github.repository_owner }}
-  IMAGE_NAME: tonkit-web:${{ github.sha }}
+  IMAGE_NAME: tonkit-web:${{ github.ref }}
 
 jobs:
   deploy:
