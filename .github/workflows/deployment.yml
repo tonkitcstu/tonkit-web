@@ -3,9 +3,8 @@ name: Release
 on:
   workflow_run:
     workflows: ["Build And Publish"]
-    branches: [master]
-    types:
-      - completed
+    branches: ['develop']
+    types: ['completed']
 
 env:
   REGISTRY: ghcr.io
