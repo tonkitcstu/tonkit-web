@@ -49,6 +49,9 @@ jobs:
               containers=$(sudo docker ps -aq)
               images=$(sudo docker images -aq)
 
+              echo $containers
+              echo $images
+
               if [ ! -z "$containers" ]; then sudo docker stop $containers; fi;
               if [ ! -z "$containers" ]; then sudo docker rm -f $containers; fi;
               if [ ! -z "$images" ]; then sudo docker rmi -f $images; fi;
