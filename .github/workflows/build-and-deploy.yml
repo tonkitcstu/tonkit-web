@@ -46,15 +46,9 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
-              containers=$(sudo docker ps -aq)
-              images=$(sudo docker images -aq)
-
-              echo $containers
-              echo $images
-
-              if [ ! -z "$containers" ]; then sudo docker stop $containers; fi;
-              if [ ! -z "$containers" ]; then sudo docker rm -f $containers; fi;
-              if [ ! -z "$images" ]; then sudo docker rmi -f $images; fi;
+              if [ ! -z "$(sudo docker ps -aq)" ]; then sudo docker stop $(sudo docker ps -aq); fi;
+              if [ ! -z "$(sudo docker ps -aq)" ]; then sudo docker rm -f $(sudo docker ps -aq); fi;
+              if [ ! -z "$(sudo docker images -aq)" ]; then sudo docker rmi -f $(sudo docker images -aq); fi;
 
             EOF
 
