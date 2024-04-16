@@ -46,16 +46,8 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
-              echo "hello world"
-
-              export a=hello
-              echo $a
-
-              export containers=$(sudo docker ps -aq)
-              export images=$(sudo docker images -aq)
-
-              echo $containers
-              echo $images
+              containers=$(sudo docker ps -aq)
+              images=$(sudo docker images -aq)
 
               if [ ! -z "$containers" ]; then sudo docker stop $containers; fi;
               if [ ! -z "$containers" ]; then sudo docker rm -f $containers; fi;
