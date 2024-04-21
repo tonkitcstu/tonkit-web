@@ -59,10 +59,6 @@ jobs:
               sudo docker ps -aq > images
               sudo docker images -aq > images
       
-             # if [ ! -z "$(sudo docker ps -aq)" ]; then sudo docker stop $(sudo docker ps -aq); fi;
-             # if [ ! -z "$(sudo docker ps -aq)" ]; then sudo docker rm -f $(sudo docker ps -aq); fi;
-             # if [ ! -z "$(sudo docker images -aq)" ]; then sudo docker rmi -f $(sudo docker images -aq); fi;
-      
             EOF
       
       - name: Connect server and pull image
