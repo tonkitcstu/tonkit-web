@@ -56,7 +56,7 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
-              echo "$(sudo docker ps -aq)"
+              sudo docker ps -aq
       
               if [ ! -z "$(sudo docker ps -aq)" ]; then sudo docker stop $(sudo docker ps -aq); fi;
               if [ ! -z "$(sudo docker ps -aq)" ]; then sudo docker rm -f $(sudo docker ps -aq); fi;
