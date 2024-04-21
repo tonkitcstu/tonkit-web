@@ -9,7 +9,7 @@ env:
   REGISTRY: ghcr.io
   NAMESPACE: ${{ github.repository_owner }}
   PACKAGE_NAME: tonkit-web
-  IMAGE_NAME: ${{ env.PACKAGE_NAME }}:${{ github.event.pull_request.head.sha }}
+  IMAGE_NAME: ${{ PACKAGE_NAME }}:${{ github.event.pull_request.head.sha }}
  
 jobs:
   build-and-deploy:
