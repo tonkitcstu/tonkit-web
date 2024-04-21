@@ -61,9 +61,6 @@ jobs:
              container=$(sudo docker ps -aq)
              echo $container
              
-             if [ ! -z "$(sudo docker images -aq)" ]; then sudo docker rmi -f $(sudo docker images -aq); fi;
-
-      
             EOF
       
       - name: Connect server and pull image
