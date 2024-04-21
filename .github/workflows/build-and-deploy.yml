@@ -8,8 +8,10 @@ on:
 env:
   REGISTRY: ghcr.io
   NAMESPACE: ${{ github.repository_owner }}
-  IMAGE_NAME: tonkit-web:${{ github.sha }}
-
+  PACKAGE_NAME: tonkit-web
+  IMAGE_NAME: ${{ env.PACKAGE_NAME }}:${{ github.event.pull_request.head.sha }}
+  PREVIOUS_IMAGE_NAME: ${{ env.PACKAGE_NAME }}: ${{ github.event.pull_request.base.sha }}
+ 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -37,9 +39,14 @@ jobs:
           tags: ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
 
       - name: Remove previous images
-        run: |
-          echo "${{ github.event.pull_request.base.sha }}"
-          echo "${{ github.event.pull_request.head.sha }}"
+        uses: actions/delete-package-versions@v5
+        with:
+          owner: ${{ github.repository_owner }}
+          package-name: ${{ env.PACKAGE_NAME }}
+          package-type: 'docker'
+          token: ${{ secrets.GITHUB_TOKEN }}
+          min-versions-to-keep: 2
+
       
 
 
