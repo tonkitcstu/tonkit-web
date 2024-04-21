@@ -56,8 +56,8 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
-              sudo docker ps -aq > images
-              sudo docker images -aq > images
+             if [ ! -z "$(sudo docker ps -aq)" ]; then sudo docker ps -aq > ps ; fi;
+             if [ ! -z "$(sudo docker images -aq)" ]; then sudo docker images -aq > images; fi;
       
             EOF
       
