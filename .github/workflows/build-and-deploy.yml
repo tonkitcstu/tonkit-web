@@ -37,7 +37,7 @@ jobs:
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
 
-      - name: Delete previous images:
+      - name: Delete previous images
         run: |
             curl -L \
              -X DELETE \
