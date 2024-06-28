@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 export const metadata: Metadata = {
   title: 'Tonkit Lab',
   description: '',
+  viewport: "width=device-width, initial-scale=1.0",
 }
 
 
