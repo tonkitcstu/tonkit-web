@@ -1,63 +1,118 @@
-import { Suspense } from "react"
-import Loading from "./loading"
-import PreviewCard from "@/components/PreviewCard"
+import { Suspense } from 'react'
+import Loading from './loading'
+import PreviewCard from '@/components/PreviewCard'
+import SearchBox from '@/components/SearchBox'
+import * as qs from 'qs'
 
-async function getActivities() {
-  const url = process.env.HOST + '/api/activities?populate=*'
-  const res = await fetch(url)
+async function getActivities(queryString: string) {
+	const query = qs.stringify({
+		sort: ['updatedAt:desc'],
+		populate: '*',
+		pagination: {
+			pageSize: 9,
+		},
+		filters: {
+			$or: [
+				{ name: { $containsi: queryString } },
+				{ shortDescription: { $containsi: queryString } },
+			],
+		},
+	})
 
-  if (!res.ok) {
-    throw new Error('Failed to fetch data')
-  }
+	const url = new URL('/api/activities', process.env.HOST)
+	url.search = query
 
-  return res.json()
+	const res = await fetch(url.href)
+	if (!res.ok) {
+		throw new Error('Failed to fetch data')
+	}
+	return res.json()
 }
 
-const Activity = async () => {
-  const res = await getActivities()
-  const activities = res['data']
-
-  const activitieComponents  = []
-  for (let i = 0; i < activities.length; i++ ) {
-    const id = activities[i].id
-    const name = activities[i].attributes.name
-    const shortDescription = activities[i].attributes.shortDescription
-    const imageSrc = process.env.HOST + activities[i].attributes.coverImage.data.attributes.url
-    const updatedDateString = toUpdateDateString(activities[i].attributes.updatedAt)
-
-    activitieComponents.push(activityComponent(id, name, shortDescription, imageSrc, updatedDateString))
-  }
-
-  return (
-    <div>
-      <Suspense fallback={<Loading />}>
-      <div className="">
-           {activitieComponents}
-      </div>
-      </Suspense>
-    </div>
-  );
+interface SearchParamsProps {
+	searchParams?: {
+		query?: string
+	}
 }
 
-function activityComponent(id:string, name: string, shortDescription: string, imageSrc: string, updatedDate: string ) {
-  return (
-    <li className="grid grid-cols-4" key={id}>
-    <PreviewCard Name={name} ShortDescription={shortDescription} ImageSrc={imageSrc} UpdatedDate={updatedDate}></PreviewCard>
-    </li>
-  )
+const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
+	const query = searchParams?.query ?? ''
+
+	const res = await getActivities(query)
+	const activities = res['data']
+
+	const activitieComponents = []
+	for (let i = 0; i < activities.length; i++) {
+		const activityAttr = activities[i].attributes
+
+		const id = activities[i].id
+		const name = activityAttr.name
+		const shortDescription = activityAttr.shortDescription
+		const updatedDateString = toUpdateDateString(activityAttr.updatedAt)
+
+		let imageSrc = ''
+		if (activityAttr.coverImage.data != null) {
+			imageSrc = process.env.HOST + activityAttr.coverImage.data.attributes.url
+		}
+		activitieComponents.push(
+			activityComponent(id, name, shortDescription, imageSrc, updatedDateString)
+		)
+	}
+
+	return (
+		<div>
+			<Suspense fallback={<Loading />}>
+				<SearchBox placeholder='Search'></SearchBox>
+				<div className='grid grid-cols-1 gap-5 mb-20 ml-5 mr-5 lg:grid-cols-3 md:grid-cols-2 md:gap-10 md:ml-10 md:mr-10'>
+					{activitieComponents}
+				</div>
+			</Suspense>
+		</div>
+	)
+}
+
+function activityComponent(
+	id: string,
+	name: string,
+	shortDescription: string,
+	imageSrc: string,
+	updatedDate: string
+) {
+	return (
+		<PreviewCard
+			key={id}
+			Name={name}
+			ShortDescription={shortDescription}
+			ImageSrc={imageSrc}
+			UpdatedDate={updatedDate}
+		></PreviewCard>
+	)
 }
 
 // TODO
 // Need unit test and make this as utility function
 function toUpdateDateString(updatedAt: string) {
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const date = new Date(updatedAt)
+	const months = [
+		'Jan',
+		'Feb',
+		'Mar',
+		'Apr',
+		'May',
+		'Jun',
+		'Jul',
+		'Aug',
+		'Sep',
+		'Oct',
+		'Nov',
+		'Dec',
+	]
 
-  const day = String(date.getDate()).padStart(2, '0')
-  const month = months[date.getMonth()]
-  const year = date.getFullYear();
+	const date = new Date(updatedAt)
+	const day = String(date.getDate()).padStart(2, '0')
+	const month = months[date.getMonth()]
+	const year = date.getFullYear()
 
-  return  `${day} ${month} ${year}`
+	return `${day} ${month} ${year}`
 }
 
-export default Activity;
+export default Activity
