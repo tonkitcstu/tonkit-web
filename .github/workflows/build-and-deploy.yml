@@ -58,15 +58,19 @@ jobs:
 
               if [ ! -z "$(docker ps -a)" ]; then 
                  ids=$(docker ps -a -q)
+                 echo "ids ${ids}"
                  for id in $ids
                  do
+                    echo "ps in"
                     echo $id
                     docker stop $id
                     docker rm -f $id
                  done
               fi;
               if [ ! -z "$(docker images -a)" ]; then 
+                 echo "image"
                  ids=$(docker images -a -q)
+                 echo "ids ${ids}"
                  for id in $ids
                  do
                     docker rmi -f $id
