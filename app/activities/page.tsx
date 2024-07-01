@@ -9,7 +9,7 @@ async function getActivities(queryString: string) {
 		sort: ['updatedAt:desc'],
 		populate: '*',
 		pagination: {
-			pageSize: 9,
+			pageSize: 6,
 		},
 		filters: {
 			$or: [
@@ -61,12 +61,16 @@ const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
 	return (
 		<div>
-			<Suspense fallback={<Loading />}>
-				<SearchBox placeholder='Search'></SearchBox>
-				<div className='grid grid-cols-1 gap-5 mb-20 ml-5 mr-5 lg:grid-cols-3 md:grid-cols-2 md:gap-10 md:ml-10 md:mr-10'>
-					{activitieComponents}
-				</div>
-			</Suspense>
+			<div className='flex justify-end mb-10 md:ml-10 md:mr-10'>
+				<SearchBox placeholder='Search activities'></SearchBox>
+			</div>
+			<div className='flex justify-center'>
+				<Suspense fallback={<Loading />}>
+					<div className='grid grid-cols-1 gap-5 mb-20 ml-5 mr-5 lg:grid-cols-3 md:grid-cols-2 md:gap-10 md:ml-10 md:mr-10'>
+						{activitieComponents}
+					</div>
+				</Suspense>
+			</div>
 		</div>
 	)
 }

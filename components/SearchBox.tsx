@@ -23,19 +23,35 @@ const SearchBox = ({ placeholder }: { placeholder: string }) => {
 	}, 500)
 
 	return (
-		<div className=''>
-			<input
-				className='bg-white border border-[#7E7D7D] w-[250px] lg:w-[370px] h-[40px] lg:h-12 px-10 pr-10 rounded-full text-sm focus:outline-none'
-				placeholder={placeholder}
-				onChange={(e) => {
-					handleSearch(e.target.value)
-				}}
-				defaultValue={searchParams.get('query')?.toString()}
-			/>
-			<button
-				type='submit'
-				className='absolute left-4 top-0 lg:top-1 mt-3 mr-4'
-			></button>
+		<div className='border-2 border-blue-700 rounded-md'>
+			<div className='flex p-2'>
+				<svg
+					className='w-6 h-6 p-2 text-gray-800 dark:text-white'
+					aria-hidden='true'
+					xmlns='http://www.w3.org/2000/svg'
+					width='24'
+					height='24'
+					fill='none'
+					viewBox='0 0 24 24'
+				>
+					<path
+						className='stroke-blue-700'
+						stroke='currentColor'
+						stroke-linecap='round'
+						stroke-width='2'
+						d='m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z'
+					/>
+				</svg>
+				<input
+					className='outline-none'
+					placeholder={placeholder}
+					onChange={(e) => {
+						handleSearch(e.target.value)
+					}}
+					defaultValue={searchParams.get('query')?.toString()}
+				/>
+				<button type='submit' className=''></button>
+			</div>
 		</div>
 	)
 }
