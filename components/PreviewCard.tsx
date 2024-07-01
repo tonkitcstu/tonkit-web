@@ -1,27 +1,43 @@
 import Image from 'next/image'
 
 interface PreviewCardProps {
-  Name: string,
-  ImageSrc: string,
-  ShortDescription: string,
+	Name: string
+	ImageSrc: string
+	ShortDescription: string
+	UpdatedDate: string
 }
 
 const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
-  return (
-    <div className='flex-col w-96 m-7 overflow-hidden rounded-lg shadow-lg'>
-      <Image
-        src={props.ImageSrc}
-        width={500}
-        height={500}
-        alt='Image of preview card'
-        className='max-h-52'
-      />
-      <div className='flex-col pr-3 pl-3 pt-4 pb-6 text-wrap border-2 border-gray-300 border-t-transparent rounded-b-lg'>
-        <h1 className='text-lg'>{props.Name}</h1>
-        <p className='text-lg text-gray-500 line-clamp-3'>{props.ShortDescription}</p>
-      </div>
-    </div>
-  )
+	return (
+		<div className='relative w-80 h-[28rem] overflow-hidden rounded-lg shadow-lg'>
+			<div className='relative h-48 w-full'>
+				<Image
+					src={props.ImageSrc}
+					alt='No Image'
+					layout='fill'
+					objectFit='cover'
+				/>
+			</div>
+
+			<div className='pt-4  pl-4'>
+				<time className='text-sm text-black-400'>{props.UpdatedDate}</time>
+			</div>
+
+			<div className='pr-4 pl-4 content-center border-1 border-gray-300 border-t-transparent rounded-b-lg'>
+				<h1 className='text-xl font-bold text-black-700'>{props.Name}</h1>
+				<p className='text-md text-black-600 line-clamp-3'>
+					{props.ShortDescription}
+				</p>
+			</div>
+
+			<a
+				href=''
+				className='absolute bottom-0 left-0 p-4 text-blue-500 hover:text-blue-700'
+			>
+				Read more
+			</a>
+		</div>
+	)
 }
 
-export default PreviewCard;
+export default PreviewCard
