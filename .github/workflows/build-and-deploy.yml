@@ -56,8 +56,8 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
-             sudo docker ps -aq
-             if [ ! -z "$(sudo docker ps -aq)" ]; then echo "hello"; fi;
+             docker ps -aq
+             if [ ! -z "$(docker ps -aq)" ]; then echo "hello"; fi;
              echo "hello"
              
             EOF
@@ -66,11 +66,11 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
       
-              echo ${{ secrets.GITHUB_TOKEN }} | sudo docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin 
+              echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin 
               
-              sudo docker pull ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
+              docker pull ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
       
-              sudo docker run --name tonkit-web  -p 127.0.0.1:3000:3000 -d ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
+              docker run --name tonkit-web  -p 127.0.0.1:3000:3000 -d ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
       
             EOF
       
