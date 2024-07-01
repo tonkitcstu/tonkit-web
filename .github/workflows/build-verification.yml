@@ -1,4 +1,4 @@
-name: TONKIT Web Build Verification
+name: Build Verification
 run-name: ${{ github.actor }} 
 on: 
   pull_request_target:
