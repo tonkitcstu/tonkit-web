@@ -3,19 +3,22 @@ import Loading from './loading'
 import PreviewCard from '@/components/PreviewCard'
 import SearchBox from '@/components/SearchBox'
 import * as qs from 'qs'
+import Pagination from '@/components/Pagination'
 
-async function getActivities(queryString: string) {
+async function getActivities(queryString: string, currentPage: number) {
+	const pageSize = 6
 	const query = qs.stringify({
 		sort: ['updatedAt:desc'],
 		populate: '*',
-		pagination: {
-			pageSize: 6,
-		},
 		filters: {
 			$or: [
 				{ name: { $containsi: queryString } },
 				{ shortDescription: { $containsi: queryString } },
 			],
+		},
+		pagination: {
+			pageSize: pageSize,
+			page: currentPage,
 		},
 	})
 
@@ -31,15 +34,17 @@ async function getActivities(queryString: string) {
 
 interface SearchParamsProps {
 	searchParams?: {
+		page?: string
 		query?: string
 	}
 }
 
 const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 	const query = searchParams?.query ?? ''
+	const currentPage = Number(searchParams?.page) || 1
 
-	const res = await getActivities(query)
-	const activities = res['data']
+	const { data, meta } = await getActivities(query, currentPage)
+	const activities = data
 
 	const activitieComponents = []
 	for (let i = 0; i < activities.length; i++) {
@@ -70,6 +75,12 @@ const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 						{activitieComponents}
 					</div>
 				</Suspense>
+			</div>
+			<div className='flex justify-center mb-20'>
+				<Pagination
+					currentPage={meta.pagination.page}
+					pageCount={meta.pagination.pageCount}
+				></Pagination>
 			</div>
 		</div>
 	)
