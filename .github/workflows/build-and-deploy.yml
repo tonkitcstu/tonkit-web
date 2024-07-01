@@ -56,9 +56,21 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
-              if [ ! -z "$(docker ps -a)" ]; then docker stop $(docker ps -aq); fi;
-              if [ ! -z "$(docker ps -a)" ]; then docker rm -f $(docker ps -aq); fi;
-              if [ ! -z "$(docker images -a)" ]; then docker rmi -f $(docker images -aq); fi;
+              if [ ! -z "$(docker ps -a)" ]; then 
+                 ids=$(docker ps -aq)
+                 for id in $ids
+                 do
+                    docker stop $id
+                    docker rm -f $id
+                 done
+              fi;
+              if [ ! -z "$(docker images -a)" ]; then 
+                 ids=$(docker images -aq)
+                 for id in $ids
+                 do
+                    docker rmi -f $id
+                 done
+              fi;
              
             EOF
       
