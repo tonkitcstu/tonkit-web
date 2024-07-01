@@ -24,9 +24,9 @@ const SearchBox = ({ placeholder }: { placeholder: string }) => {
 
 	return (
 		<div className='border-2 border-blue-700 rounded-md'>
-			<div className='flex p-2'>
+			<div className='flex m-2'>
 				<svg
-					className='w-6 h-6 p-2 text-gray-800 dark:text-white'
+					className='w-6 h-6 mr-2 text-gray-800 dark:text-white'
 					aria-hidden='true'
 					xmlns='http://www.w3.org/2000/svg'
 					width='24'
