@@ -1,20 +1,57 @@
-const SearchBox = () => {
+'use client'
+
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useDebouncedCallback } from 'use-debounce'
+
+const SearchBox = ({ placeholder }: { placeholder: string }) => {
+	const searchParams = useSearchParams()
+	const { replace } = useRouter()
+	const pathname = usePathname()
+
+	const handleSearch = useDebouncedCallback((term: string) => {
+		console.log(term)
+		const params = new URLSearchParams(searchParams)
+		params.set('page', '1')
+
+		if (term) {
+			params.set('query', term)
+		} else {
+			params.delete('query')
+		}
+
+		replace(`${pathname}?${params.toString()}`)
+	}, 500)
+
 	return (
-		<div className=' relative w-full text-[#7E7D7D]'>
-			<input className='bg-white border border-[#7E7D7D] w-[250px] lg:w-[370px] h-[40px] lg:h-12 px-10 pr-10 rounded-full text-sm focus:outline-none' placeholder="Search here.." />
-			<button type='submit' className='absolute left-4 top-0 lg:top-1 mt-3 mr-4'>
+		<div className='border-2 border-blue-700 rounded-md'>
+			<div className='flex m-2'>
 				<svg
-					className='h-5 w-5 fill-current'
+					className='w-6 h-6 mr-2 text-gray-800 dark:text-white'
+					aria-hidden='true'
 					xmlns='http://www.w3.org/2000/svg'
-					viewBox='0 0 20 20'
+					width='24'
+					height='24'
+					fill='none'
+					viewBox='0 0 24 24'
 				>
 					<path
-						fillRule='evenodd'
-						d='M13.53 14.47a8 8 0 111.414-1.414l3.96 3.96a1 1 0 01-1.414 1.414l-3.96-3.96zM8 14a6 6 0 100-12 6 6 0 000 12z'
-						clipRule='evenodd'
+						className='stroke-blue-700'
+						stroke='currentColor'
+						stroke-linecap='round'
+						stroke-width='2'
+						d='m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z'
 					/>
 				</svg>
-			</button>
+				<input
+					className='outline-none'
+					placeholder={placeholder}
+					onChange={(e) => {
+						handleSearch(e.target.value)
+					}}
+					defaultValue={searchParams.get('query')?.toString()}
+				/>
+				<button type='submit' className=''></button>
+			</div>
 		</div>
 	)
 }

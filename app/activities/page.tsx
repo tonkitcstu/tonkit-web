@@ -1,10 +1,133 @@
+import { Suspense } from 'react'
+import Loading from './loading'
+import PreviewCard from '@/components/PreviewCard'
+import SearchBox from '@/components/SearchBox'
+import * as qs from 'qs'
+import Pagination from '@/components/Pagination'
 
-const Activity = () => {
-  return (
-    <div>
-      Activity
-    </div>
-  );
+async function getActivities(queryString: string, currentPage: number) {
+	const pageSize = 6
+	const query = qs.stringify({
+		sort: ['updatedAt:desc'],
+		populate: '*',
+		filters: {
+			$or: [
+				{ name: { $containsi: queryString } },
+				{ shortDescription: { $containsi: queryString } },
+			],
+		},
+		pagination: {
+			pageSize: pageSize,
+			page: currentPage,
+		},
+	})
+
+	const url = new URL('/api/activities', process.env.HOST)
+	url.search = query
+
+	const res = await fetch(url.href)
+	if (!res.ok) {
+		throw new Error('Failed to fetch data')
+	}
+	return res.json()
 }
 
-export default Activity;
+interface SearchParamsProps {
+	searchParams?: {
+		page?: string
+		query?: string
+	}
+}
+
+const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
+	const query = searchParams?.query ?? ''
+	const currentPage = Number(searchParams?.page) || 1
+
+	const { data, meta } = await getActivities(query, currentPage)
+	const activities = data
+
+	const activitieComponents = []
+	for (let i = 0; i < activities.length; i++) {
+		const activityAttr = activities[i].attributes
+
+		const id = activities[i].id
+		const name = activityAttr.name
+		const shortDescription = activityAttr.shortDescription
+		const updatedDateString = toUpdateDateString(activityAttr.updatedAt)
+
+		let imageSrc = ''
+		if (activityAttr.coverImage.data != null) {
+			imageSrc = process.env.HOST + activityAttr.coverImage.data.attributes.url
+		}
+		activitieComponents.push(
+			activityComponent(id, name, shortDescription, imageSrc, updatedDateString)
+		)
+	}
+
+	return (
+		<div>
+			<div className='flex justify-end mb-10 md:ml-10 md:mr-10'>
+				<SearchBox placeholder='Search activities'></SearchBox>
+			</div>
+			<div className='flex justify-center'>
+				<Suspense fallback={<Loading />}>
+					<div className='grid grid-cols-1 gap-5 mb-20 ml-5 mr-5 lg:grid-cols-3 md:grid-cols-2 md:gap-10 md:ml-10 md:mr-10'>
+						{activitieComponents}
+					</div>
+				</Suspense>
+			</div>
+			<div className='flex justify-center mb-20'>
+				<Pagination
+					currentPage={meta.pagination.page}
+					pageCount={meta.pagination.pageCount}
+				></Pagination>
+			</div>
+		</div>
+	)
+}
+
+function activityComponent(
+	id: string,
+	name: string,
+	shortDescription: string,
+	imageSrc: string,
+	updatedDate: string
+) {
+	return (
+		<PreviewCard
+			key={id}
+			Name={name}
+			ShortDescription={shortDescription}
+			ImageSrc={imageSrc}
+			UpdatedDate={updatedDate}
+		></PreviewCard>
+	)
+}
+
+// TODO
+// Need unit test and make this as utility function
+function toUpdateDateString(updatedAt: string) {
+	const months = [
+		'Jan',
+		'Feb',
+		'Mar',
+		'Apr',
+		'May',
+		'Jun',
+		'Jul',
+		'Aug',
+		'Sep',
+		'Oct',
+		'Nov',
+		'Dec',
+	]
+
+	const date = new Date(updatedAt)
+	const day = String(date.getDate()).padStart(2, '0')
+	const month = months[date.getMonth()]
+	const year = date.getFullYear()
+
+	return `${day} ${month} ${year}`
+}
+
+export default Activity
