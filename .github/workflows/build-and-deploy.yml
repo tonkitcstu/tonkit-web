@@ -56,7 +56,9 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
-              if [ ! -z "$(docker ps -a)" ]; then docker ps -aq; fi;
+              if [ ! -z "$(docker ps -a)" ]; then docker stop $(docker ps -aq); fi;
+              if [ ! -z "$(docker ps -a)" ]; then docker rm -f $(docker ps -aq); fi;
+              if [ ! -z "$(docker images -a)" ]; then docker rmi -f $(docker images -aq); fi;
              
             EOF
       
