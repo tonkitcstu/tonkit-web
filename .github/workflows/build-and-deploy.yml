@@ -56,9 +56,7 @@ jobs:
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
-             docker ps -aq
-             if [ ! -z "$(docker ps -aq)" ]; then echo "hello"; fi;
-             echo "hello"
+             if [ ! -z "$(docker ps -aq)" ]; then docker ps -aq; fi;
              
             EOF
       
