@@ -57,9 +57,7 @@ jobs:
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
              if [ ! -z "$(sudo docker ps -aq)" ]; then echo "hello"; fi;
-
-             container=$(sudo docker ps -aq)
-             echo $container
+             echo "hello"
              
             EOF
       
