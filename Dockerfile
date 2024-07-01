@@ -21,7 +21,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-RUN yarn build --ignore-engines
+RUN yarn build
 
 FROM base AS runner
 WORKDIR /app

@@ -96,7 +96,7 @@ function Pagination({ currentPage, pageCount }: Readonly<PaginationProps>) {
 					className='text-center m-2 w-6 h-6 text-blue-700 outline-none'
 					onKeyDown={(e) => {
 						if (e.key === 'Enter') {
-							let pageNumber = (e.target as HTMLInputElement).value
+							const pageNumber = (e.target as HTMLInputElement).value
 							handleInputEnter(pageNumber)
 						}
 					}}
