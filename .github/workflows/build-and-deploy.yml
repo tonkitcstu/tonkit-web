@@ -57,7 +57,7 @@ jobs:
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
               if [ ! -z "$(docker ps -a)" ]; then 
-                 ids=$(docker ps -a -q)
+                 ids=$$(docker ps -a -q)
                  echo "ids ${ids}"
                  for id in $ids
                  do
