@@ -1,16 +1,10 @@
-import { ErrorBoundary } from "next/dist/client/components/error-boundary"
-import Error from "./error"
+import { ErrorBoundary } from 'react-error-boundary'
+import Error from './error'
 
 export default function ActivityLayout({
-  children,
+	children,
 }: {
-  children: React.ReactNode
+	children: React.ReactNode
 }) {
-  return (
-    <div>
-      <ErrorBoundary fallback={<Error />}>
-        {children}
-      </ErrorBoundary>
-    </div>
-  )
+	return <div>{children}</div>
 }
