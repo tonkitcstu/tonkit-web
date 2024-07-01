@@ -57,7 +57,7 @@ jobs:
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
 
               if [ ! -z "$(docker ps -a)" ]; then 
-                 ids=$(docker ps -aq)
+                 ids=$(docker ps -a -q)
                  for id in $ids
                  do
                     docker stop $id
@@ -65,7 +65,7 @@ jobs:
                  done
               fi;
               if [ ! -z "$(docker images -a)" ]; then 
-                 ids=$(docker images -aq)
+                 ids=$(docker images -a -q)
                  for id in $ids
                  do
                     docker rmi -f $id
