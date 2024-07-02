@@ -79,7 +79,7 @@ jobs:
               -e BACKEND_SCHEME='http' \
               -e BACKEND_HOST='13.250.127.19' \
               -e BACKEND_PORT='1337' \
-              -e BACKEND_URL='http://13.250.127.19:1337'
+              -e BACKEND_URL=''
       
             EOF
       
