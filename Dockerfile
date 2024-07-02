@@ -30,7 +30,6 @@ RUN --mount=type=secret,id=BACKEND_SCHEME \
   export BACKEND_HOST=$(cat /run/secrets/BACKEND_HOST) && \
   export BACKEND_PORT=$(cat /run/secrets/BACKEND_PORT) && \
   export BACKEND_URL=${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT} && \
-  echo $BACKEND_URL && \
   npm run build
 
 
@@ -38,6 +37,14 @@ FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV production
+
+RUN --mount=type=secret,id=BACKEND_SCHEME \
+  --mount=type=secret,id=BACKEND_HOST \
+  --mount=type=secret,id=BACKEND_PORT \
+  export BACKEND_SCHEME=$(cat /run/secrets/BACKEND_SCHEME) && \
+  export BACKEND_HOST=$(cat /run/secrets/BACKEND_HOST) && \
+  export BACKEND_PORT=$(cat /run/secrets/BACKEND_PORT) && \
+  export BACKEND_URL=${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT} && \
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
