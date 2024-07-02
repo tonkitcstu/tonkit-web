@@ -76,9 +76,10 @@ jobs:
               docker run --name tonkit-web \
                 -p 127.0.0.1:3000:3000 \
                 -d ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }} \
-                -e ENV_BACKEND_SCHEME=${{ secrets.BACKEND_SCHEME }} \
-                -e ENV_BACKEND_HOST=${{ secrets.BACKEND_HOST }} \
-                -e ENV_BACKEND_PORT=${{ secrets.BACKEND_PORT }} \
+                -e ENV_BACKEND_SCHEME='${{ secrets.BACKEND_SCHEME }}' \
+                -e ENV_BACKEND_HOST='${{ secrets.BACKEND_HOST }}' \
+                -e ENV_BACKEND_PORT='${{ secrets.BACKEND_PORT }}' \
+                -e ENV_BACKEND_URL='${{ secrets.BACKEND_SCHEME }}://${{ secrets.BACKEND_HOST }}:${{ secrets.BACKEND_PORT }}' 
       
             EOF
       
