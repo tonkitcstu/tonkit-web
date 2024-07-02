@@ -23,28 +23,17 @@ COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED 1
 
-RUN --mount=type=secret,id=BACKEND_SCHEME \
-  --mount=type=secret,id=BACKEND_HOST \
-  --mount=type=secret,id=BACKEND_PORT \
-  export BACKEND_SCHEME=$(cat /run/secrets/BACKEND_SCHEME) && \
-  export BACKEND_HOST=$(cat /run/secrets/BACKEND_HOST) && \
-  export BACKEND_PORT=$(cat /run/secrets/BACKEND_PORT) && \
-  export BACKEND_URL=${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT} && \
-  npm run build
+RUN yarn build
 
 
 FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV production
-
-RUN --mount=type=secret,id=BACKEND_SCHEME \
-  --mount=type=secret,id=BACKEND_HOST \
-  --mount=type=secret,id=BACKEND_PORT \
-  export BACKEND_SCHEME=$(cat /run/secrets/BACKEND_SCHEME) && \
-  export BACKEND_HOST=$(cat /run/secrets/BACKEND_HOST) && \
-  export BACKEND_PORT=$(cat /run/secrets/BACKEND_PORT) && \
-  export BACKEND_URL=${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT} 
+ENV BACKEND_SCHEME http
+ENV BACKEND_HOST 13.250.127.19
+ENV BACKEND_PORT 1337
+ENV BACKEND_URL ${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT}
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
