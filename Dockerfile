@@ -29,7 +29,7 @@ RUN --mount=type=secret,id=BACKEND_SCHEME \
   export BACKEND_SCHEME=$(cat /run/secrets/BACKEND_SCHEME) && \
   export BACKEND_HOST=$(cat /run/secrets/BACKEND_HOST) && \
   export BACKEND_PORT=$(cat /run/secrets/BACKEND_PORT) && \
-  export BACKEND_URL=${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT} && 
+  export BACKEND_URL=${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT}
 
 RUN \
   if [ -f yarn.lock ]; then yarn run build; \
