@@ -21,7 +21,22 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-RUN yarn build
+ENV NEXT_TELEMETRY_DISABLED 1
+
+RUN --mount=type=secret,id=BACKEND_SCHEME \
+  --mount=type=secret,id=BACKEND_HOST \
+  --mount=type=secret,id=BACKEND_PORT \
+  export BACKEND_SCHEME=$(cat /run/secrets/BACKEND_SCHEME) && \
+  export BACKEND_HOST=$(cat /run/secrets/BACKEND_HOST) && \
+  export BACKEND_PORT=$(cat /run/secrets/BACKEND_PORT) && \
+  export BACKEND_URL=${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT} && 
+
+RUN \
+  if [ -f yarn.lock ]; then yarn run build; \
+  elif [ -f package-lock.json ]; then npm run build; \
+  elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm run build; \
+  else echo "Lockfile not found." && exit 1; \
+  fi
 
 FROM base AS runner
 WORKDIR /app

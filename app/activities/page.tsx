@@ -22,7 +22,8 @@ async function getActivities(queryString: string, currentPage: number) {
 		},
 	})
 
-	const url = new URL('/api/activities', process.env.HOST)
+	console.log(process.env.BACKEND_URL)
+	const url = new URL('/api/activities', process.env.BACKEND_URL)
 	url.search = query
 
 	const res = await fetch(url.href)
@@ -57,7 +58,8 @@ const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
 		let imageSrc = ''
 		if (activityAttr.coverImage.data != null) {
-			imageSrc = process.env.HOST + activityAttr.coverImage.data.attributes.url
+			imageSrc =
+				process.env.BACKEND_URL + activityAttr.coverImage.data.attributes.url
 		}
 		activitieComponents.push(
 			activityComponent(id, name, shortDescription, imageSrc, updatedDateString)

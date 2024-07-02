@@ -1,21 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    dirs: ['./'],
-  },
-  typescript: {
-    tsconfigPath: './tsconfig.json',
-  },
-  output: 'standalone',
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'http',
-        hostname: '13.250.127.19',
-        port: '1337',
-      },
-    ],
-  },
+	eslint: {
+		dirs: ['./'],
+	},
+	typescript: {
+		tsconfigPath: './tsconfig.json',
+	},
+	output: 'standalone',
+	images: {
+		remotePatterns: [
+			{
+				protocol: `${process.env.BACKEND_SCHEME}`,
+				hostname: `${process.env.BACKEND_HOST}`,
+				port: `${process.env.BACKEND_PORT}`,
+			},
+		],
+	},
 }
 
 module.exports = nextConfig
