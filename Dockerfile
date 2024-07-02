@@ -35,10 +35,6 @@ FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV production
-ENV BACKEND_SCHEME http
-ENV BACKEND_HOST 13.250.127.19
-ENV BACKEND_PORT 1337
-ENV BACKEND_URL ${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT}
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
