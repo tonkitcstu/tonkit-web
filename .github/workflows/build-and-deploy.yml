@@ -60,14 +60,8 @@ jobs:
       - name: Prune exists images and containers
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
-
-              if [ ! -z "$(docker ps -a)" ]; then 
                   docker container prune -f
-              fi;
-              if [ ! -z "$(docker images -a)" ]; then 
                   docker image prune -a -f
-              fi;
-             
             EOF
       
       - name: Connect server and pull image
