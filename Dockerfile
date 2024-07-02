@@ -22,9 +22,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED 1
-
-RUN npm run build
-
+RUN yarn build
 
 FROM base AS runner
 WORKDIR /app
