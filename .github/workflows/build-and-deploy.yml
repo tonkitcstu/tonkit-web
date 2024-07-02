@@ -78,7 +78,7 @@ jobs:
               -e BACKEND_SCHEME=${{ env.BACKEND_SCHEME }} \
               -e BACKEND_HOST=${{ env.BACKEND_HOST }} \
               -e BACKEND_PORT=${{ env.BACKEND_PORT }} \
-              -e BACKEND_URL=${{ env.BACKEND_SCHEME }}://${{ env.BACKEND_HOST }}:${{ BACKEND_PORT }} \
+              -e BACKEND_URL=${{ env.BACKEND_SCHEME }}://${{ env.BACKEND_HOST }}:${{ env.BACKEND_PORT }} \
               -d ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }} \
       
             EOF
