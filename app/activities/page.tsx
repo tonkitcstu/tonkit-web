@@ -22,7 +22,6 @@ async function getActivities(queryString: string, currentPage: number) {
 		},
 	})
 
-	console.log(process.env.BACKEND_URL)
 	const url = new URL('/api/activities', process.env.BACKEND_URL)
 	url.search = query
 
