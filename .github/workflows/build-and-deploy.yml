@@ -60,6 +60,7 @@ jobs:
       - name: Prune exists images and containers
         run: |
             ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF 
+                  docker container ls --filter "status=running" --format "{{.ID}}" | xargs docker stop
                   docker container prune -f
                   docker image prune -a -f
             EOF
