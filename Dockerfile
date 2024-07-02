@@ -31,7 +31,7 @@ RUN --mount=type=secret,id=BACKEND_SCHEME \
   export BACKEND_PORT=$(cat /run/secrets/BACKEND_PORT) && \
   export BACKEND_URL=${BACKEND_SCHEME}://${BACKEND_HOST}:${BACKEND_PORT}
 
-RUN npm build
+RUN npm run build
 
 FROM base AS runner
 WORKDIR /app
