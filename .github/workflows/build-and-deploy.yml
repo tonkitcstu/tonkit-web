@@ -46,10 +46,6 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
-          secrets: |
-            "BACKEND_SCHEME=${{ vars.BACKEND_SCHEME }}"
-            "BACKEND_HOST=${{ vars.BACKEND_HOST }}"
-            "BACKEND_PORT=${{ vars.BACKEND_PORT }}"
 
       - name: Install ssh keys
         run: |
