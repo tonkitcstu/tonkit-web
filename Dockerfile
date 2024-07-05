@@ -22,13 +22,11 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED 1
-RUN --mount=type=secret,id=BACKEND_SCHEME \
-  --mount=type=secret,id=BACKEND_HOST \
-  --mount=type=secret,id=BACKEND_PORT \
-  export BACKEND_SCHEME=$(cat /run/secrets/BACKEND_SCHEME) && \
-  export BACKEND_HOST=$(cat /run/secrets/BACKEND_HOST) && \
-  export BACKEND_PORT=$(cat /run/secrets/BACKEND_PORT) && \
-  npm run build
+ENV BACKEND_SCHEME=$BACKEND_SCHEME
+ENV BACKEND_HOST=$BACKEND_HOST
+ENV BACKEND_PORT=$BACKEND_PORT
+
+RUN  npm run build
 
 FROM base AS runner
 WORKDIR /app
