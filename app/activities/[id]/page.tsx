@@ -8,6 +8,7 @@ export async function generateStaticParams() {
 	const url = new URL('/api/activities', process.env.BACKEND_URL)
 	const activities = await fetch(url.href).then((res) => res.json())
 
+	/* eslint-disable @typescript-eslint/no-explicit-any */
 	return activities['data'].map((a: any) => ({
 		id: a.id.toString(),
 	}))
