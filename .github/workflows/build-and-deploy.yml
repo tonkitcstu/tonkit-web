@@ -23,9 +23,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
       - name: Log in to the Container registry
         uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
         with:
@@ -42,6 +39,13 @@ jobs:
              -H "X-GitHub-Api-Version: 2022-11-28" \
              https://api.github.com/orgs/${{ github.repository_owner }}/packages/container/tonkit-web
 
+      - name: Create environment:
+        run: |
+          touch .env 
+          echo BACKEND_SCHEME=${{ vars.BACKEND_SCHEME }}
+          echo BACKEND_HOST=${{ vars.BACKEND_HOST }}
+          echo BACKEND_PORT=${{ vars.BACKEND_PORT }}
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
@@ -49,10 +53,6 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
-          build-args: |
-            BACKEND_SCHEME=http
-            BACKEND_HOST=54.169.88.186
-            BACKEND_PORT=1337
             
       - name: Install ssh keys
         run: |
@@ -84,4 +84,4 @@ jobs:
             EOF
       
       - name: Clean Up
-        run: rm -rf ~/.ssh
+        run: rm -rf ~/.ssh .env
