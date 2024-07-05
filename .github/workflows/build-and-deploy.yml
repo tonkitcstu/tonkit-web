@@ -47,9 +47,9 @@ jobs:
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
           build-args: |
-            BACKEND_SCHEME=${{ vars.BACKEND_SCHEME }}
-            BACKEND_HOST=${{ vars.BACKEND_HOST }}
-            BACKEND_PORT=${{ vars.BACKEND_PORT }}
+            BACKEND_SCHEME=$BACKEND_SCHEME
+            BACKEND_HOST=$BACKEND_HOST
+            BACKEND_PORT=$BACKEND_PORT
 
       - name: Install ssh keys
         run: |
@@ -75,7 +75,7 @@ jobs:
       
               docker run --name tonkit-web \
               -p 127.0.0.1:3000:3000 \
-              -e BACKEND_URL=${{ vars.BACKEND_SCHEME }}://${{ vars.BACKEND_HOST }}:${{ vars.BACKEND_PORT }} \
+              -e BACKEND_URL=$BACKEND_SCHEME://$BACKEND_HOST:$BACKEND_PORT \
               -d ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }} \
       
             EOF
