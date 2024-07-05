@@ -40,17 +40,16 @@ jobs:
              https://api.github.com/orgs/${{ github.repository_owner }}/packages/container/tonkit-web
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@f2a1d5e99d037542a71f64918e516c093c6f3fc4
+        uses: docker/build-push-action@v6
         with:
           context: .
           file: ./Dockerfile
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
-          build-args: |
-            BACKEND_SCHEME=${{ vars.BACKEND_SCHEME }}
-            BACKEND_HOST=${{ vars.BACKEND_HOST }}
-            BACKEND_PORT=${{ vars.BACKEND_PORT }}
-
+          build-args: BACKEND_SCHEME=${{ vars.BACKEND_SCHEME }}
+          build-args: BACKEND_HOST=${{ vars.BACKEND_HOST }}
+          build-args: BACKEND_PORT=${{ vars.BACKEND_PORT }}
+            
       - name: Install ssh keys
         run: |
             install -m 600 -D /dev/null ~/.ssh/id_rsa
