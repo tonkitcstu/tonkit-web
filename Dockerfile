@@ -23,6 +23,9 @@ COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED 1
 
+RUN echo "$BACKEND_PORT"
+RUN echo "$BACKEND_HOST"
+
 RUN \
   if [ -f yarn.lock ]; then yarn run build; \
   elif [ -f package-lock.json ]; then npm run build; \
