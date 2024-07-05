@@ -20,6 +20,7 @@
 		"no-redeclare": "error",
 		"@typescript-eslint/no-unused-vars": "warn",
 		"@typescript-eslint/no-extra-semi": "error",
-		"@typescript-eslint/no-redeclare": "error"
+		"@typescript-eslint/no-redeclare": "error",
+		"@typescript-eslint/no-explicit-any": ["off"]
 	}
 }
