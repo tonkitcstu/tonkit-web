@@ -47,9 +47,9 @@ jobs:
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
           build-args: |
-            BACKEND_SCHEME=${{ vars.BACKEND_SCHEME }}
-            BACKEND_HOST=${{ vars.BACKEND_HOST }}
-            BACKEND_PORT=${{ vars.BACKEND_PORT }}
+            BACKEND_SCHEME=http
+            BACKEND_HOST=54.169.88.186
+            BACKEND_PORT=1337
             
       - name: Install ssh keys
         run: |
