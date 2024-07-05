@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 
 module.exports = {
+	plugins: [require('@tailwindcss/typography')],
 	content: ['./components/**/*.{ts,tsx,mdx}', './app/**/*.{ts,tsx,mdx}'],
 	theme: {
 		colors: {

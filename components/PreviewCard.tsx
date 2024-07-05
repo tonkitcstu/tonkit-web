@@ -1,10 +1,11 @@
 import Image from 'next/image'
 
 interface PreviewCardProps {
-	Name: string
-	ImageSrc: string
-	ShortDescription: string
-	UpdatedDate: string
+	name: string
+	imageSrc: string
+	shortDescription: string
+	updatedDate: string
+	href: string
 }
 
 const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
@@ -12,7 +13,7 @@ const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
 		<div className='relative w-80 h-[28rem] overflow-hidden rounded-lg shadow-lg'>
 			<div className='relative h-48 w-full'>
 				<Image
-					src={props.ImageSrc}
+					src={props.imageSrc}
 					alt='No Image'
 					layout='fill'
 					objectFit='cover'
@@ -20,18 +21,18 @@ const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
 			</div>
 
 			<div className='pt-4  pl-4'>
-				<time className='text-sm text-black-400'>{props.UpdatedDate}</time>
+				<time className='text-sm text-black-400'>{props.updatedDate}</time>
 			</div>
 
 			<div className='pr-4 pl-4 content-center border-1 border-gray-300 border-t-transparent rounded-b-lg'>
-				<h1 className='text-xl font-bold text-black-700'>{props.Name}</h1>
+				<h1 className='text-xl font-bold text-black-700'>{props.name}</h1>
 				<p className='text-md text-black-600 line-clamp-3'>
-					{props.ShortDescription}
+					{props.shortDescription}
 				</p>
 			</div>
 
 			<a
-				href=''
+				href={props.href}
 				className='absolute bottom-0 left-0 p-4 text-blue-500 hover:text-blue-700'
 			>
 				Read more
