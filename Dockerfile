@@ -22,9 +22,6 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED 1
-ENV BACKEND_SCHEME=$BACKEND_SCHEME
-ENV BACKEND_HOST=$BACKEND_HOST
-ENV BACKEND_PORT=$BACKEND_PORT
 
 RUN \
   if [ -f yarn.lock ]; then yarn run build; \
