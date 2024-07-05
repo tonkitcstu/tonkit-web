@@ -54,6 +54,7 @@ const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 		const name = activityAttr.name
 		const shortDescription = activityAttr.shortDescription
 		const updatedDateString = toUpdateDateString(activityAttr.updatedAt)
+		const href = '/activities/' + id
 
 		let imageSrc = ''
 		if (activityAttr.coverImage.data != null) {
@@ -61,9 +62,24 @@ const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 				process.env.BACKEND_URL + activityAttr.coverImage.data.attributes.url
 		}
 		activitieComponents.push(
-			activityComponent(id, name, shortDescription, imageSrc, updatedDateString)
+			activityComponent(
+				id,
+				name,
+				shortDescription,
+				imageSrc,
+				updatedDateString,
+				href
+			)
 		)
 	}
+
+	const activitiesBox = (
+		<div
+			className={`grid grid-cols-1 gap-5 mb-20 ml-5 mr-5 lg:grid-cols-3 md:grid-cols-2 md:gap-10 md:ml-10 md:mr-10`}
+		>
+			{activitieComponents.length > 0 ? activitieComponents : <div>hee</div>}
+		</div>
+	)
 
 	return (
 		<div>
@@ -71,11 +87,7 @@ const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 				<SearchBox placeholder='Search activities'></SearchBox>
 			</div>
 			<div className='flex justify-center'>
-				<Suspense fallback={<Loading />}>
-					<div className='grid grid-cols-1 gap-5 mb-20 ml-5 mr-5 lg:grid-cols-3 md:grid-cols-2 md:gap-10 md:ml-10 md:mr-10'>
-						{activitieComponents}
-					</div>
-				</Suspense>
+				<Suspense fallback={<Loading />}>{activitiesBox}</Suspense>
 			</div>
 			<div className='flex justify-center mb-20'>
 				<Pagination
@@ -92,15 +104,17 @@ function activityComponent(
 	name: string,
 	shortDescription: string,
 	imageSrc: string,
-	updatedDate: string
+	updatedDate: string,
+	href: string
 ) {
 	return (
 		<PreviewCard
 			key={id}
-			Name={name}
-			ShortDescription={shortDescription}
-			ImageSrc={imageSrc}
-			UpdatedDate={updatedDate}
+			name={name}
+			shortDescription={shortDescription}
+			imageSrc={imageSrc}
+			updatedDate={updatedDate}
+			href={href}
 		></PreviewCard>
 	)
 }

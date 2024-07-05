@@ -1,30 +1,47 @@
-import Markdown from 'react-markdown'
+import {
+	BlocksRenderer,
+	type BlocksContent,
+} from '@strapi/blocks-react-renderer'
+import * as qs from 'qs'
 
-//export async function generateStaticParams() {
-//  const url = process.env.HOST + '/api/activities'
-//  const activities = await fetch(url).then((res) => res.json());
-//
-//  /* eslint-disable @typescript-eslint/no-explicit-any */
-//  return activities['data'].map((a: any) => ({
-//    id: a.id + "",
-//  }))
-//}
+export async function generateStaticParams() {
+	const url = new URL('/api/activities', process.env.BACKEND_URL)
+	const activities = await fetch(url.href).then((res) => res.json())
 
-
-const Activity = async ({ params }: { params: { id: string } }) => {
-  const url = process.env.HOST + params.id
-  const res = await fetch(url).then((res) => res.json())
-  if (res.error.status != 200) {
-    throw new Error('Failed to fetch data')
-  }
-
-  const activity = res['data']
-  return (
-    <div>
-      <h1>{activity.name}</h1>
-      <Markdown>{activity.attributes.name}</Markdown>
-    </div>
-  )
+	return activities['data'].map((a: any) => ({
+		id: a.id.toString(),
+	}))
 }
 
-export default Activity;
+async function getActivityByID(id: string) {
+	const query = qs.stringify({
+		populate: '*',
+		filters: {
+			$or: [{ id: id }],
+		},
+	})
+
+	const url = new URL('/api/activities', process.env.BACKEND_URL)
+	url.search = query
+
+	const res = await fetch(url.href)
+	if (!res.ok) {
+		throw new Error('Failed to fetch data')
+	}
+	return res.json()
+}
+
+const Activity = async ({ params }: { params: { id: string } }) => {
+	const { data } = await getActivityByID(params.id)
+	const activityAttr = data[0].attributes
+
+	const content: BlocksContent = activityAttr.content
+
+	return (
+		<div className='prose mx-auto'>
+			<BlocksRenderer content={content} />
+		</div>
+	)
+}
+
+export default Activity
