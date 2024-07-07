@@ -15,7 +15,8 @@ function linkStyle(isActive: boolean) {
 }
 
 const NavbarLink: React.FunctionComponent<NavbarLinkProps> = (props) => {
-	const isActive = props.href === usePathname()
+	const mainPath = '/' + usePathname().split('/')[1]
+	const isActive = props.href === mainPath
 	return (
 		<div>
 			<Link href={props.href} className={linkStyle(isActive)}>
