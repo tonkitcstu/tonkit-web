@@ -91,9 +91,9 @@ function Pagination({ currentPage, pageCount }: Readonly<PaginationProps>) {
 				href={createPageURL(currentPage - 1)}
 				isDisabled={currentPage <= 1}
 			></PaginationButton>
-			<div className='border-2 rounded-lg mr-2 border-blue-700'>
+			<div className='border-2 rounded-lg mr-2 border-blue-800 hover:border-blue-600'>
 				<input
-					className='text-center m-2 w-6 h-6 text-blue-700 outline-none'
+					className='text-center m-2 w-6 h-6 text-blue-800 outline-none'
 					onKeyDown={(e) => {
 						if (e.key === 'Enter') {
 							const pageNumber = (e.target as HTMLInputElement).value

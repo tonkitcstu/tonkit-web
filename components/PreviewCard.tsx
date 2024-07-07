@@ -33,7 +33,7 @@ const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
 
 			<a
 				href={props.href}
-				className='absolute bottom-0 left-0 p-4 text-blue-500 hover:text-blue-700'
+				className='absolute bottom-0 left-0 p-4 text-blue-800 hover:text-blue-600'
 			>
 				Read more
 			</a>
