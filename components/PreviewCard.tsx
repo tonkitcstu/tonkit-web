@@ -10,7 +10,7 @@ interface PreviewCardProps {
 
 const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
 	return (
-		<div className='relative w-80 h-[28rem] overflow-hidden rounded-lg shadow-lg'>
+		<div className='relative w-80  h-[28rem] overflow-hidden rounded-lg shadow-lg'>
 			<div className='relative h-48 w-full'>
 				<Image
 					src={props.imageSrc}

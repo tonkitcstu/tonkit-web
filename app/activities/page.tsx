@@ -75,19 +75,25 @@ const Activity = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
 	const activitiesBox = (
 		<div
-			className={`grid grid-cols-1 gap-5 mb-20 ml-5 mr-5 lg:grid-cols-3 md:grid-cols-2 md:gap-10 md:ml-10 md:mr-10`}
+			className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10`}
 		>
-			{activitieComponents.length > 0 ? activitieComponents : <div>hee</div>}
+			{activitieComponents.length > 0 ? (
+				activitieComponents
+			) : (
+				<div>activity not found</div>
+			)}
 		</div>
 	)
 
 	return (
 		<div>
-			<div className='flex justify-end mb-10 md:ml-10 md:mr-10'>
-				<SearchBox placeholder='Search activities'></SearchBox>
-			</div>
-			<div className='flex justify-center'>
-				<Suspense fallback={<Loading />}>{activitiesBox}</Suspense>
+			<div className=''>
+				<div className='mb-20 flex justify-end'>
+					<SearchBox placeholder='Search activities'></SearchBox>
+				</div>
+				<div className='mb-20'>
+					<Suspense fallback={<Loading />}>{activitiesBox}</Suspense>
+				</div>
 			</div>
 			<div className='flex justify-center mb-20'>
 				<Pagination

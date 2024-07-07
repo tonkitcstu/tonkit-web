@@ -41,7 +41,7 @@ const Activity = async ({ params }: { params: { id: string } }) => {
 	const content: BlocksContent = activityAttr.content
 
 	return (
-		<div className='prose-sm md:prose md:mx-auto mx-10'>
+		<div className='prose prose-sm  md:prose-xl md:mx-auto mx-10 mb-20'>
 			<BlocksRenderer content={content} />
 		</div>
 	)
