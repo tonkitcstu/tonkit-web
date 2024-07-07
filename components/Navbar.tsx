@@ -1,15 +1,27 @@
 import NavbarLink from './NavbarLink'
+import Image from 'next/image'
 
 const Navbar: React.FunctionComponent = () => {
 	return (
-		<nav className='sticky z-50 top-0 py-4 px-20 bg-white mb-20 backdrop-blur-lg bg-opacity-30'>
-			<ul className='flex justify-end space-x-5 md:text-xl'>
-				<NavbarLink href='/'>Home</NavbarLink>
-				<NavbarLink href='/activities'>Activities</NavbarLink>
-				<NavbarLink href='/projects'>Projects</NavbarLink>
-				<NavbarLink href='/papers'>Papers</NavbarLink>
-				<NavbarLink href='/members'>Members</NavbarLink>
-			</ul>
+		<nav className='top-0 py-2 md:px-20 mb-20 z-50 sticky bg-white backdrop-blur-lg bg-opacity-30'>
+			<div className='flex justify-between'>
+				<a href='/'>
+					<Image
+						className=''
+						src='/images/icon.svg'
+						alt='No Image'
+						width={59}
+						height={48}
+					/>
+				</a>
+				<ul className='flex items-center space-x-5 md:text-xl'>
+					<NavbarLink href='/'>Home</NavbarLink>
+					<NavbarLink href='/activities'>Activities</NavbarLink>
+					<NavbarLink href='/projects'>Projects</NavbarLink>
+					<NavbarLink href='/papers'>Papers</NavbarLink>
+					<NavbarLink href='/members'>Members</NavbarLink>
+				</ul>
+			</div>
 		</nav>
 	)
 }
