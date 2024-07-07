@@ -1,26 +1,20 @@
+import Image from 'next/image'
 
 const Footer = () => {
-  return (
-    <footer className='bg-blue h-[350px] text-black-100'>
-      <div className='pt-[90px] pl-[90px]'>
-        <div className='grid md:grid-cols-3 gap-16'>
-          <div className='space-y-1'>
-            <h2 className='text-xl font-bold'>TONKIT LAB</h2>
-            <h2 className='text-md font-bold'>Lecture Classroom 2 (LC.2)</h2>
-            <h2 className='text-md font-bold'>Thammasat University Rangsit Campus</h2>
-            <h2 className='text-md font-bold'>Khlongluang, Pathumthani 12120, Thailand</h2>
-
-          </div>
-          <div className='space-y-1'>
-            <h2 className='text-xl font-bold'>ต้นคิดแลป</h2>
-            <h2 className='text-md font-bold'>อาคารบรรยายเรียนรวม 2 (บร.2) </h2>
-            <h2 className='text-md font-bold'>มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต</h2>
-            <h2 className='text-md font-bold'>คลองหลวงปทุมธานี 12120 ประเทศไทย </h2>
-          </div>
-        </div>
-      </div>
-    </footer>
-  )
+	return (
+		<footer className='flex justify-center items-center bg-white h-20 py-10 md:my-0 shadow-[10px_-10px_10px_-10px_rgba(0,0,0,0.1)]'>
+			<Image
+				src='/images/thammasat.svg'
+				alt='No Image'
+				width={202}
+				height={41}
+			/>
+			<h3 className='text-black hidden md:text md:inline-block'>
+				Lecture Classroom 2 (LC.2), LC 109 TONKIT Room, Thammasat University
+				(Rangsit Campus) 10120
+			</h3>
+		</footer>
+	)
 }
 
-export default Footer;
+export default Footer
