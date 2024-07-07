@@ -8,10 +8,13 @@ export async function POST(request: Request) {
 		switch (data.model) {
 			case 'activity':
 				revalidateTag('activity')
+				break
 			case 'project':
 				revalidateTag('project')
+				break
 			case 'member':
 				revalidateTag('member')
+				break
 		}
 	}
 	return Response.json({})
