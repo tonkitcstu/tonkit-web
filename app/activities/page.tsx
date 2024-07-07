@@ -25,7 +25,7 @@ async function getActivities(queryString: string, currentPage: number) {
 	const url = new URL('/api/activities', process.env.BACKEND_URL)
 	url.search = query
 
-	const res = await fetch(url.href)
+	const res = await fetch(url.href, { next: { tags: ['activity'] } })
 	if (!res.ok) {
 		throw new Error('Failed to fetch data')
 	}

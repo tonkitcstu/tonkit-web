@@ -6,7 +6,9 @@ import * as qs from 'qs'
 
 export async function generateStaticParams() {
 	const url = new URL('/api/activities', process.env.BACKEND_URL)
-	const activities = await fetch(url.href).then((res) => res.json())
+	const activities = await fetch(url.href, {
+		next: { tags: ['activity'] },
+	}).then((res) => res.json())
 
 	/* eslint-disable @typescript-eslint/no-explicit-any */
 	return activities['data'].map((a: any) => ({
@@ -25,7 +27,7 @@ async function getActivityByID(id: string) {
 	const url = new URL('/api/activities', process.env.BACKEND_URL)
 	url.search = query
 
-	const res = await fetch(url.href)
+	const res = await fetch(url.href, { next: { tags: ['activity'] } })
 	if (!res.ok) {
 		throw new Error('Failed to fetch data')
 	}
