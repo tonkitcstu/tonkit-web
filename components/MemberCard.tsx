@@ -13,7 +13,7 @@ const MemberCard: React.FunctionComponent<MemberCardProps> = (props) => {
 	return (
 		<Link
 			href={props.href}
-			className='relative w-65  h-[20rem] overflow-hidden rounded-lg shadow-lg hover:shadow-md'
+			className='relative w-65  h-[20rem] overflow-hidden rounded-lg shadow-lg hover:shadow-md hover:bg-gray-100'
 		>
 			<div className='relative h-60 w-full'>
 				<Image

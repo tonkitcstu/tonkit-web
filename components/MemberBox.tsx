@@ -2,12 +2,11 @@ import MemberCard from '@/components/MemberCard'
 import Pagination from '@/components/Pagination'
 import SearchBox from '@/components/SearchBox'
 import * as qs from 'qs'
-
 async function getMembers(queryString: string, currentPage: number) {
 	const pageSize = 8
 	const query = qs.stringify({
 		sort: ['roleTag'],
-		populate: '*',
+		populate: { profileImage: { fields: '*' }, projects: { fields: 'name' } },
 		filters: {
 			$or: [
 				{ firstName: { $containsi: queryString } },
@@ -23,6 +22,7 @@ async function getMembers(queryString: string, currentPage: number) {
 	const url = new URL('/api/members', process.env.BACKEND_URL)
 	url.search = query
 
+	console.log(url.href)
 	const res = await fetch(url.href, { next: { tags: ['member'] } })
 	if (!res.ok) {
 		throw new Error('Failed to fetch data')

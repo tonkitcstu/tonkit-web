@@ -40,6 +40,16 @@ module.exports = {
 				100: '#b3f7eb',
 			},
 			white: '#fbfbfb',
+			gray: {
+				DEFAULT: '#323232',
+				700: '#4b4b4b',
+				600: '#646464',
+				500: '#7e7e7e',
+				400: '#979797',
+				300: '#b0b0b0',
+				200: '#c9c9c9',
+				100: '#f6f6f6',
+			},
 			error: '#F03D3E',
 			carot: {
 				DEFAULT: '#FF9D73',
