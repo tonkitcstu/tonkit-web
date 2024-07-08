@@ -77,7 +77,7 @@ const MemberBox = async ({ query, currentPage }: Readonly<MemberBoxProps>) => {
 				<SearchBox placeholder='Search members'></SearchBox>
 			</div>
 			<div className='mb-20'>{membersBox}</div>
-			<div className='flex justify-center'>
+			<div className='flex justify-center mb-20'>
 				<Pagination
 					currentPage={meta.pagination.page}
 					pageCount={meta.pagination.pageCount}
