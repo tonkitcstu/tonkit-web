@@ -3,6 +3,7 @@ import {
 	type BlocksContent,
 } from '@strapi/blocks-react-renderer'
 import * as qs from 'qs'
+import { toUpdateDateString } from '../../../utils/time'
 
 export async function generateStaticParams() {
 	const url = new URL('/api/activities', process.env.BACKEND_URL)
@@ -43,6 +44,11 @@ const Activity = async ({ params }: { params: { id: string } }) => {
 	return (
 		<div>
 			<div className='prose prose-sm  md:prose-xl md:mx-auto mx-10 mb-20'>
+				<h1>{activityAttr.name}</h1>
+				<h4 className='text-black-400 text-md font-normal'>
+					Published {toUpdateDateString(activityAttr.updatedAt)}
+				</h4>
+				<hr className='h-0.5 my-8 bg-black-200 border-0' />
 				<BlocksRenderer content={content} />
 			</div>
 		</div>
