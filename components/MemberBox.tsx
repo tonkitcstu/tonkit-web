@@ -74,7 +74,7 @@ const MemberBox = async ({ query, currentPage }: Readonly<MemberBoxProps>) => {
 	return (
 		<div>
 			<div className='mb-20 flex justify-end'>
-				<SearchBox placeholder='Search members'></SearchBox>
+				<SearchBox placeholder='Search members' width='41'></SearchBox>
 			</div>
 			<div className='mb-20'>{membersBox}</div>
 			<div className='flex justify-center mb-20'>

@@ -85,7 +85,7 @@ const ActivityBox = async ({
 	return (
 		<div>
 			<div className='mb-20 flex justify-end'>
-				<SearchBox placeholder='Search activities'></SearchBox>
+				<SearchBox placeholder='Search activities' width='80'></SearchBox>
 			</div>
 			<div className='mb-20'>{activitiesBox}</div>
 			<div className='flex justify-center  mb-20'>
