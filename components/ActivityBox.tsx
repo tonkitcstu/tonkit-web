@@ -2,6 +2,7 @@ import PreviewCard from '@/components/PreviewCard'
 import Pagination from '@/components/Pagination'
 import SearchBox from '@/components/SearchBox'
 import * as qs from 'qs'
+import { toUpdateDateString } from '../utils/time'
 
 async function getActivities(queryString: string, currentPage: number) {
 	const pageSize = 6
@@ -115,32 +116,6 @@ function activityComponent(
 			href={href}
 		></PreviewCard>
 	)
-}
-
-// TODO
-// Need unit test and make this as utility function
-function toUpdateDateString(updatedAt: string) {
-	const months = [
-		'Jan',
-		'Feb',
-		'Mar',
-		'Apr',
-		'May',
-		'Jun',
-		'Jul',
-		'Aug',
-		'Sep',
-		'Oct',
-		'Nov',
-		'Dec',
-	]
-
-	const date = new Date(updatedAt)
-	const day = String(date.getDate()).padStart(2, '0')
-	const month = months[date.getMonth()]
-	const year = date.getFullYear()
-
-	return `${day} ${month} ${year}`
 }
 
 export default ActivityBox
