@@ -71,7 +71,7 @@ const ActivityBox = async ({
 	}
 
 	const activitiesBox = (
-		<div
+		<ul
 			className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10`}
 		>
 			{activitieComponents.length > 0 ? (
@@ -79,7 +79,7 @@ const ActivityBox = async ({
 			) : (
 				<div>activity not found</div>
 			)}
-		</div>
+		</ul>
 	)
 
 	return (
