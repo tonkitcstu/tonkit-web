@@ -5,7 +5,7 @@ import * as qs from 'qs'
 import { toUpdateDateString } from '../utils/time'
 
 async function getActivities(queryString: string, currentPage: number) {
-	const pageSize = 6
+	const pageSize = 8
 	const query = qs.stringify({
 		sort: ['updatedAt:desc'],
 		populate: '*',
