@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { useSelectedLayoutSegment } from 'next/navigation'
 
 interface NavbarLinkProps extends React.PropsWithChildren {
 	href: string
@@ -15,8 +15,7 @@ function linkStyle(isActive: boolean) {
 }
 
 const NavbarLink: React.FunctionComponent<NavbarLinkProps> = (props) => {
-	const mainPath = '/' + usePathname().split('/')[1]
-	const isActive = props.href === mainPath
+	const isActive = props.href === '/' + useSelectedLayoutSegment()
 	return (
 		<div>
 			<Link href={props.href} className={linkStyle(isActive)}>
