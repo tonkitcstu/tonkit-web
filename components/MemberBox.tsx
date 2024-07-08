@@ -2,10 +2,9 @@ import MemberCard from '@/components/MemberCard'
 import Pagination from '@/components/Pagination'
 import SearchBox from '@/components/SearchBox'
 import * as qs from 'qs'
-import { toUpdateDateString } from '../utils/time'
 
 async function getMembers(queryString: string, currentPage: number) {
-	const pageSize = 6
+	const pageSize = 8
 	const query = qs.stringify({
 		sort: ['roleTag'],
 		populate: '*',
@@ -78,7 +77,7 @@ const MemberBox = async ({ query, currentPage }: Readonly<MemberBoxProps>) => {
 				<SearchBox placeholder='Search members'></SearchBox>
 			</div>
 			<div className='mb-20'>{membersBox}</div>
-			<div className='flex justify-center'>
+			<div className='flex justify-center mb-20'>
 				<Pagination
 					currentPage={meta.pagination.page}
 					pageCount={meta.pagination.pageCount}

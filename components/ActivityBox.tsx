@@ -5,7 +5,7 @@ import * as qs from 'qs'
 import { toUpdateDateString } from '../utils/time'
 
 async function getActivities(queryString: string, currentPage: number) {
-	const pageSize = 6
+	const pageSize = 12
 	const query = qs.stringify({
 		sort: ['updatedAt:desc'],
 		populate: '*',
@@ -88,7 +88,7 @@ const ActivityBox = async ({
 				<SearchBox placeholder='Search activities'></SearchBox>
 			</div>
 			<div className='mb-20'>{activitiesBox}</div>
-			<div className='flex justify-center'>
+			<div className='flex justify-center  mb-20'>
 				<Pagination
 					currentPage={meta.pagination.page}
 					pageCount={meta.pagination.pageCount}
