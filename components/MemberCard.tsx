@@ -13,9 +13,9 @@ const MemberCard: React.FunctionComponent<MemberCardProps> = (props) => {
 	return (
 		<Link
 			href={props.href}
-			className='relative w-80  h-[26rem] overflow-hidden rounded-lg shadow-lg hover:shadow-md'
+			className='relative w-65  h-[20rem] overflow-hidden rounded-lg shadow-lg hover:shadow-md'
 		>
-			<div className='relative h-80 w-full'>
+			<div className='relative h-60 w-full'>
 				<Image
 					className='object-none object-top'
 					src={props.profileImageSrc}
@@ -24,7 +24,7 @@ const MemberCard: React.FunctionComponent<MemberCardProps> = (props) => {
 					objectFit='cover'
 				/>
 			</div>
-			<div className='mx-4 mt-5'>
+			<div className='mx-4 my-3 flex flex-col items-right'>
 				<div className='flex flex-row text-lg text-black-700'>
 					<h4 className='mr-2'>{props.firstName}</h4>
 					<h4>{props.lastName}</h4>

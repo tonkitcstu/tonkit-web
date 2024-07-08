@@ -3,7 +3,13 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useDebouncedCallback } from 'use-debounce'
 
-const SearchBox = ({ placeholder }: { placeholder: string }) => {
+const SearchBox = ({
+	placeholder,
+	width,
+}: {
+	placeholder: string
+	width: string
+}) => {
 	const searchParams = useSearchParams()
 	const { replace } = useRouter()
 	const pathname = usePathname()
@@ -23,7 +29,9 @@ const SearchBox = ({ placeholder }: { placeholder: string }) => {
 	}, 500)
 
 	return (
-		<div className='w-80 h-12 border-2 border-blue-800 hover:border-blue-600 rounded-md'>
+		<div
+			className={`w-${width} h-12 border-2 border-blue-800 hover:border-blue-600 rounded-md`}
+		>
 			<div className='flex m-2'>
 				<svg
 					className='w-7 h-7 mr-2 text-gray-800 dark:text-white'
