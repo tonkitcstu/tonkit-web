@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 interface PreviewCardProps {
 	name: string
@@ -10,7 +11,10 @@ interface PreviewCardProps {
 
 const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
 	return (
-		<div className='relative w-80  h-[28rem] overflow-hidden rounded-lg shadow-lg hover:shadow-md hover:bg-gray-100'>
+		<Link
+			href={props.href}
+			className='relative w-80  h-[28rem] overflow-hidden rounded-lg shadow-lg hover:shadow-md hover:bg-gray-100'
+		>
 			<div className='relative h-48 w-full'>
 				<Image
 					src={props.imageSrc}
@@ -31,13 +35,10 @@ const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
 				</p>
 			</div>
 
-			<a
-				href={props.href}
-				className='absolute bottom-0 left-0 p-4 text-blue-800 hover:text-blue-600'
-			>
+			<h1 className='absolute bottom-0 left-0 p-4 text-blue-800 hover:text-blue-600 no-underline hover:underline underline-offset-4 decoration-blue-600'>
 				Read more
-			</a>
-		</div>
+			</h1>
+		</Link>
 	)
 }
 
