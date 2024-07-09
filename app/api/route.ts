@@ -1,21 +1,24 @@
-import { revalidateTag } from 'next/cache'
+import { revalidateTag } from 'next/cache';
 
 // TODO
 // Implement token auth when HTTPs is ready.
 export async function POST(request: Request) {
-	const data = await request.json()
-	if (data.model != null) {
-		switch (data.model) {
-			case 'activity':
-				revalidateTag('activity')
-				break
-			case 'project':
-				revalidateTag('project')
-				break
-			case 'member':
-				revalidateTag('member')
-				break
-		}
-	}
-	return Response.json({})
+  const data = await request.json();
+  if (data.model != null) {
+    switch (data.model) {
+      case 'activity':
+        revalidateTag('activity');
+        break;
+      case 'project':
+        revalidateTag('project');
+        break;
+      case 'paper':
+        revalidateTag('paper');
+        break;
+      case 'member':
+        revalidateTag('member');
+        break;
+    }
+  }
+  return Response.json({});
 }
