@@ -35,12 +35,17 @@ async function getProjects(queryString: string, currentPage: number) {
   return res.json();
 }
 
-interface ProjectProps {
-  query: string;
-  currentPage: number;
+interface SearchParamsProps {
+  searchParams?: {
+    page?: string;
+    query?: string;
+  };
 }
 
-const Project = async ({ query, currentPage }: Readonly<ProjectProps>) => {
+const Project = async ({ searchParams }: Readonly<SearchParamsProps>) => {
+  const query = searchParams?.query ?? '';
+  const currentPage = Number(searchParams?.page) || 1;
+
   const { data, meta } = await getProjects(query, currentPage);
   const projects = data;
 
