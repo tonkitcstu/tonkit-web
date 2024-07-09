@@ -1,8 +1,7 @@
-import Image from 'next/image';
+import Link from 'next/link';
 
 interface HorizontalPreviewCardProps {
   name: string;
-  imageSrc: string;
   shortDescription: string;
   updatedDate: string;
   href: string;
@@ -12,27 +11,25 @@ const HorizontalPreviewCard: React.FunctionComponent<
   HorizontalPreviewCardProps
 > = (props) => {
   return (
-    <div className='flex flex-row w-100 h-100 rounded-lg shadow-lg hover:shadow-md hover:bg-gray-100'>
-      <div className='relative w-48 h-48 w-full'>
-        <Image
-          src={props.imageSrc}
-          alt='No Image'
-          layout='fill'
-          objectFit='cover'
-        />
-      </div>
+    <Link
+      href={props.href}
+      className='border p-4 mx-4 md:mx-0 md:h-[10rem] rounded-lg shadow hover:bg-gray-100'
+    >
+      <time className='text-sm text-black-400'>{props.updatedDate}</time>
 
-      <div className='pt-4  pl-4'>
-        <time className='text-sm text-black-400'>{props.updatedDate}</time>
-      </div>
-
-      <div className='pr-4 pl-4 content-center border-1 border-gray-300 border-t-transparent rounded-b-lg'>
-        <h1 className='text-xl font-bold text-black-700'>{props.name}</h1>
-        <p className='text-md text-black-600 line-clamp-3'>
+      <div>
+        <h1 className='text-2xl font-bold text-black-700 hover:underline underline-offset-4'>
+          {props.name}
+        </h1>
+        <p className='text-md text-black-600 line-clamp-3 mb-4'>
           {props.shortDescription}
         </p>
       </div>
-    </div>
+
+      <h1 className='bottom-0 left-0 text-blue-800 hover:text-blue-600 no-underline hover:underline underline-offset-4 decoration-blue-600'>
+        Read more
+      </h1>
+    </Link>
   );
 };
 

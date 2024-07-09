@@ -19,9 +19,9 @@ export async function generateStaticParams() {
 
 async function getActivityByID(id: string) {
   const query = qs.stringify({
-    populate: '*',
+    fields: ['name', 'content', 'updatedAt'],
     filters: {
-      $or: [{ id: id }],
+      id: id,
     },
   });
 
