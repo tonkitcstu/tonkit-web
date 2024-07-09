@@ -2,6 +2,7 @@ import MemberCard from '@/components/MemberCard';
 import Pagination from '@/components/Pagination';
 import SearchBox from '@/components/SearchBox';
 import * as qs from 'qs';
+
 async function getMembers(queryString: string, currentPage: number) {
   const pageSize = 8;
   const query = qs.stringify({
