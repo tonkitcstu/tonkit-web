@@ -70,7 +70,7 @@ const PaperPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
   return (
     <div className=''>
-      <div className='mb-20 flex justify-end'>
+      <div className='mb-8 flex justify-end'>
         <SearchBox placeholder='Search papers' width='40'></SearchBox>
       </div>
       <ul className='grid gap-3 md:gap-4 mb-20'>

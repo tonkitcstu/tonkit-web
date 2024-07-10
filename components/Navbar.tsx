@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 const Navbar: React.FunctionComponent = () => {
   return (
-    <nav className='top-0 py-2 md:px-20 mb-20 z-50 sticky bg-white backdrop-blur-lg bg-opacity-30'>
+    <nav className='top-0 py-2 md:px-20 mb-10 z-50 sticky bg-white backdrop-blur-lg bg-opacity-30'>
       <div className='flex justify-between'>
         <Link href='/'>
           <Image

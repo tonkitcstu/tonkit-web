@@ -56,7 +56,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
     const name = projectAttr.name;
     const shortDescription = projectAttr.shortDescription;
     const updatedDateString = toUpdateDateString(projectAttr.updatedAt);
-    const href = '/project/' + id;
+    const href = '/projects/' + id;
 
     const project: Project = {
       id: id,
@@ -69,8 +69,8 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   }
 
   return (
-    <div className=''>
-      <div className='mb-20 flex justify-end'>
+    <div>
+      <div className='mb-8'>
         <SearchBox placeholder='Search projects' width='40'></SearchBox>
       </div>
       <ul className='grid gap-3 md:gap-4 mb-20'>

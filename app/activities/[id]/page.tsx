@@ -44,7 +44,7 @@ const Activity = async ({ params }: { params: { id: string } }) => {
   return (
     <div>
       <div className='prose prose-sm  md:prose-xl md:mx-auto mx-10 mb-20'>
-        <h1>{activityAttr.name}</h1>
+        <h1 className='font-semibold'>{activityAttr.name}</h1>
         <h4 className='text-black-400 text-md font-normal'>
           Published {toUpdateDateString(activityAttr.updatedAt)}
         </h4>

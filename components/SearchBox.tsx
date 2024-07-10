@@ -30,36 +30,34 @@ const SearchBox = ({
 
   return (
     <div
-      className={`w-${width} h-12 border-2 border-blue-800 hover:border-blue-600 rounded-md`}
+      className={`flex items-center w-${width} h-12 bg-[#e8e8e9] rounded-xl items-stretch`}
     >
-      <div className='flex m-2'>
-        <svg
-          className='w-7 h-7 mr-2 text-gray-800 dark:text-white'
-          aria-hidden='true'
-          xmlns='http://www.w3.org/2000/svg'
-          width='24'
-          height='24'
-          fill='none'
-          viewBox='0 0 24 24'
-        >
-          <path
-            className='stroke-black-500'
-            stroke='currentColor'
-            strokeLinecap='round'
-            strokeWidth='2'
-            d='m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z'
-          />
-        </svg>
-        <input
-          className='outline-none text-black-700 w-full'
-          placeholder={placeholder}
-          onChange={(e) => {
-            handleSearch(e.target.value);
-          }}
-          defaultValue={searchParams.get('query')?.toString()}
+      <svg
+        className='w-7 h-7 m-3 text-gray-800 dark:text-white'
+        aria-hidden='true'
+        xmlns='http://www.w3.org/2000/svg'
+        width='24'
+        height='24'
+        fill='none'
+        viewBox='0 0 24 24'
+      >
+        <path
+          className='stroke-black-500'
+          stroke='currentColor'
+          strokeLinecap='round'
+          strokeWidth='2'
+          d='m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z'
         />
-        <button type='submit' className=''></button>
-      </div>
+      </svg>
+      <input
+        type='text'
+        className='outline-none text-black-700 w-full bg-transparent overflow-hidden'
+        placeholder={placeholder}
+        onChange={(e) => {
+          handleSearch(e.target.value);
+        }}
+        defaultValue={searchParams.get('query')?.toString()}
+      />
     </div>
   );
 };

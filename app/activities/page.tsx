@@ -74,10 +74,10 @@ const ActivityPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   }
 
   return (
-    <div>
-      <div className='mb-20'>
+    <>
+      <div className='size-full mb-20'>
         <Suspense fallback={<Loading />}>
-          <div className='flex justify-end mb-20'>
+          <div className='mb-8 flex justify-end'>
             <SearchBox placeholder='Search activities' width='80'></SearchBox>
           </div>
           <div
@@ -93,7 +93,7 @@ const ActivityPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
           </div>
         </Suspense>
       </div>
-    </div>
+    </>
   );
 };
 
