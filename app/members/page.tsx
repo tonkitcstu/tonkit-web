@@ -4,7 +4,6 @@ import SearchBox from '@/components/SearchBox';
 import * as qs from 'qs';
 
 async function getMembers(queryString: string, currentPage: number) {
-  const pageSize = 8;
   const query = qs.stringify({
     sort: ['roleTag'],
     populate: { profileImage: { fields: '*' }, projects: { fields: 'name' } },
@@ -13,10 +12,6 @@ async function getMembers(queryString: string, currentPage: number) {
         { firstName: { $containsi: queryString } },
         { lastName: { $containsi: queryString } },
       ],
-    },
-    pagination: {
-      pageSize: pageSize,
-      page: currentPage,
     },
   });
 
@@ -42,9 +37,10 @@ const MemberPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
-  const { data, meta } = await getMembers(query, currentPage);
+  const { data } = await getMembers(query, currentPage);
 
-  const members = [];
+  const professors = [];
+  const students = [];
   for (let i = 0; i < data.length; i++) {
     const memberAttr = data[i].attributes;
 
@@ -68,25 +64,38 @@ const MemberPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
       roleTag: roleTag,
       href: href,
     };
-    members.push(member);
+
+    if (memberAttr.roleTag.startsWith('professor')) {
+      professors.push(member);
+    } else {
+      students.push(member);
+    }
   }
 
   return (
     <div>
-      <div className='mb-20 flex justify-end'>
-        <SearchBox placeholder='Search members' width='41'></SearchBox>
-      </div>
+      <h1 className='text-5xl font-light inline-block bg-gradient-to-r from-blue via-blue-500 to-green text-transparent bg-clip-text'>
+        Our members
+      </h1>
+      <p className='block mb-10'>
+        This lab is running by these passionate people who is a hard-core
+        computer nerd
+      </p>
+
+      <h3 className='block text-3xl font-light'>Professors</h3>
+      <hr className='h-0.5 mb-5 mt-3 bg-black-200 border-0' />
+      <ul
+        className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-10`}
+      >
+        <MemberBox members={professors}></MemberBox>
+      </ul>
+      <h3 className='block text-3xl font-light'>Students</h3>
+      <hr className='h-0.5 mb-5 mt-3 bg-black-200 border-0' />
       <ul
         className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-20`}
       >
-        <MemberBox members={members}></MemberBox>
+        <MemberBox members={students}></MemberBox>
       </ul>
-      <div className='flex justify-center mb-20'>
-        <Pagination
-          currentPage={meta.pagination.page}
-          pageCount={meta.pagination.pageCount}
-        ></Pagination>
-      </div>
     </div>
   );
 };

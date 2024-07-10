@@ -1,6 +1,6 @@
-import HorizontalPreviewCard from '@/components/HorizontalPreviewCard';
 import Pagination from '@/components/Pagination';
 import SearchBox from '@/components/SearchBox';
+import ProjectBox, { Project } from '@/components/ProjectBox';
 import * as qs from 'qs';
 import { toUpdateDateString } from '../../utils/time';
 
@@ -42,34 +42,40 @@ interface SearchParamsProps {
   };
 }
 
-const Project = async ({ searchParams }: Readonly<SearchParamsProps>) => {
+const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
   const { data, meta } = await getProjects(query, currentPage);
-  const projects = data;
 
-  const projectComponents = [];
-  for (let i = 0; i < projects.length; i++) {
-    const projectAttr = projects[i].attributes;
+  const projects: Project[] = [];
+  for (let i = 0; i < data.length; i++) {
+    const projectAttr = data[i].attributes;
 
-    const id = projects[i].id;
+    const id = data[i].id;
     const name = projectAttr.name;
     const shortDescription = projectAttr.shortDescription;
     const updatedDateString = toUpdateDateString(projectAttr.updatedAt);
     const href = '/projects/' + id;
 
-    projectComponents.push(
-      projectComponent(id, name, shortDescription, updatedDateString, href)
-    );
+    const project: Project = {
+      id: id,
+      name: name,
+      shortDescription: shortDescription,
+      updatedDateString: updatedDateString,
+      href: href,
+    };
+    projects.push(project);
   }
 
   return (
-    <div className=''>
-      <div className='mb-20 flex justify-end'>
+    <div>
+      <div className='mb-8'>
         <SearchBox placeholder='Search projects' width='40'></SearchBox>
       </div>
-      <ul className='grid gap-3 md:gap-4 mb-20'>{projectComponents}</ul>
+      <ul className='grid gap-3 md:gap-4 mb-20'>
+        <ProjectBox projects={projects} />
+      </ul>
       <div className='flex justify-center  mb-20'>
         <Pagination
           currentPage={meta.pagination.page}
@@ -80,22 +86,4 @@ const Project = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   );
 };
 
-function projectComponent(
-  id: string,
-  name: string,
-  shortDescription: string,
-  updatedDate: string,
-  href: string
-) {
-  return (
-    <HorizontalPreviewCard
-      key={id}
-      name={name}
-      shortDescription={shortDescription}
-      updatedDate={updatedDate}
-      href={href}
-    ></HorizontalPreviewCard>
-  );
-}
-
-export default Project;
+export default ProjectPage;

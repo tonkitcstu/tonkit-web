@@ -1,23 +1,19 @@
-import clsx from 'clsx'
+import Link from 'next/link';
 
-const statusMapper = {
-	onGoing: 'on going',
-	published: 'published',
+interface TagProps {
+  name: string;
+  href: string;
 }
 
-type Status = keyof typeof statusMapper
+const Tag: React.FunctionComponent<TagProps> = (props) => {
+  return (
+    <Link
+      href={props.href}
+      className='text-center w-fit bg-blue-300  text-white hover:bg-gray-200 rounded-2xl px-2'
+    >
+      <h4 className='inline-block p-1 text-[12px]'>{props.name}</h4>
+    </Link>
+  );
+};
 
-const Tag = ({ status }: { status: Status }) => (
-	<span
-		className={clsx(
-			'inline-block w-fit text-center text-[12px] text-white rounded-full px-2',
-			{
-				'bg-carot': status === 'published',
-				'bg-blue': status === 'onGoing',
-			}
-		)}
-	>
-		{statusMapper[status]}
-	</span>
-)
-export default Tag
+export default Tag;

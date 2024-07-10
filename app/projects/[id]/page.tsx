@@ -49,8 +49,8 @@ const Project = async ({ params }: { params: { id: string } }) => {
 
   return (
     <div>
-      <div className='prose prose-sm  md:prose-xl md:mx-auto mx-10 mb-20'>
-        <h1>{projectAttr.name}</h1>
+      <div className='prose prose-sm md:prose-xl md:mx-auto mx-10 mb-20'>
+        <h1 className='font-semibold'>{projectAttr.name}</h1>
         <h4 className='text-black-400 text-md font-normal'>
           Published {toUpdateDateString(projectAttr.updatedAt)}
         </h4>
