@@ -16,7 +16,9 @@ export default function RootLayout({
 }) {
   return (
     <html className='font-kanit' lang='th'>
-      <body className={`flex flex-col flex-1 h-screen bg-white`}>
+      <body
+        className={`flex flex-col flex-1 h-dvh relative bg-white box-border`}
+      >
         <Navbar />
         <main className='mb-auto'> {children} </main>
         <Footer />
@@ -24,5 +26,3 @@ export default function RootLayout({
     </html>
   );
 }
-//
-//

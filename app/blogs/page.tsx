@@ -1,5 +1,5 @@
 import Pagination from '@/components/Pagination';
-import SearchBox from '@/components/SearchBox';
+import NotFound from '@/components/NotFound';
 import BlogBox, { Blog } from '@/components/BlogBox';
 import { toUpdateDateString } from '../../utils/time';
 import { Suspense } from 'react';
@@ -75,31 +75,35 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
   return (
     <>
-      <div className='grid justify-items-center'>
-        <div className='lg:w-[80rem] md:w-[40rem] w-[20rem]'>
-          <Suspense fallback={<Loading />}>
-            <h4 className='mb-3 text-4xl font-normal inline-block text-black'>
-              Blogs
-            </h4>
-            <p className='block mb-10 line-clamp-3 w-full text-xl text-black'>
-              Welcome to the TONKIT Lab Blog! Our blog features the latest lab
-              blogs and insightful posts written by our talented team.
-            </p>
-            <div
-              className={`grid grid-cols-1 gap-2 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-4 mb-20`}
-            >
-              <BlogBox blogs={blogs} />
-            </div>
-            {blogs.length > 0 && (
+      <div className='lg:w-[80rem] md:w-[40rem] w-[20rem]'>
+        <Suspense fallback={<Loading />}>
+          {blogs.length > 0 ? (
+            <>
+              <h4 className='mb-3 text-4xl font-normal inline-block text-black'>
+                Blogs
+              </h4>
+              <p className='block mb-10 line-clamp-3 w-full text-xl text-black'>
+                Welcome to the TONKIT Lab Blog! Our blog features the latest lab
+                blogs and insightful posts written by our talented team.
+              </p>
+              <div
+                className={`grid grid-cols-1 gap-2 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-4 mb-20 box-border`}
+              >
+                <BlogBox blogs={blogs} />
+              </div>
               <div className='flex justify-center mb-20'>
                 <Pagination
                   currentPage={meta.pagination.page}
                   pageCount={meta.pagination.pageCount}
                 ></Pagination>
               </div>
-            )}
-          </Suspense>
-        </div>
+            </>
+          ) : (
+            <div className='flex justify-center items-center h-dvh'>
+              <NotFound shortDescription='Blogs Not Found' />
+            </div>
+          )}
+        </Suspense>
       </div>
     </>
   );

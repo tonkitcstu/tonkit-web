@@ -13,7 +13,7 @@ const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
   return (
     <Link
       href={props.href}
-      className='relative flex flex-col justify-between overflow-hidden rounded-lg shadow-lg hover:shadow-md hover:bg-gray-100'
+      className='relative flex flex-col w-full h-full justify-between overflow-hidden rounded-lg shadow-lg hover:shadow-md hover:bg-gray-100'
     >
       <div className='relative flex-none h-40 md:h-52 w-full'>
         <Image

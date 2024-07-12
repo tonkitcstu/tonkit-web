@@ -28,14 +28,7 @@ const BlogBox = async ({ blogs }: Readonly<BlogBoxProps>) => {
       )
     );
   }
-
-  const blogsBox = (
-    <>
-      {blogComponents.length > 0 ? blogComponents : <div>blog not found</div>}
-    </>
-  );
-
-  return <>{blogsBox}</>;
+  return <>{blogComponents}</>;
 };
 
 function blogComponent(

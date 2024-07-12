@@ -24,7 +24,7 @@ const SearchBox = ({ placeholder }: { placeholder: string }) => {
 
   //bg-[#e8e8e9]
   return (
-    <div className='relative max-w-100'>
+    <div className='relative'>
       <div className='absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none'>
         <svg
           className='w-4 h-4 text-gray-500 dark:text-gray-400'
@@ -44,7 +44,7 @@ const SearchBox = ({ placeholder }: { placeholder: string }) => {
       </div>
       <input
         type='search'
-        className='block w-full h-10 p-4 ps-10 outline-none overflow-hidden rounded-full text-small text-black focus:ring-blue-700 focus:border focus:border-blue-700 bg-[#e8e8e9]'
+        className='block w-full h-9 ps-10 outline-none overflow-hidden rounded-md text-base text-black focus:ring-blue-700 focus:border focus:border-blue-700 bg-[#e8e8e9]'
         placeholder={placeholder}
         onChange={(e) => {
           handleSearch(e.target.value);
