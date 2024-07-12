@@ -1,6 +1,6 @@
 import PreviewCard from '@/components/PreviewCard';
 
-export interface Activity {
+export interface Blog {
   id: string;
   name: string;
   imageSrc: string;
@@ -9,16 +9,16 @@ export interface Activity {
   href: string;
 }
 
-interface ActivityBoxProps {
-  activities: Activity[];
+interface BlogBoxProps {
+  blogs: Blog[];
 }
 
-const ActivityBox = async ({ activities }: Readonly<ActivityBoxProps>) => {
-  const activitieComponents = [];
-  for (let i = 0; i < activities.length; i++) {
-    const a = activities[i];
-    activitieComponents.push(
-      activityComponent(
+const BlogBox = async ({ blogs }: Readonly<BlogBoxProps>) => {
+  const blogComponents = [];
+  for (let i = 0; i < blogs.length; i++) {
+    const a = blogs[i];
+    blogComponents.push(
+      blogComponent(
         a.id,
         a.name,
         a.shortDescription,
@@ -29,20 +29,16 @@ const ActivityBox = async ({ activities }: Readonly<ActivityBoxProps>) => {
     );
   }
 
-  const activitiesBox = (
+  const blogsBox = (
     <>
-      {activitieComponents.length > 0 ? (
-        activitieComponents
-      ) : (
-        <div>activity not found</div>
-      )}
+      {blogComponents.length > 0 ? blogComponents : <div>blog not found</div>}
     </>
   );
 
-  return <>{activitiesBox}</>;
+  return <>{blogsBox}</>;
 };
 
-function activityComponent(
+function blogComponent(
   id: string,
   name: string,
   shortDescription: string,
@@ -62,4 +58,4 @@ function activityComponent(
   );
 }
 
-export default ActivityBox;
+export default BlogBox;

@@ -70,9 +70,6 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
   return (
     <div>
-      <div className='mb-8'>
-        <SearchBox placeholder='Search projects' width='40'></SearchBox>
-      </div>
       <ul className='grid gap-3 md:gap-4 mb-20'>
         <ProjectBox projects={projects} />
       </ul>
