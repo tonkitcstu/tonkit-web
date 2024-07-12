@@ -1,4 +1,4 @@
-import Pagination from '@/components/Pagination';
+import CustomPagination from '@/components/CustomPagination';
 import NotFound from '@/components/NotFound';
 import BlogBox, { Blog } from '@/components/BlogBox';
 import { toUpdateDateString } from '../../utils/time';
@@ -7,7 +7,7 @@ import Loading from './loading';
 import * as qs from 'qs';
 
 async function getBlogs(queryString: string, currentPage: number) {
-  const pageSize = 12;
+  const pageSize = 8;
   const query = qs.stringify({
     sort: ['updatedAt:desc'],
     populate: '*',
@@ -84,7 +84,8 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
               </h4>
               <p className='block mb-10 line-clamp-3 w-full text-xl text-black'>
                 Welcome to the TONKIT Lab Blog! Our blog features the latest lab
-                blogs and insightful posts written by our talented team.
+                blogs, activities, and insightful posts written by our talented
+                team.
               </p>
               <div
                 className={`grid grid-cols-1 gap-2 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-4 mb-20 box-border`}
@@ -92,10 +93,10 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
                 <BlogBox blogs={blogs} />
               </div>
               <div className='flex justify-center mb-20'>
-                <Pagination
+                <CustomPagination
                   currentPage={meta.pagination.page}
                   pageCount={meta.pagination.pageCount}
-                ></Pagination>
+                ></CustomPagination>
               </div>
             </>
           ) : (

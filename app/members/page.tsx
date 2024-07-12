@@ -1,6 +1,4 @@
 import MemberBox, { Member } from '@/components/MemberBox';
-import Pagination from '@/components/Pagination';
-import SearchBox from '@/components/SearchBox';
 import * as qs from 'qs';
 
 async function getMembers(queryString: string, currentPage: number) {

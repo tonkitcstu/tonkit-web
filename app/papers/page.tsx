@@ -1,5 +1,3 @@
-import Pagination from '@/components/Pagination';
-import SearchBox from '@/components/SearchBox';
 import PaperBox, { Paper } from '@/components/PaperBox';
 import * as qs from 'qs';
 import { toUpdateDateString } from '../../utils/time';
@@ -73,12 +71,6 @@ const PaperPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
       <ul className='grid gap-3 md:gap-4 mb-20'>
         <PaperBox papers={papers} />
       </ul>
-      <div className='flex justify-center  mb-20'>
-        <Pagination
-          currentPage={meta.pagination.page}
-          pageCount={meta.pagination.pageCount}
-        ></Pagination>
-      </div>
     </div>
   );
 };
