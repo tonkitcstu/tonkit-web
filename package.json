@@ -11,6 +11,9 @@
 		"format": "pnpm exec prettier ./*.{ts,tsx,css,module.css} -w"
 	},
 	"dependencies": {
+		"@radix-ui/react-avatar": "^1.1.0",
+		"@radix-ui/react-label": "^2.1.0",
+		"@radix-ui/react-separator": "^1.1.0",
 		"@radix-ui/react-slot": "^1.1.0",
 		"@strapi/blocks-react-renderer": "^1.0.1",
 		"@types/qs": "^6.9.15",

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-interface PreviewCardProps {
+interface BlogPreviewCardProps {
   name: string;
   imageSrc: string;
   shortDescription: string;
@@ -9,7 +9,9 @@ interface PreviewCardProps {
   href: string;
 }
 
-const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
+const BlogPreviewCard: React.FunctionComponent<BlogPreviewCardProps> = (
+  props
+) => {
   return (
     <Link
       href={props.href}
@@ -41,4 +43,4 @@ const PreviewCard: React.FunctionComponent<PreviewCardProps> = (props) => {
   );
 };
 
-export default PreviewCard;
+export default BlogPreviewCard;

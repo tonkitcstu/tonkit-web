@@ -1,6 +1,6 @@
 import CustomPagination from '@/components/CustomPagination';
 import NotFound from '@/components/NotFound';
-import BlogBox, { Blog } from '@/components/BlogBox';
+import BlogPreviewCard from '@/components/BlogPreviewCard';
 import { toUpdateDateString } from '../../utils/time';
 import { Suspense } from 'react';
 import Loading from './loading';
@@ -40,13 +40,33 @@ interface SearchParamsProps {
   };
 }
 
+function blogPreviewCard(
+  id: string,
+  name: string,
+  shortDescription: string,
+  imageSrc: string,
+  updatedDate: string,
+  href: string
+) {
+  return (
+    <BlogPreviewCard
+      key={id}
+      name={name}
+      shortDescription={shortDescription}
+      imageSrc={imageSrc}
+      updatedDate={updatedDate}
+      href={href}
+    ></BlogPreviewCard>
+  );
+}
+
 const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
   const { data, meta } = await getBlogs(query, currentPage);
 
-  const blogs: Blog[] = [];
+  const blogPreviewCards = [];
   for (let i = 0; i < data.length; i++) {
     const blogAttr = data[i].attributes;
 
@@ -62,22 +82,23 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
         process.env.BACKEND_URL + blogAttr.coverImage.data.attributes.url;
     }
 
-    const blog: Blog = {
-      id: id,
-      name: name,
-      imageSrc: imageSrc,
-      shortDescription: shortDescription,
-      updatedDateString: updatedDateString,
-      href: href,
-    };
-    blogs.push(blog);
+    blogPreviewCards.push(
+      blogPreviewCard(
+        id,
+        name,
+        shortDescription,
+        imageSrc,
+        updatedDateString,
+        href
+      )
+    );
   }
 
   return (
     <>
       <div className='lg:w-[80rem] md:w-[40rem] w-[20rem]'>
         <Suspense fallback={<Loading />}>
-          {blogs.length > 0 ? (
+          {blogPreviewCards.length > 0 ? (
             <>
               <h4 className='mb-3 text-4xl font-normal inline-block text-black'>
                 Blogs
@@ -90,7 +111,7 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
               <div
                 className={`grid grid-cols-1 gap-2 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-4 mb-20 box-border`}
               >
-                <BlogBox blogs={blogs} />
+                {blogPreviewCards}
               </div>
               <div className='flex justify-center mb-20'>
                 <CustomPagination
