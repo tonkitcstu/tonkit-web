@@ -45,6 +45,9 @@ async function getMemberByID(id: string) {
             fields: ['firstName', 'lastName'],
             populate: { profileImage: { fields: ['url'] } },
           },
+          tags: {
+            fields: ['name'],
+          },
         },
       },
       publication: {
@@ -155,7 +158,7 @@ const Member = async ({ params }: { params: { id: string } }) => {
 
   return (
     <div className='flex gap-3'>
-      <Card className='flex-1 rounded-lg overflow-hidden border-0 w-[22rem]'>
+      <Card className='flex-1 rounded-lg overflow-hidden border-0 w-[22rem] shadow'>
         <div className='relative h-[25rem] w-full'>
           <Image
             className='object-none object-top'

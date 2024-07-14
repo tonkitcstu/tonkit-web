@@ -99,6 +99,7 @@ const PublicationPage = async ({
 
     const tags: Tag[] = [];
     if (publicationAttr.tags != null) {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
       publicationAttr.tags.data.forEach((tag: any) => {
         const tagAttr = tag.attributes;
         tags.push({
@@ -109,6 +110,7 @@ const PublicationPage = async ({
 
     const contributors: Contributor[] = [];
     if (publicationAttr.contributors != null) {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
       publicationAttr.contributors.data.forEach((contributor: any) => {
         const contributorAttr = contributor.attributes;
         contributors.push({

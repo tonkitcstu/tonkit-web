@@ -97,6 +97,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
     const tags: Tag[] = [];
     if (projectAttr.tags != null) {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
       projectAttr.tags.data.forEach((tag: any) => {
         const tagAttr = tag.attributes;
         tags.push({
@@ -107,6 +108,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
     const contributors: Contributor[] = [];
     if (projectAttr.contributors != null) {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
       projectAttr.contributors.data.forEach((contributor: any) => {
         const contributorAttr = contributor.attributes;
         contributors.push({
