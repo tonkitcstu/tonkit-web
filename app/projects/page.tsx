@@ -1,8 +1,14 @@
-import Pagination from '@/components/Pagination';
-import SearchBox from '@/components/SearchBox';
-import ProjectBox, { Project } from '@/components/ProjectBox';
+import CustomPagination from '@/components/CustomPagination';
+import ProjectPreviewCard, {
+  Tag,
+  Contributor,
+  Collabolator,
+} from '@/components/ProjectPreviewCard';
+import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
-import { toUpdateDateString } from '../../utils/time';
+import { toUpdateDateString } from '@/lib/utils';
+import { Suspense } from 'react';
+import Loading from '../blogs/loading';
 
 async function getProjects(queryString: string, currentPage: number) {
   const pageSize = 8;
@@ -12,7 +18,14 @@ async function getProjects(queryString: string, currentPage: number) {
     populate: {
       contributors: {
         fields: ['firstName', 'lastName'],
-        populate: { profileIage: { fields: ['url'] } },
+        populate: { profileImage: { fields: ['url'] } },
+      },
+      collaborators: {
+        fields: ['name'],
+        populate: { profileImage: { fields: ['url'] } },
+      },
+      tags: {
+        fields: ['name'],
       },
     },
     filters: {
@@ -42,13 +55,37 @@ interface SearchParamsProps {
   };
 }
 
+function projectPreviewCard(
+  id: string,
+  name: string,
+  shortDescription: string,
+  updatedDate: string,
+  href: string,
+  tags: Tag[],
+  contributors: Contributor[],
+  collabolators: Collabolator[]
+) {
+  return (
+    <ProjectPreviewCard
+      key={id}
+      name={name}
+      shortDescription={shortDescription}
+      updatedDate={updatedDate}
+      href={href}
+      tags={tags}
+      contributors={contributors}
+      collabolators={collabolators}
+    ></ProjectPreviewCard>
+  );
+}
+
 const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
   const { data, meta } = await getProjects(query, currentPage);
 
-  const projects: Project[] = [];
+  const projectPreviewCards = [];
   for (let i = 0; i < data.length; i++) {
     const projectAttr = data[i].attributes;
 
@@ -58,30 +95,80 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
     const updatedDateString = toUpdateDateString(projectAttr.updatedAt);
     const href = '/projects/' + id;
 
-    const project: Project = {
-      id: id,
-      name: name,
-      shortDescription: shortDescription,
-      updatedDateString: updatedDateString,
-      href: href,
-    };
-    projects.push(project);
+    const tags: Tag[] = [];
+    if (projectAttr.tags != null) {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      projectAttr.tags.data.forEach((tag: any) => {
+        const tagAttr = tag.attributes;
+        tags.push({
+          name: tagAttr.name,
+        });
+      });
+    }
+
+    const contributors: Contributor[] = [];
+    if (projectAttr.contributors != null) {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      projectAttr.contributors.data.forEach((contributor: any) => {
+        const contributorAttr = contributor.attributes;
+        contributors.push({
+          firstName: contributorAttr.firstName,
+          lastName: contributorAttr.lastName,
+          profileImageSrc:
+            process.env.BACKEND_URL +
+            contributorAttr.profileImage.data.attributes.url,
+          href: '/members/' + contributor.id,
+        });
+      });
+    }
+    const collabolators: Collabolator[] = [];
+
+    projectPreviewCards.push(
+      projectPreviewCard(
+        id,
+        name,
+        shortDescription,
+        updatedDateString,
+        href,
+        tags,
+        contributors,
+        collabolators
+      )
+    );
   }
 
   return (
     <div>
-      <div className='mb-8'>
-        <SearchBox placeholder='Search projects' width='40'></SearchBox>
-      </div>
-      <ul className='grid gap-3 md:gap-4 mb-20'>
-        <ProjectBox projects={projects} />
+      <ul className='mx-10'>
+        <Suspense fallback={<Loading />}>
+          {projectPreviewCards.length > 0 ? (
+            <>
+              <h4 className='mb-3 text-4xl font-normal inline-block text-black'>
+                Projects
+              </h4>
+              <p className='block mb-10 line-clamp-3 w-full text-xl text-black'>
+                Welcome to the TONKIT Lab Blog! Our blog features the latest lab
+                blogs, activities, and insightful posts written by our talented
+                team.
+              </p>
+              <ul className='grid gap-3 md:gap-4 mb-20'>
+                {projectPreviewCards}
+              </ul>
+
+              <div className='flex justify-center mb-20'>
+                <CustomPagination
+                  currentPage={meta.pagination.page}
+                  pageCount={meta.pagination.pageCount}
+                ></CustomPagination>
+              </div>
+            </>
+          ) : (
+            <div className='flex justify-center items-center h-dvh'>
+              <NotFound shortDescription='Projects Not Found' />
+            </div>
+          )}
+        </Suspense>
       </ul>
-      <div className='flex justify-center  mb-20'>
-        <Pagination
-          currentPage={meta.pagination.page}
-          pageCount={meta.pagination.pageCount}
-        ></Pagination>
-      </div>
     </div>
   );
 };

@@ -1,5 +1,3 @@
-import HorizontalPreviewCard from './HorizontalPreviewCard';
-
 export interface Paper {
   id: string;
   name: string;
@@ -47,15 +45,7 @@ function paperComponent(
   updatedDate: string,
   href: string
 ) {
-  return (
-    <HorizontalPreviewCard
-      key={id}
-      name={name}
-      shortDescription={shortDescription}
-      updatedDate={updatedDate}
-      href={href}
-    ></HorizontalPreviewCard>
-  );
+  return <div></div>;
 }
 
 export default PaperBox;

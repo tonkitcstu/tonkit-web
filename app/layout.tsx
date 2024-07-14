@@ -1,26 +1,28 @@
-import './globals.css'
-import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
+import './globals.css';
+import type { Metadata } from 'next';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-	title: 'Tonkit Lab',
-	description: '',
-	viewport: 'width=device-width, initial-scale=1.0',
-}
+  title: 'Tonkit Lab',
+  description: '',
+  viewport: 'width=device-width, initial-scale=1.0',
+};
 
 export default function RootLayout({
-	children,
+  children,
 }: {
-	children: React.ReactNode
+  children: React.ReactNode;
 }) {
-	return (
-		<html lang='th'>
-			<body className={`font-kanit flex flex-col h-screen bg-white`}>
-				<Navbar />
-				<main className='mb-auto mx-auto'> {children} </main>
-				<Footer />
-			</body>
-		</html>
-	)
+  return (
+    <html className='font-kanit' lang='th'>
+      <body
+        className={`flex flex-col flex-1 min-h-screen h-dvh relative bg-white box-border`}
+      >
+        <Navbar />
+        <main className='mb-auto'>{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
 }

@@ -3,7 +3,7 @@ import {
   type BlocksContent,
 } from '@strapi/blocks-react-renderer';
 import * as qs from 'qs';
-import { toUpdateDateString } from '../../../utils/time';
+import { toUpdateDateString } from '@/lib/utils';
 
 export async function generateStaticParams() {
   const url = new URL('/api/projects', process.env.BACKEND_URL);
@@ -23,7 +23,6 @@ async function getProjectByID(id: string) {
     populate: {
       contributors: {
         fields: ['firstName', 'lastName'],
-        populate: { profileIage: { fields: ['url'] } },
       },
     },
     filters: {

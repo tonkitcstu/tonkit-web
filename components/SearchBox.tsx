@@ -3,13 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useDebouncedCallback } from 'use-debounce';
 
-const SearchBox = ({
-  placeholder,
-  width,
-}: {
-  placeholder: string;
-  width: string;
-}) => {
+const SearchBox = ({ placeholder }: { placeholder: string }) => {
   const searchParams = useSearchParams();
   const { replace } = useRouter();
   const pathname = usePathname();
@@ -28,30 +22,29 @@ const SearchBox = ({
     replace(`${pathname}?${params.toString()}`);
   }, 500);
 
+  //bg-[#e8e8e9]
   return (
-    <div
-      className={`flex items-center w-${width} h-12 bg-[#e8e8e9] rounded-xl items-stretch`}
-    >
-      <svg
-        className='w-7 h-7 m-3 text-gray-800 dark:text-white'
-        aria-hidden='true'
-        xmlns='http://www.w3.org/2000/svg'
-        width='24'
-        height='24'
-        fill='none'
-        viewBox='0 0 24 24'
-      >
-        <path
-          className='stroke-black-500'
-          stroke='currentColor'
-          strokeLinecap='round'
-          strokeWidth='2'
-          d='m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z'
-        />
-      </svg>
+    <div className='relative'>
+      <div className='absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none'>
+        <svg
+          className='w-4 h-4 text-gray-500 dark:text-gray-400'
+          aria-hidden='true'
+          xmlns='http://www.w3.org/2000/svg'
+          fill='none'
+          viewBox='0 0 20 20'
+        >
+          <path
+            stroke='currentColor'
+            stroke-linecap='round'
+            stroke-linejoin='round'
+            stroke-width='2'
+            d='m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z'
+          />
+        </svg>
+      </div>
       <input
-        type='text'
-        className='outline-none text-black-700 w-full bg-transparent overflow-hidden'
+        type='search'
+        className='block w-full h-9 ps-10 outline-none overflow-hidden rounded-md text-base text-black focus:ring-blue-700 focus:border focus:border-blue-700 bg-[#e8e8e9]'
         placeholder={placeholder}
         onChange={(e) => {
           handleSearch(e.target.value);

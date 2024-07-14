@@ -12,8 +12,8 @@ export async function POST(request: Request) {
       case 'project':
         revalidateTag('project');
         break;
-      case 'paper':
-        revalidateTag('paper');
+      case 'publication':
+        revalidateTag('publication');
         break;
       case 'member':
         revalidateTag('member');
