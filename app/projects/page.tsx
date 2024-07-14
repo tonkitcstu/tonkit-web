@@ -115,6 +115,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
           profileImageSrc:
             process.env.BACKEND_URL +
             contributorAttr.profileImage.data.attributes.url,
+          href: '/members/' + contributor.id,
         });
       });
     }
@@ -136,7 +137,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
   return (
     <div>
-      <ul className=''>
+      <ul className='mx-10'>
         <Suspense fallback={<Loading />}>
           {projectPreviewCards.length > 0 ? (
             <>

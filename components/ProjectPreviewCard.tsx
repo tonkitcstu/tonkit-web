@@ -24,6 +24,7 @@ export interface Contributor {
   firstName: string;
   lastName: string;
   profileImageSrc: string;
+  href: string;
 }
 
 interface ProjectPreviewCardProps {
@@ -44,7 +45,7 @@ function contributorComponents(contributors: Contributor[]) {
         firstName={contributors[i].firstName}
         lastName={contributors[i].lastName}
         profileImageSrc={contributors[i].profileImageSrc}
-        href=''
+        href={contributors[i].href}
       />
     );
   }
@@ -71,7 +72,7 @@ const HorizontalPreviewCard: React.FunctionComponent<
   ProjectPreviewCardProps
 > = (props) => {
   return (
-    <Card className='text-black shadow-md mx-10 md:mx-20'>
+    <Card className='text-black shadow-md'>
       <CardHeader>
         <Link href={props.href}>
           <CardTitle className='text-2xl font-normal hover:underline underline-offset-4'>

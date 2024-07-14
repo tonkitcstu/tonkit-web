@@ -6,7 +6,7 @@ import SearchBox from './SearchBox';
 const Navbar: React.FunctionComponent = () => {
   return (
     <div className='sticky top-0 z-50'>
-      <nav className='flex justify-between items-center h-15 w-screen px-20 py-2 bg-white backdrop-blur-lg bg-opacity-30'>
+      <nav className='hidden md:flex justify-between items-center h-15 w-screen px-20 py-2 bg-white backdrop-blur-lg bg-opacity-30'>
         <Link href='/'>
           <Image
             className='flex items-center'

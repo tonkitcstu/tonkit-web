@@ -23,7 +23,6 @@ async function getProjectByID(id: string) {
     populate: {
       contributors: {
         fields: ['firstName', 'lastName'],
-        populate: { profileIage: { fields: ['url'] } },
       },
     },
     filters: {

@@ -138,7 +138,7 @@ const PublicationPage = async ({
 
   return (
     <div>
-      <ul className=''>
+      <ul className='mx-10'>
         <Suspense fallback={<Loading />}>
           {publicationPreviewCards.length > 0 ? (
             <>
