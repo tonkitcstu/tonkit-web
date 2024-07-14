@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 
 import {
   Card,
@@ -10,8 +9,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import CustomAvatar from './CustomAvatar';
 
 export interface Tag {
   name: string;
@@ -40,29 +39,13 @@ interface ProjectPreviewCardProps {
 function contributorComponents(contributors: Contributor[]) {
   let components = [];
   for (let i = 0; i < contributors.length; i++) {
-    console.log(contributors[i].profileImageSrc);
-    const fallbackName =
-      contributors[i].firstName.charAt(0).toUpperCase() +
-      contributors[i].lastName.charAt(0).toUpperCase();
     components.push(
-      <Avatar className='border-2 border-white'>
-        <AvatarImage
-          asChild
-          src={contributors[i].profileImageSrc}
-          alt='@tonkit'
-        >
-          <Image
-            className='object-none object-top'
-            src={contributors[i].profileImageSrc}
-            alt='@tonkit'
-            layout='fill'
-            objectFit='cover'
-          />
-        </AvatarImage>
-        <AvatarFallback className='bg-blue text-white'>
-          {fallbackName}
-        </AvatarFallback>
-      </Avatar>
+      <CustomAvatar
+        firstName={contributors[i].firstName}
+        lastName={contributors[i].lastName}
+        profileImageSrc={contributors[i].profileImageSrc}
+        href=''
+      />
     );
   }
   return components;
@@ -106,7 +89,7 @@ const HorizontalPreviewCard: React.FunctionComponent<
         <div className='flex items-center space-x-4 '>
           <div>
             <Label className='text-sm font-normal'>Contributors</Label>
-            <ul className='flex gap-2 -space-x-4 rtl:space-x-reverse'>
+            <ul className='flex gap-1 ps-1'>
               {contributorComponents(props.contributors)}
             </ul>
           </div>
