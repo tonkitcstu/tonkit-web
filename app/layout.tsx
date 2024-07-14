@@ -20,7 +20,7 @@ export default function RootLayout({
         className={`flex flex-col flex-1 min-h-screen h-dvh relative bg-white box-border`}
       >
         <Navbar />
-        <main className='mb-auto'> {children} </main>
+        <main className='mb-auto'>{children}</main>
         <Footer />
       </body>
     </html>
