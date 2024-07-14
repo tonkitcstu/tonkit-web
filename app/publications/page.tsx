@@ -1,5 +1,14 @@
+import CustomPagination from '@/components/CustomPagination';
+import PublicationPreviewCard, {
+  Tag,
+  Contributor,
+  Collabolator,
+} from '@/components/PublicationPreviewCard';
+import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
 import { toUpdateDateString } from '../../utils/time';
+import { Suspense } from 'react';
+import Loading from '../blogs/loading';
 
 async function getPublications(queryString: string, currentPage: number) {
   const pageSize = 8;
@@ -9,7 +18,14 @@ async function getPublications(queryString: string, currentPage: number) {
     populate: {
       contributors: {
         fields: ['firstName', 'lastName'],
-        populate: { profileIage: { fields: ['url'] } },
+        populate: { profileImage: { fields: ['url'] } },
+      },
+      collaborators: {
+        fields: ['name'],
+        populate: { profileImage: { fields: ['url'] } },
+      },
+      tags: {
+        fields: ['name'],
       },
     },
     filters: {
@@ -39,6 +55,30 @@ interface SearchParamsProps {
   };
 }
 
+function publicationPreviewCard(
+  id: string,
+  name: string,
+  shortDescription: string,
+  updatedDate: string,
+  href: string,
+  tags: Tag[],
+  contributors: Contributor[],
+  collabolators: Collabolator[]
+) {
+  return (
+    <PublicationPreviewCard
+      key={id}
+      name={name}
+      shortDescription={shortDescription}
+      updatedDate={updatedDate}
+      href={href}
+      tags={tags}
+      contributors={contributors}
+      collabolators={collabolators}
+    ></PublicationPreviewCard>
+  );
+}
+
 const PublicationPage = async ({
   searchParams,
 }: Readonly<SearchParamsProps>) => {
@@ -47,29 +87,87 @@ const PublicationPage = async ({
 
   const { data, meta } = await getPublications(query, currentPage);
 
-  // const publications: Publication[] = [];
-  // for (let i = 0; i < data.length; i++) {
-  //   const publicationAttr = data[i].attributes;
+  const publicationPreviewCards = [];
+  for (let i = 0; i < data.length; i++) {
+    const publicationAttr = data[i].attributes;
 
-  //   const id = data[i].id;
-  //   const name = publicationAttr.name;
-  //   const abstract = publicationAttr.abstract;
-  //   const updatedDateString = toUpdateDateString(publicationAttr.updatedAt);
-  //   const href = publicationAttr.href;
+    const id = data[i].id;
+    const name = publicationAttr.name;
+    const shortDescription = publicationAttr.shortDescription;
+    const updatedDateString = toUpdateDateString(publicationAttr.updatedAt);
+    const href = '/publications/' + id;
 
-  //   const publication: Publication = {
-  //     id: id,
-  //     name: name,
-  //     abstract: abstract,
-  //     updatedDateString: updatedDateString,
-  //     href: href,
-  //   };
-  //   publications.push(publication);
-  // }
+    const tags: Tag[] = [];
+    if (publicationAttr.tags != null) {
+      publicationAttr.tags.data.forEach((tag: any) => {
+        const tagAttr = tag.attributes;
+        tags.push({
+          name: tagAttr.name,
+        });
+      });
+    }
+
+    const contributors: Contributor[] = [];
+    if (publicationAttr.contributors != null) {
+      publicationAttr.contributors.data.forEach((contributor: any) => {
+        const contributorAttr = contributor.attributes;
+        contributors.push({
+          firstName: contributorAttr.firstName,
+          lastName: contributorAttr.lastName,
+          profileImageSrc:
+            process.env.BACKEND_URL +
+            contributorAttr.profileImage.data.attributes.url,
+        });
+      });
+    }
+    const collabolators: Collabolator[] = [];
+
+    publicationPreviewCards.push(
+      publicationPreviewCard(
+        id,
+        name,
+        shortDescription,
+        updatedDateString,
+        href,
+        tags,
+        contributors,
+        collabolators
+      )
+    );
+  }
 
   return (
-    <div className=''>
-      <ul className='grid gap-3 md:gap-4 mb-20'></ul>
+    <div>
+      <ul className=''>
+        <Suspense fallback={<Loading />}>
+          {publicationPreviewCards.length > 0 ? (
+            <>
+              <h4 className='mb-3 text-4xl font-normal inline-block text-black'>
+                Publications
+              </h4>
+              <p className='block mb-10 line-clamp-3 w-full text-xl text-black'>
+                Welcome to the TONKIT Lab Blog! Our blog features the latest lab
+                blogs, activities, and insightful posts written by our talented
+                team.
+              </p>
+              <ul className='grid gap-3 md:gap-4 mb-20'>
+                {publicationPreviewCards}
+              </ul>
+
+              <div className='flex justify-center mb-20'>
+                <CustomPagination
+                  currentPage={meta.pagination.page}
+                  pageCount={meta.pagination.pageCount}
+                ></CustomPagination>
+              </div>
+            </>
+          ) : (
+            <div className='flex justify-center items-center h-dvh'>
+              <NotFound shortDescription='Publications Not Found' />
+            </div>
+          )}
+        </Suspense>
+      </ul>
     </div>
   );
 };

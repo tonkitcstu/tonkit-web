@@ -96,24 +96,28 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
     const href = '/projects/' + id;
 
     const tags: Tag[] = [];
-    projectAttr.tags.data.forEach((tag: any) => {
-      const tagAttr = tag.attributes;
-      tags.push({
-        name: tagAttr.name,
+    if (projectAttr.tags != null) {
+      projectAttr.tags.data.forEach((tag: any) => {
+        const tagAttr = tag.attributes;
+        tags.push({
+          name: tagAttr.name,
+        });
       });
-    });
+    }
 
     const contributors: Contributor[] = [];
-    projectAttr.contributors.data.forEach((contributor: any) => {
-      const contributorAttr = contributor.attributes;
-      contributors.push({
-        firstName: contributorAttr.firstName,
-        lastName: contributorAttr.lastName,
-        profileImageSrc:
-          process.env.BACKEND_URL +
-          contributorAttr.profileImage.data.attributes.url,
+    if (projectAttr.contributors != null) {
+      projectAttr.contributors.data.forEach((contributor: any) => {
+        const contributorAttr = contributor.attributes;
+        contributors.push({
+          firstName: contributorAttr.firstName,
+          lastName: contributorAttr.lastName,
+          profileImageSrc:
+            process.env.BACKEND_URL +
+            contributorAttr.profileImage.data.attributes.url,
+        });
       });
-    });
+    }
     const collabolators: Collabolator[] = [];
 
     projectPreviewCards.push(
