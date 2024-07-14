@@ -1,7 +1,7 @@
 import CustomPagination from '@/components/CustomPagination';
 import NotFound from '@/components/NotFound';
 import BlogPreviewCard from '@/components/BlogPreviewCard';
-import { toUpdateDateString } from '../../utils/time';
+import { toUpdateDateString } from '@/lib/utils';
 import { Suspense } from 'react';
 import Loading from './loading';
 import * as qs from 'qs';

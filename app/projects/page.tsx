@@ -6,7 +6,7 @@ import ProjectPreviewCard, {
 } from '@/components/ProjectPreviewCard';
 import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
-import { toUpdateDateString } from '../../utils/time';
+import { toUpdateDateString } from '@/lib/utils';
 import { Suspense } from 'react';
 import Loading from '../blogs/loading';
 

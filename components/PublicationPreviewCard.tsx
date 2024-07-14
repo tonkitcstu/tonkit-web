@@ -37,7 +37,7 @@ interface PublicationPreviewCardProps {
 }
 
 function contributorComponents(contributors: Contributor[]) {
-  let components = [];
+  const components = [];
   for (let i = 0; i < contributors.length; i++) {
     components.push(
       <CustomAvatar
@@ -52,7 +52,7 @@ function contributorComponents(contributors: Contributor[]) {
 }
 
 function tagComponents(tags: Tag[]) {
-  let components = [];
+  const components = [];
   for (let i = 0; i < tags.length; i++) {
     components.push(
       <Badge

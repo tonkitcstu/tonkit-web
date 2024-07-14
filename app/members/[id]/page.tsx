@@ -1,14 +1,12 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { toUpdateDateString, roleTagToRoleString } from '@/lib/utils';
+import ProjectPreviewCard, {
+  Tag,
+  Contributor,
+  Collabolator,
+} from '@/components/ProjectPreviewCard';
 import Link from 'next/link';
 import Image from 'next/image';
-import { roleTagToRoleString } from '@/lib/utils';
 import * as qs from 'qs';
 
 export async function generateStaticParams() {
@@ -42,6 +40,12 @@ async function getMemberByID(id: string) {
       },
       projects: {
         fields: ['name', 'shortDescription', 'updatedAt'],
+        populate: {
+          contributors: {
+            fields: ['firstName', 'lastName'],
+            populate: { profileImage: { fields: ['url'] } },
+          },
+        },
       },
       publication: {
         fields: ['name', 'href', 'updatedAt'],
@@ -59,6 +63,30 @@ async function getMemberByID(id: string) {
   return res.json();
 }
 
+function projectPreviewCard(
+  id: string,
+  name: string,
+  shortDescription: string,
+  updatedDate: string,
+  href: string,
+  tags: Tag[],
+  contributors: Contributor[],
+  collabolators: Collabolator[]
+) {
+  return (
+    <ProjectPreviewCard
+      key={id}
+      name={name}
+      shortDescription={shortDescription}
+      updatedDate={updatedDate}
+      href={href}
+      tags={tags}
+      contributors={contributors}
+      collabolators={collabolators}
+    ></ProjectPreviewCard>
+  );
+}
+
 const Member = async ({ params }: { params: { id: string } }) => {
   const { data } = await getMemberByID(params.id);
   const memberAttr = data[0].attributes;
@@ -72,9 +100,62 @@ const Member = async ({ params }: { params: { id: string } }) => {
   const gitHubDisplayName =
     memberAttr.gitHub == null ? '-' : memberAttr.gitHub.replace('https://', '');
 
+  const projectPreviewCards = [];
+  if (memberAttr.projects != null) {
+    for (let i = 0; i < memberAttr.projects.data.length; i++) {
+      const projectData = memberAttr.projects.data;
+      const projectAttr = projectData[i].attributes;
+
+      const id = projectData[i].id;
+      const name = projectAttr.name;
+      const shortDescription = projectAttr.shortDescription;
+      const updatedDateString = toUpdateDateString(projectAttr.updatedAt);
+      const href = '/projects/' + id;
+
+      const tags: Tag[] = [];
+      if (projectAttr.tags != null) {
+        projectAttr.tags.data.forEach((tag: any) => {
+          const tagAttr = tag.attributes;
+          tags.push({
+            name: tagAttr.name,
+          });
+        });
+      }
+
+      const contributors: Contributor[] = [];
+      if (projectAttr.contributors != null) {
+        projectAttr.contributors.data.forEach((contributor: any) => {
+          const contributorAttr = contributor.attributes;
+          contributors.push({
+            firstName: contributorAttr.firstName,
+            lastName: contributorAttr.lastName,
+            profileImageSrc:
+              process.env.BACKEND_URL +
+              contributorAttr.profileImage.data.attributes.url,
+            href: '/members/' + contributor.id,
+          });
+        });
+      }
+      const collabolators: Collabolator[] = [];
+
+      projectPreviewCards.push(
+        projectPreviewCard(
+          id,
+          name,
+          shortDescription,
+          updatedDateString,
+          href,
+          tags,
+          contributors,
+          collabolators
+        )
+      );
+    }
+  }
+
   return (
-    <div>
-      <Card className='rounded-lg overflow-hidden border-0 w-[22rem]'>
+    <div className='flex gap-3'>
+      <Card className='flex-1 rounded-lg overflow-hidden border-0 w-[22rem]'>
         <div className='relative h-[25rem] w-full'>
           <Image
             className='object-none object-top'
@@ -84,7 +165,6 @@ const Member = async ({ params }: { params: { id: string } }) => {
             objectFit='cover'
           />
         </div>
-
         <CardContent className='my-3'>
           <div className='flex gap-1 text-black text-3xl'>
             <h4>{`${memberAttr.firstName} ${memberAttr.lastName}`}</h4>
@@ -108,6 +188,9 @@ const Member = async ({ params }: { params: { id: string } }) => {
           </div>
         </CardContent>
       </Card>
+      <div>
+        <ul className='grid gap-3 md:gap-4 mb-20'>{projectPreviewCards}</ul>
+      </div>
     </div>
   );
 };
