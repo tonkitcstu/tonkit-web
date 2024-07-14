@@ -22,7 +22,7 @@ const Navbar: React.FunctionComponent = () => {
           <NavbarLink href='/'>Home</NavbarLink>
           <NavbarLink href='/blogs'>Blogs</NavbarLink>
           <NavbarLink href='/projects'>Projects</NavbarLink>
-          <NavbarLink href='/papers'>Papers</NavbarLink>
+          <NavbarLink href='/publications'>Publications</NavbarLink>
           <NavbarLink href='/members'>Members</NavbarLink>
           <h4 className='text-md text-gray-500 font-light'>|</h4>
           <Link href='https://github.com/tonkitcstu'>
