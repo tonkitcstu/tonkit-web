@@ -69,6 +69,9 @@ const Member = async ({ params }: { params: { id: string } }) => {
       process.env.BACKEND_URL + memberAttr.profileImage.data.attributes.url;
   }
 
+  const gitHubDisplayName =
+    memberAttr.gitHub == null ? '-' : memberAttr.gitHub.replace('https://', '');
+
   return (
     <div>
       <Card className='rounded-lg overflow-hidden border-0 w-[22rem]'>
@@ -91,15 +94,17 @@ const Member = async ({ params }: { params: { id: string } }) => {
             {roleTagToRoleString(memberAttr.roleTag)}
           </h4>
           <div className='my-3'>
-            <h4 className='text-lg text-black'>Email</h4>
-            <h4 className='text-md text-black-400'>
+            <div className='text-lg text-black'>Email</div>
+            <div className='text-md text-black-400'>
               {memberAttr.email ?? '-'}
-            </h4>
-            <h4 className='text-lg text-black'>GitHub</h4>
+            </div>
+            <div className='text-lg text-black'>GitHub</div>
             <Link
               href={memberAttr.gitHub ?? ''}
               className='text-md text-black-400 hover:underline underline-offset-4'
-            ></Link>
+            >
+              <div className='text-md text-black-400'>{gitHubDisplayName}</div>
+            </Link>
           </div>
         </CardContent>
       </Card>

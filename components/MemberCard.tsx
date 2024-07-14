@@ -26,10 +26,10 @@ const MemberCard: React.FunctionComponent<MemberCardProps> = (props) => {
       </div>
       <div className='px-4 py-3 flex flex-col items-right'>
         <div className='flex flex-row text-lg text-black-700'>
-          <h4 className='pr-2'>{props.firstName}</h4>
-          <h4>{props.lastName}</h4>
+          <div className='pr-2'>{props.firstName}</div>
+          <div>{props.lastName}</div>
         </div>
-        <h4 className='text-black-400 text-sm font-normal'>{props.role}</h4>
+        <div className='text-black-400 text-sm font-normal'>{props.role}</div>
       </div>
     </Link>
   );
