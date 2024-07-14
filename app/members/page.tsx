@@ -1,4 +1,4 @@
-import MemberBox, { Member } from '@/components/MemberBox';
+import MemberCard from '@/components/MemberCard';
 import * as qs from 'qs';
 
 async function getMembers(queryString: string, currentPage: number) {
@@ -31,6 +31,45 @@ interface SearchParamsProps {
   };
 }
 
+function memberCard(
+  id: string,
+  firstName: string,
+  lastName: string,
+  profileImageSrc: string,
+  role: string,
+  href: string
+) {
+  return (
+    <MemberCard
+      key={id}
+      firstName={firstName}
+      lastName={lastName}
+      profileImageSrc={profileImageSrc}
+      role={role}
+      href={href}
+    ></MemberCard>
+  );
+}
+
+function roleTagToRoleString(roleTag: string) {
+  const roleMapping: { [key: string]: string } = {
+    professor_0_assistant: 'Assistant Professor',
+    professor_1_accociate: 'Accociate Professor',
+    student_0_phd: 'PhD Student',
+    student_1_master: "Master's Student",
+    student_2_fourth_year: 'Fourth Year Student',
+    student_3_third_year: 'Third Year Student',
+    student_4_second_year: 'Second Year Student',
+    student_5_first_year: 'First Year Student',
+  };
+
+  let role = 'not specific';
+  if (roleMapping[roleTag] != '') {
+    role = roleMapping[roleTag];
+  }
+  return role;
+}
+
 const MemberPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
@@ -49,24 +88,24 @@ const MemberPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
     const href = '/data/' + id;
 
     let profileImageSrc = '';
-    if (memberAttr.profileImage.data != null) {
+    if (memberAttr.profileImage != null) {
       profileImageSrc =
         process.env.BACKEND_URL + memberAttr.profileImage.data.attributes.url;
     }
 
-    const member: Member = {
-      id: id,
-      firstName: firstName,
-      lastName: lastName,
-      profileImageSrc: profileImageSrc,
-      roleTag: roleTag,
-      href: href,
-    };
+    const card = memberCard(
+      id,
+      firstName,
+      lastName,
+      profileImageSrc,
+      roleTagToRoleString(roleTag),
+      href
+    );
 
     if (memberAttr.roleTag.startsWith('professor')) {
-      professors.push(member);
+      professors.push(card);
     } else {
-      students.push(member);
+      students.push(card);
     }
   }
 
@@ -85,14 +124,14 @@ const MemberPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
       <ul
         className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-10`}
       >
-        <MemberBox members={professors}></MemberBox>
+        {professors}
       </ul>
       <h3 className='block text-3xl font-light'>Students</h3>
       <hr className='h-0.5 mb-5 mt-3 bg-black-200 border-0' />
       <ul
         className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-20`}
       >
-        <MemberBox members={students}></MemberBox>
+        {students}
       </ul>
     </div>
   );

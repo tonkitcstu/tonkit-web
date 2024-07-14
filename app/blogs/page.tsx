@@ -77,7 +77,7 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
     const href = '/blogs/' + id;
 
     let imageSrc = '';
-    if (blogAttr.coverImage.data != null) {
+    if (blogAttr.coverImage != null) {
       imageSrc =
         process.env.BACKEND_URL + blogAttr.coverImage.data.attributes.url;
     }
