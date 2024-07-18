@@ -12,7 +12,6 @@ async function getMembers(queryString: string, currentPage: number) {
   const url = new URL('/api/members', process.env.BACKEND_URL);
   url.search = query;
 
-  console.log(url.href);
   const res = await fetch(url.href, { next: { tags: ['member'] } });
   if (!res.ok) {
     throw new Error('Failed to fetch data');
