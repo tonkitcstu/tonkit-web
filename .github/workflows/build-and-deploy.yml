@@ -49,7 +49,7 @@ jobs:
           echo TONKIT_SCHEME=${{ vars.TONKIT_SCHEME }} >> .env
           echo TONKIT_HOST=${{ vars.TONKIT_HOST }} >> .env
           echo TONKIT_PORT=${{ vars.TONKIT_PORT }} >> .env
-          echo TONKIT_URL=${{ vars.TONKIT_SCHEME }}://${{ vars.TONKIT_HOST }}:${{ vars.TONKIT_PORT }} >> .env
+          echo NEXT_PUBLIC_TONKIT_URL=${{ vars.TONKIT_SCHEME }}://${{ vars.TONKIT_HOST }}:${{ vars.TONKIT_PORT }} >> .env
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
