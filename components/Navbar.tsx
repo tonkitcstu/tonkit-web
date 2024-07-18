@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import NavbarLink from './NavbarLink';
 import Image from 'next/image';
-import SearchBox from './SearchBox';
+import SearchBox from './Search/SearchBox';
 
 const Navbar: React.FunctionComponent = () => {
   return (
@@ -17,7 +17,7 @@ const Navbar: React.FunctionComponent = () => {
           />
         </Link>
         <ul className='flex space-x-5 md:text-xl items-center'>
-          <SearchBox placeholder='Search'></SearchBox>
+          <SearchBox></SearchBox>
           <h4 className='text-md text-gray-500 font-light'>|</h4>
           <NavbarLink href='/'>Home</NavbarLink>
           <NavbarLink href='/blogs'>Blogs</NavbarLink>

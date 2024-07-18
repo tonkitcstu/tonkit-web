@@ -1,6 +1,3 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import SearchBox from './SearchBox';
 import {
   Breadcrumb,
   BreadcrumbItem,

@@ -8,6 +8,7 @@ import ProjectPreviewCard, {
 import Link from 'next/link';
 import Image from 'next/image';
 import * as qs from 'qs';
+import NotFound from '@/components/NotFound';
 
 export async function generateStaticParams() {
   const url = new URL('/api/members', process.env.BACKEND_URL);
@@ -157,8 +158,8 @@ const Member = async ({ params }: { params: { id: string } }) => {
   }
 
   return (
-    <div className='flex gap-3'>
-      <Card className='flex-1 rounded-lg overflow-hidden border-0 w-[22rem] shadow'>
+    <div className='container-xl flex gap-3 items-start'>
+      <Card className='flex-1 rounded-lg overflow-hidden border-0 w-[22rem] sticky top-16 shadow'>
         <div className='relative h-[25rem] w-full'>
           <Image
             className='object-none object-top'
@@ -192,7 +193,13 @@ const Member = async ({ params }: { params: { id: string } }) => {
         </CardContent>
       </Card>
       <div>
-        <ul className='grid gap-3 md:gap-4 mb-20'>{projectPreviewCards}</ul>
+        {projectPreviewCards.length > 0 ? (
+          <>
+            <ul className='grid gap-3 md:gap-4 mb-20'>{projectPreviewCards}</ul>
+          </>
+        ) : (
+          <></>
+        )}
       </div>
     </div>
   );
