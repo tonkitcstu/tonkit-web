@@ -46,6 +46,10 @@ jobs:
           echo BACKEND_HOST=${{ vars.BACKEND_HOST }} >> .env
           echo BACKEND_PORT=${{ vars.BACKEND_PORT }} >> .env
           echo BACKEND_URL=${{ vars.BACKEND_SCHEME }}://${{ vars.BACKEND_HOST }}:${{ vars.BACKEND_PORT }} >> .env
+          echo TONKIT_SCHEME=${{ vars.TONKIT_SCHEME }} >> .env
+          echo TONKIT_HOST=${{ vars.TONKIT_HOST }} >> .env
+          echo TONKIT_PORT=${{ vars.TONKIT_PORT }} >> .env
+          echo TONKIT_URL=${{ vars.TONKIT_SCHEME }}://${{ vars.TONKIT_HOST }}:${{ vars.TONKIT_PORT }} >> .env
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6

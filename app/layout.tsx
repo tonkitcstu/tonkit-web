@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html className='font-kanit' lang='th'>
+    <html className='font-kanit' lang='en'>
       <body
         className={`flex flex-col flex-1 min-h-screen h-dvh relative bg-white box-border`}
       >

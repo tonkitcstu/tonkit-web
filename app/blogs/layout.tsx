@@ -8,6 +8,6 @@ export default function BlogLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className='mt-10 flex justify-center items-center'>{children}</div>
+    <main className='mt-10 flex justify-center items-center'>{children}</main>
   );
 }

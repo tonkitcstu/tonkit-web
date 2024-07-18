@@ -9,8 +9,9 @@ import * as qs from 'qs';
 import { toUpdateDateString } from '@/lib/utils';
 import { Suspense } from 'react';
 import Loading from '../blogs/loading';
+import { getProjects } from '@/utils/getProjects';
 
-async function getProjects(queryString: string, currentPage: number) {
+function customQuery(queryString: string, currentPage: number) {
   const pageSize = 8;
   const query = qs.stringify({
     sort: ['updatedAt:desc'],
@@ -36,16 +37,7 @@ async function getProjects(queryString: string, currentPage: number) {
       page: currentPage,
     },
   });
-
-  const url = new URL('/api/projects', process.env.BACKEND_URL);
-  url.search = query;
-
-  console.log(url.href);
-  const res = await fetch(url.href, { next: { tags: ['project'] } });
-  if (!res.ok) {
-    throw new Error('Failed to fetch data');
-  }
-  return res.json();
+  return query;
 }
 
 interface SearchParamsProps {
@@ -83,7 +75,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
-  const { data, meta } = await getProjects(query, currentPage);
+  const { data, meta } = await getProjects(customQuery(query, currentPage));
 
   const projectPreviewCards = [];
   for (let i = 0; i < data.length; i++) {

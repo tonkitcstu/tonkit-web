@@ -2,11 +2,12 @@ import CustomPagination from '@/components/CustomPagination';
 import NotFound from '@/components/NotFound';
 import BlogPreviewCard from '@/components/BlogPreviewCard';
 import { toUpdateDateString } from '@/lib/utils';
+import { getBlogs } from '@/utils/getBlogs';
 import { Suspense } from 'react';
 import Loading from './loading';
 import * as qs from 'qs';
 
-async function getBlogs(queryString: string, currentPage: number) {
+function customQuery(queryString: string, currentPage: number) {
   const pageSize = 8;
   const query = qs.stringify({
     sort: ['updatedAt:desc'],
@@ -22,15 +23,7 @@ async function getBlogs(queryString: string, currentPage: number) {
       page: currentPage,
     },
   });
-
-  const url = new URL('/api/blogs', process.env.BACKEND_URL);
-  url.search = query;
-
-  const res = await fetch(url.href, { next: { tags: ['blog'] } });
-  if (!res.ok) {
-    throw new Error('Failed to fetch data');
-  }
-  return res.json();
+  return query;
 }
 
 interface SearchParamsProps {
@@ -64,7 +57,7 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
-  const { data, meta } = await getBlogs(query, currentPage);
+  const { data, meta } = await getBlogs(customQuery(query, currentPage));
 
   const blogPreviewCards = [];
   for (let i = 0; i < data.length; i++) {
