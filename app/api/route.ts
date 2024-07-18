@@ -18,6 +18,9 @@ export async function POST(request: Request) {
       case 'member':
         revalidateTag('member');
         break;
+      case 'collaborator':
+        revalidateTag('collaborator');
+        break;
     }
   }
   return Response.json({});
