@@ -20,7 +20,7 @@ const BlogPreviewCard: React.FunctionComponent<BlogPreviewCardProps> = (
       <div className='relative flex-none h-40 md:h-52 w-full'>
         <Image
           src={props.imageSrc}
-          alt='No Image'
+          alt='@tonkit'
           layout='fill'
           objectFit='cover'
         />

@@ -103,12 +103,16 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
       /* eslint-disable @typescript-eslint/no-explicit-any */
       projectAttr.contributors.data.forEach((contributor: any) => {
         const contributorAttr = contributor.attributes;
+        let profileImageSrc = '';
+        if (contributorAttr.profileImage) {
+          profileImageSrc =
+            process.env.BACKEND_URL +
+            contributorAttr.profileImage.data.attributes.url;
+        }
         contributors.push({
           firstName: contributorAttr.firstName,
           lastName: contributorAttr.lastName,
-          profileImageSrc:
-            process.env.BACKEND_URL +
-            contributorAttr.profileImage.data.attributes.url,
+          profileImageSrc: profileImageSrc,
           href: '/members/' + contributor.id,
         });
       });

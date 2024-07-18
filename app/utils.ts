@@ -41,3 +41,14 @@ export async function getCollaborators(query: string) {
   }
   return res.json();
 }
+
+export async function getGalleries(query: string) {
+  const url = new URL('/api/galleries', process.env.BACKEND_URL);
+  url.search = query;
+
+  const res = await fetch(url.href, { next: { tags: ['galleries'] } });
+  if (!res.ok) {
+    throw new Error('Failed to fetch data');
+  }
+  return res.json();
+}
