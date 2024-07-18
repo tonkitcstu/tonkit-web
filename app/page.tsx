@@ -55,9 +55,9 @@ const Home = async () => {
         </div>
       </div>
 
-      <div className='bg-[#e7f5fc] w-full flex flex-col items-center justify-center p-40'>
-        <div className='text-5xl font-semibold text-black pb-20'>
-          Our Collaborators
+      <div className='bg-[#e7f5fc] w-full flex flex-col items-center justify-center p-20'>
+        <div className='text-4xl font-normal text-blue-700 pb-16'>
+          OUR COLLABORATORS
         </div>
         <div className='grid grid-cols-3 gap-x-10 md:gap-x-36 gap-y-10 items-center max-w-3xl'>
           {collaborators}
