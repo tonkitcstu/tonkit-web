@@ -13,7 +13,7 @@ const MemberCard: React.FunctionComponent<MemberCardProps> = (props) => {
   return (
     <Link
       href={props.href}
-      className='relative h-[20rem] overflow-hidden rounded-lg shadow-lg hover:shadow-md hover:bg-gray-100'
+      className='relative h-auto w-auto  overflow-hidden rounded-lg shadow-lg hover:shadow-md hover:bg-gray-100'
     >
       <div className='relative h-60 w-full'>
         <Image
@@ -25,9 +25,8 @@ const MemberCard: React.FunctionComponent<MemberCardProps> = (props) => {
         />
       </div>
       <div className='px-4 py-3 flex flex-col items-right'>
-        <div className='flex flex-row text-lg text-black-700'>
-          <div className='pr-2'>{props.firstName}</div>
-          <div>{props.lastName}</div>
+        <div className='flex flex-wrap text-lg text-black-700'>
+          <div className='pr-2'>{`${props.firstName} ${props.lastName}`}</div>
         </div>
         <div className='text-black-400 text-sm font-normal'>{props.role}</div>
       </div>

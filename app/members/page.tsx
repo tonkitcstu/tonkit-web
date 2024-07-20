@@ -78,14 +78,14 @@ const MemberPage = async () => {
         computer nerd
       </p>
 
-      <h3 className='block text-3xl font-light'>Professors</h3>
+      <div className='block text-3xl font-light'>Professors</div>
       <hr className='bg-black-200 my-5' />
       <ul
         className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-10`}
       >
         {professors}
       </ul>
-      <h3 className='block text-3xl font-light'>Students</h3>
+      <div className='block text-3xl font-light'>Students</div>
       <hr className='bg-black-200 my-5' />
       <ul
         className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-20`}
