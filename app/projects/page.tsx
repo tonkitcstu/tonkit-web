@@ -113,7 +113,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
           firstName: contributorAttr.firstName,
           lastName: contributorAttr.lastName,
           profileImageSrc: profileImageSrc,
-          href: '/members/' + contributor.id,
+          href: `/members/${contributor.id}/projects`,
         });
       });
     }
