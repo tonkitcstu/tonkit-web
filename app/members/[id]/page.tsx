@@ -30,6 +30,7 @@ async function getMemberByID(id: string) {
     fields: [
       'firstName',
       'lastName',
+      'researchInterest',
       'updatedAt',
       'roleTag',
       'email',
@@ -158,9 +159,9 @@ const Member = async ({ params }: { params: { id: string } }) => {
   }
 
   return (
-    <div className='container-xl flex gap-3 items-start'>
-      <Card className='flex-1 rounded-lg overflow-hidden border-0 w-[22rem] sticky top-16 shadow'>
-        <div className='relative h-[25rem] w-full'>
+    <div className='container-xl flex flex-col gap-3 w-full max-w-[70rem]'>
+      <Card className='flex w-full rounded-lg overflow-hidden border-0 text-black shadow'>
+        <div className='relative h-full w-full max-w-[18rem]'>
           <Image
             className='object-none object-top'
             src={imageSrc}
@@ -170,19 +171,24 @@ const Member = async ({ params }: { params: { id: string } }) => {
           />
         </div>
         <CardContent className='my-3'>
-          <div className='flex gap-1 text-black text-3xl'>
+          <div className='flex gap-1 text-3xl'>
             <h4>{`${memberAttr.firstName} ${memberAttr.lastName}`}</h4>
           </div>
-
           <h4 className='text-md font-normal text-black-400'>
             {roleTagToRoleString(memberAttr.roleTag)}
           </h4>
-          <div className='my-3'>
-            <div className='text-lg text-black'>Email</div>
+          <div className='flex flex-col mt-3'>
+            <div className='text-lg'>Research Interest</div>
+            <div className='text-md text-black-400'>
+              {memberAttr.researchInterest ?? '-'}
+            </div>
+          </div>
+          <div className='flex flex-col mt-3'>
+            <div className='text-lg'>Email</div>
             <div className='text-md text-black-400'>
               {memberAttr.email ?? '-'}
             </div>
-            <div className='text-lg text-black'>GitHub</div>
+            <div className='text-lg'>GitHub</div>
             <Link
               href={memberAttr.gitHub ?? ''}
               className='text-md text-black-400 hover:underline underline-offset-4'
