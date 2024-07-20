@@ -1,6 +1,8 @@
 import CollaboratorCard from '@/components/CollaboratorCard';
+import { getCollaborators, getGalleries } from './utils';
+import Image from 'next/image';
 import * as qs from 'qs';
-import { getCollaborators } from './utils';
+import HightlightCard from '@/components/HightlightCard';
 
 function customCollaboratorQuery() {
   const query = qs.stringify({
@@ -15,19 +17,24 @@ function customCollaboratorQuery() {
   return query;
 }
 
-function collaboratorCard(name: string, href: string, profileImageSrc: string) {
-  return (
-    <CollaboratorCard
-      name={name}
-      href={href}
-      profileImageSrc={profileImageSrc}
-    />
-  );
+function customGalleryQuery(targetGallery: string) {
+  const query = qs.stringify({
+    filters: {
+      name: targetGallery,
+    },
+    sort: ['updatedAt:desc'],
+    fields: ['name', 'updatedAt'],
+    populate: {
+      images: {
+        fields: ['url'],
+      },
+    },
+  });
+  return query;
 }
 
-const Home = async () => {
+async function collaboratorCards() {
   const { data } = await getCollaborators(customCollaboratorQuery());
-
   const collaborators = [];
   for (let i = 0; i < data.length; i++) {
     const collaboratorAttr = data[i].attributes;
@@ -38,23 +45,58 @@ const Home = async () => {
       process.env.BACKEND_URL +
       collaboratorAttr.profileImage.data.attributes.url;
 
-    collaborators.push(collaboratorCard(name, href, profileImageSrc));
+    collaborators.push(
+      <CollaboratorCard
+        name={name}
+        href={href}
+        profileImageSrc={profileImageSrc}
+      />
+    );
   }
+  return collaborators;
+}
 
+async function hightlightCards() {
+  const { data } = await getGalleries(customGalleryQuery('homeHightlight'));
+  const galleries = [];
+  for (let i = 0; i < data.length; i++) {
+    const galleryAttr = data[i].attributes;
+
+    if (galleryAttr.images) {
+      for (let j = 0; j < galleryAttr.images.data.length; j++) {
+        const imageSrc =
+          process.env.BACKEND_URL + galleryAttr.images.data[j].attributes.url;
+        galleries.push(<HightlightCard imageSrc={imageSrc} />);
+      }
+    }
+  }
+  return galleries;
+}
+
+const Home = async () => {
+  const collaborators = await collaboratorCards();
+  const hightlights = await hightlightCards();
   return (
-    <div className='flex flex-col items-center justify-center'>
+    <div className='flex flex-col justify-center items-center'>
       <div className='flex flex-col justify-center items-center w-screen h-screen'>
-        <div className='text-center w-fit h-fit top-[28rem] absolute'>
-          <h1 className='text-7xl md:text-9xl font-light inline-block bg-gradient-to-r from-blue via-blue-500 to-green text-transparent bg-clip-text'>
+        <div className='absolute flex flex-col items-center top-[28rem]'>
+          <h1 className='w-fit text-7xl md:text-9xl font-light inline-block bg-gradient-to-r from-blue via-blue-500 to-green text-transparent bg-clip-text'>
             TONKIT
           </h1>
-          <h5 className='text-md md:text-lg font-light'>
+          <span className='text-md md:text-lg font-light'>
             The Internet of Things, cloud, Networking and knowledge using.
             Information technology lab
-          </h5>
+          </span>
         </div>
       </div>
-
+      <div className='h-screen w-full flex justify-center items-center bg-[#f1f9fd]'>
+        <div className='relative flex overflow-x-hidden'>
+          <div className='flex py-12 animate-marquee'>{hightlights}</div>
+          <div className='absolute top-0 flex py-12 animate-marquee2'>
+            {hightlights}
+          </div>
+        </div>
+      </div>
       <div className='bg-[#e7f5fc] w-full flex flex-col items-center justify-center p-20'>
         <div className='text-4xl font-normal text-blue-700 pb-16'>
           OUR COLLABORATORS

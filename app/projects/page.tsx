@@ -103,13 +103,17 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
       /* eslint-disable @typescript-eslint/no-explicit-any */
       projectAttr.contributors.data.forEach((contributor: any) => {
         const contributorAttr = contributor.attributes;
+        let profileImageSrc = '';
+        if (contributorAttr.profileImage) {
+          profileImageSrc =
+            process.env.BACKEND_URL +
+            contributorAttr.profileImage.data.attributes.url;
+        }
         contributors.push({
           firstName: contributorAttr.firstName,
           lastName: contributorAttr.lastName,
-          profileImageSrc:
-            process.env.BACKEND_URL +
-            contributorAttr.profileImage.data.attributes.url,
-          href: '/members/' + contributor.id,
+          profileImageSrc: profileImageSrc,
+          href: `/members/${contributor.id}/projects`,
         });
       });
     }
@@ -131,7 +135,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
   return (
     <div>
-      <ul className='mx-10'>
+      <div className='mx-10 max-w-[70rem]'>
         <Suspense fallback={<Loading />}>
           {projectPreviewCards.length > 0 ? (
             <>
@@ -160,7 +164,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
             </div>
           )}
         </Suspense>
-      </ul>
+      </div>
     </div>
   );
 };

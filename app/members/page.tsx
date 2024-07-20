@@ -1,29 +1,15 @@
 import MemberCard from '@/components/MemberCard';
 import { roleTagToRoleString } from '@/lib/utils';
 import * as qs from 'qs';
+import { getMembers } from '../utils';
 
-async function getMembers(queryString: string, currentPage: number) {
+function customQuery() {
   const query = qs.stringify({
     sort: ['roleTag'],
     fields: ['firstName', 'lastName', 'updatedAt', 'roleTag', 'updatedAt'],
-    populate: { profileImage: { fields: '*' }, projects: { fields: 'name' } },
+    populate: { profileImage: { fields: 'url' }, projects: { fields: 'name' } },
   });
-
-  const url = new URL('/api/members', process.env.BACKEND_URL);
-  url.search = query;
-
-  const res = await fetch(url.href, { next: { tags: ['member'] } });
-  if (!res.ok) {
-    throw new Error('Failed to fetch data');
-  }
-  return res.json();
-}
-
-interface SearchParamsProps {
-  searchParams?: {
-    page?: string;
-    query?: string;
-  };
+  return query;
 }
 
 function memberCard(
@@ -46,11 +32,8 @@ function memberCard(
   );
 }
 
-const MemberPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
-  const query = searchParams?.query ?? '';
-  const currentPage = Number(searchParams?.page) || 1;
-
-  const { data } = await getMembers(query, currentPage);
+const MemberPage = async () => {
+  const { data } = await getMembers(customQuery());
 
   const professors = [];
   const students = [];
@@ -61,7 +44,7 @@ const MemberPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
     const firstName = memberAttr.firstName;
     const lastName = memberAttr.lastName;
     const roleTag = memberAttr.roleTag;
-    const href = '/members/' + id;
+    const href = `/members/${id}/projects`;
 
     let profileImageSrc = '';
     if (memberAttr.profileImage != null) {
@@ -86,7 +69,7 @@ const MemberPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   }
 
   return (
-    <div className='mx-10'>
+    <div className='mx-10 max-w-[70rem]'>
       <h1 className='text-5xl font-light inline-block bg-gradient-to-r from-blue via-blue-500 to-green text-transparent bg-clip-text'>
         Our members
       </h1>
