@@ -89,14 +89,14 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
   return (
     <>
-      <div className='lg:w-[80rem] md:w-[40rem] w-[20rem]'>
+      <div className='max-w-[15rem] md:max-w-[40rem] lg:max-w-[70rem]'>
         <Suspense fallback={<Loading />}>
           {blogPreviewCards.length > 0 ? (
             <>
               <h4 className='mb-3 text-4xl font-normal inline-block text-black'>
                 Blogs
               </h4>
-              <p className='block mb-10 line-clamp-3 w-full text-xl text-black'>
+              <p className='block mb-10 line-clamp-3 w-full text-md md:text-xl text-black'>
                 Welcome to the TONKIT Lab Blog! Our blog features the latest lab
                 blogs, activities, and insightful posts written by our talented
                 team.

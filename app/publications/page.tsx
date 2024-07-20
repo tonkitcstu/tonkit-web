@@ -71,7 +71,7 @@ const PublicationPage = async ({
   }
 
   return (
-    <div className='mx-10 max-w-[80rem]'>
+    <div className='mx-10 max-w-[70rem]'>
       <Suspense fallback={<Loading />}>
         {publicationPreviewCards.length > 0 ? (
           <>

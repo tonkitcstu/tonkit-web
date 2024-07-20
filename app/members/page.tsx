@@ -86,7 +86,7 @@ const MemberPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   }
 
   return (
-    <div className='mx-10'>
+    <div className='mx-10 max-w-[70rem]'>
       <h1 className='text-5xl font-light inline-block bg-gradient-to-r from-blue via-blue-500 to-green text-transparent bg-clip-text'>
         Our members
       </h1>

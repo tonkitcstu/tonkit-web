@@ -135,7 +135,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
   return (
     <div>
-      <ul className='mx-10'>
+      <div className='mx-10 max-w-[70rem]'>
         <Suspense fallback={<Loading />}>
           {projectPreviewCards.length > 0 ? (
             <>
@@ -164,7 +164,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
             </div>
           )}
         </Suspense>
-      </ul>
+      </div>
     </div>
   );
 };

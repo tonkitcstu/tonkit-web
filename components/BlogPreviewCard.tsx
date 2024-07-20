@@ -25,16 +25,12 @@ const BlogPreviewCard: React.FunctionComponent<BlogPreviewCardProps> = (
           objectFit='cover'
         />
       </div>
-      <div className='p-4 mb-auto'>
-        <div>
-          <time className='text-sm text-black-400'>{props.updatedDate}</time>
-        </div>
-        <div className='content-center border-1 border-gray-300 border-t-transparent rounded-b-lg'>
-          <h1 className='text-xl font-bold text-black-700'>{props.name}</h1>
-          <p className='text-md text-black-600 line-clamp-3'>
-            {props.shortDescription}
-          </p>
-        </div>
+      <div className='py-2 px-4 text-pretty'>
+        <time className='text-sm text-black-400'>{props.updatedDate}</time>
+        <h1 className='text-lg font-semibold text-black-700'>{props.name}</h1>
+        <p className='text-sm text-black-600 line-clamp-3'>
+          {props.shortDescription}
+        </p>
       </div>
       <h1 className='pl-4 pb-4 text-blue-800 hover:text-blue-600 no-underline hover:underline underline-offset-4 decoration-blue-600'>
         Read more
