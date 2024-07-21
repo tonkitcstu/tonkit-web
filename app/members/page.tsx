@@ -1,13 +1,15 @@
 import MemberCard from '@/components/MemberCard';
-import { roleTagToRoleString } from '@/lib/utils';
 import * as qs from 'qs';
 import { getMembers } from '../utils';
 
 function customQuery() {
   const query = qs.stringify({
-    sort: ['roleTag'],
-    fields: ['firstName', 'lastName', 'updatedAt', 'roleTag', 'updatedAt'],
-    populate: { profileImage: { fields: 'url' }, projects: { fields: 'name' } },
+    fields: ['firstName', 'lastName', 'updatedAt'],
+    populate: {
+      profileImage: { fields: 'url' },
+      role: { fields: ['name', 'group', 'priority'] },
+    },
+    sort: ['role.priority'],
   });
   return query;
 }
@@ -32,22 +34,48 @@ function memberCard(
   );
 }
 
+function memberSection(sectionName: string, members: React.ReactNode[]) {
+  return (
+    <>
+      {members.length > 0 ? (
+        <>
+          <div className='block text-3xl font-light'>{sectionName}</div>
+          <hr className='bg-black-200 my-5' />
+          <ul
+            className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-10`}
+          >
+            {members}
+          </ul>
+        </>
+      ) : (
+        <></>
+      )}
+    </>
+  );
+}
+
 const MemberPage = async () => {
   const { data } = await getMembers(customQuery());
 
   const professors = [];
-  const students = [];
+  const graduateStudents = [];
+  const undergraduateStudents = [];
+  const alumni = [];
+
   for (let i = 0; i < data.length; i++) {
     const memberAttr = data[i].attributes;
+    if (!memberAttr.role) {
+      throw new Error('Role is the required relation');
+    }
 
     const id = data[i].id;
     const firstName = memberAttr.firstName;
     const lastName = memberAttr.lastName;
-    const roleTag = memberAttr.roleTag;
+    const roleName = memberAttr.role.data.attributes.name;
     const href = `/members/${id}/projects`;
 
     let profileImageSrc = '';
-    if (memberAttr.profileImage != null) {
+    if (memberAttr.profileImage) {
       profileImageSrc =
         process.env.BACKEND_URL + memberAttr.profileImage.data.attributes.url;
     }
@@ -57,14 +85,27 @@ const MemberPage = async () => {
       firstName,
       lastName,
       profileImageSrc,
-      roleTagToRoleString(roleTag),
+      roleName,
       href
     );
 
-    if (memberAttr.roleTag.startsWith('professor')) {
-      professors.push(card);
-    } else {
-      students.push(card);
+    switch (memberAttr.role.data.attributes.group) {
+      case 'professor': {
+        professors.push(card);
+        break;
+      }
+      case 'graduate_student': {
+        graduateStudents.push(card);
+        break;
+      }
+      case 'undergraduate_student': {
+        undergraduateStudents.push(card);
+        break;
+      }
+      case 'alumni': {
+        alumni.push(card);
+        break;
+      }
     }
   }
 
@@ -77,21 +118,10 @@ const MemberPage = async () => {
         This lab is running by these passionate people who is a hard-core
         computer nerd
       </p>
-
-      <div className='block text-3xl font-light'>Professors</div>
-      <hr className='bg-black-200 my-5' />
-      <ul
-        className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-10`}
-      >
-        {professors}
-      </ul>
-      <div className='block text-3xl font-light'>Students</div>
-      <hr className='bg-black-200 my-5' />
-      <ul
-        className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-20`}
-      >
-        {students}
-      </ul>
+      {memberSection('Professors', professors)}
+      {memberSection('Graduate Students', graduateStudents)}
+      {memberSection('Undergraduate Students', undergraduateStudents)}
+      {memberSection('Alumni', alumni)}
     </div>
   );
 };

@@ -3,7 +3,6 @@ import Tab from '@/components/Tab';
 import Link from 'next/link';
 import Image from 'next/image';
 import * as qs from 'qs';
-import { roleTagToRoleString } from '@/lib/utils';
 import { getMembers } from '@/app/utils';
 
 export async function generateStaticParams() {
@@ -28,7 +27,6 @@ function customQuery(id: string) {
       'lastName',
       'researchInterest',
       'updatedAt',
-      'roleTag',
       'email',
       'gitHub',
     ],
@@ -81,9 +79,7 @@ export default async function Layout({
             <div className='flex gap-1 text-3xl'>
               <h4>{`${memberAttr.firstName} ${memberAttr.lastName}`}</h4>
             </div>
-            <h4 className='text-md font-normal text-black-400'>
-              {roleTagToRoleString(memberAttr.roleTag)}
-            </h4>
+            <h4 className='text-md font-normal text-black-400'></h4>
             <div className='flex flex-col mt-3'>
               <div className='text-lg'>Research Interest</div>
               <div className='text-md text-black-400'>
