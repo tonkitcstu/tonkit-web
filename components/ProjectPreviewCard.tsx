@@ -16,8 +16,10 @@ export interface Tag {
   name: string;
 }
 
-export interface Collabolator {
+export interface Collaborator {
   name: string;
+  profileImageSrc: string;
+  href: string;
 }
 
 export interface Contributor {
@@ -33,7 +35,7 @@ interface ProjectPreviewCardProps {
   updatedDate: string;
   href: string;
   contributors: Contributor[];
-  collabolators: Collabolator[];
+  collaborators: Collaborator[];
   tags: Tag[];
 }
 
@@ -46,6 +48,21 @@ function contributorComponents(contributors: Contributor[]) {
         lastName={contributors[i].lastName}
         profileImageSrc={contributors[i].profileImageSrc}
         href={contributors[i].href}
+      />
+    );
+  }
+  return components;
+}
+
+function collaboratorComponents(collaborators: Collaborator[]) {
+  const components = [];
+  for (let i = 0; i < collaborators.length; i++) {
+    components.push(
+      <CustomAvatar
+        firstName={collaborators[i].name}
+        lastName=''
+        profileImageSrc={collaborators[i].profileImageSrc}
+        href={collaborators[i].href}
       />
     );
   }
@@ -71,6 +88,8 @@ function tagComponents(tags: Tag[]) {
 const HorizontalPreviewCard: React.FunctionComponent<
   ProjectPreviewCardProps
 > = (props) => {
+  const contributors = contributorComponents(props.contributors);
+  const collaborators = collaboratorComponents(props.collaborators);
   return (
     <Card className='text-black shadow-md'>
       <CardHeader>
@@ -86,14 +105,26 @@ const HorizontalPreviewCard: React.FunctionComponent<
       <CardContent>
         <ul className='flex gap-2'>{tagComponents(props.tags)}</ul>
       </CardContent>
-      <CardFooter>
+      <CardFooter className='flex gap-4'>
         <div className='flex items-center space-x-4 '>
-          <div>
-            <Label className='text-sm font-normal'>Contributors</Label>
-            <ul className='flex gap-1 ps-1'>
-              {contributorComponents(props.contributors)}
-            </ul>
-          </div>
+          {contributors.length > 0 ? (
+            <div>
+              <Label className='text-sm font-normal'>Contributors</Label>
+              <ul className='flex gap-1 ps-1'>{contributors}</ul>
+            </div>
+          ) : (
+            <></>
+          )}
+        </div>
+        <div className='flex items-center space-x-4 '>
+          {collaborators.length > 0 ? (
+            <div>
+              <Label className='text-sm font-normal'>Collaborators</Label>
+              <ul className='flex gap-1 ps-1'>{collaborators}</ul>
+            </div>
+          ) : (
+            <></>
+          )}
         </div>
       </CardFooter>
     </Card>

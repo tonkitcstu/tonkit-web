@@ -2,7 +2,7 @@ import CustomPagination from '@/components/CustomPagination';
 import ProjectPreviewCard, {
   Tag,
   Contributor,
-  Collabolator,
+  Collaborator,
 } from '@/components/ProjectPreviewCard';
 import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
@@ -55,7 +55,7 @@ function projectPreviewCard(
   href: string,
   tags: Tag[],
   contributors: Contributor[],
-  collabolators: Collabolator[]
+  collaborators: Collaborator[]
 ) {
   return (
     <ProjectPreviewCard
@@ -66,7 +66,7 @@ function projectPreviewCard(
       href={href}
       tags={tags}
       contributors={contributors}
-      collabolators={collabolators}
+      collaborators={collaborators}
     ></ProjectPreviewCard>
   );
 }
@@ -117,7 +117,25 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
         });
       });
     }
-    const collabolators: Collabolator[] = [];
+
+    const collaborators: Collaborator[] = [];
+    if (projectAttr.collaborators != null) {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      projectAttr.collaborators.data.forEach((collaborator: any) => {
+        const collaboratorAttr = collaborator.attributes;
+        let profileImageSrc = '';
+        if (collaboratorAttr.profileImage) {
+          profileImageSrc =
+            process.env.BACKEND_URL +
+            collaboratorAttr.profileImage.data.attributes.url;
+        }
+        collaborators.push({
+          name: collaboratorAttr.name,
+          profileImageSrc: profileImageSrc,
+          href: `/members/${collaborator.id}/projects`,
+        });
+      });
+    }
 
     projectPreviewCards.push(
       projectPreviewCard(
@@ -128,7 +146,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
         href,
         tags,
         contributors,
-        collabolators
+        collaborators
       )
     );
   }
@@ -139,9 +157,9 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
         <Suspense fallback={<Loading />}>
           {projectPreviewCards.length > 0 ? (
             <>
-              <h4 className='mb-3 text-4xl font-normal inline-block text-black'>
+              <h1 className='mb-3 text-4xl font-normal inline-block text-black'>
                 Projects
-              </h4>
+              </h1>
               <p className='block mb-10 line-clamp-3 w-full text-xl text-black'>
                 Welcome to the TONKIT Lab Blog! Our blog features the latest lab
                 blogs, activities, and insightful posts written by our talented

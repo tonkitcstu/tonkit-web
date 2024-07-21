@@ -1,8 +1,8 @@
 import CollaboratorCard from '@/components/CollaboratorCard';
 import { getCollaborators, getGalleries } from './utils';
-import Image from 'next/image';
 import * as qs from 'qs';
 import HightlightCard from '@/components/HightlightCard';
+import Marquee from '@/components/magicui/marquee';
 
 function customCollaboratorQuery() {
   const query = qs.stringify({
@@ -89,13 +89,12 @@ const Home = async () => {
           </span>
         </div>
       </div>
-      <div className='h-screen w-full flex justify-center items-center bg-[#f1f9fd]'>
-        <div className='relative flex overflow-x-hidden'>
-          <div className='flex py-12 animate-marquee'>{hightlights}</div>
-          <div className='absolute top-0 flex py-12 animate-marquee2'>
-            {hightlights}
-          </div>
+      <div className='h-screen w-full flex flex-col justify-center items-center bg-[#f1f9fd]'>
+        <div className='text-black font-normal mb-20 text-center'>
+          <h1 className='text-4xl'>Header Here</h1>
+          <p className='text-xl'>Description Here</p>
         </div>
+        <Marquee className='[--duration:20s]'>{hightlights}</Marquee>
       </div>
       <div className='bg-[#e7f5fc] w-full flex flex-col items-center justify-center p-20'>
         <div className='text-4xl font-normal text-blue-700 pb-16'>

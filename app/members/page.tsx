@@ -70,22 +70,22 @@ const MemberPage = async () => {
 
   return (
     <div className='mx-10 max-w-[70rem]'>
-      <h1 className='text-5xl font-light inline-block bg-gradient-to-r from-blue via-blue-500 to-green text-transparent bg-clip-text'>
-        Our members
+      <h1 className='mb-3 text-4xl font-normal inline-block text-black'>
+        Our Members
       </h1>
       <p className='block mb-10'>
         This lab is running by these passionate people who is a hard-core
         computer nerd
       </p>
 
-      <h3 className='block text-3xl font-light'>Professors</h3>
+      <div className='block text-3xl font-light'>Professors</div>
       <hr className='bg-black-200 my-5' />
       <ul
         className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-10`}
       >
         {professors}
       </ul>
-      <h3 className='block text-3xl font-light'>Students</h3>
+      <div className='block text-3xl font-light'>Students</div>
       <hr className='bg-black-200 my-5' />
       <ul
         className={`grid grid-cols-1 gap-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-10 mb-20`}

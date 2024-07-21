@@ -49,12 +49,12 @@ const Project = async ({ params }: { params: { id: string } }) => {
           content={projectAttr.shortDescription}
         />
       </Head>
-      <div className='prose prose-sm md:prose-xl md:mx-auto mx-10 mb-20'>
+      <div className='prose prose-sm  md:prose-xl md:mx-auto mx-10 mb-20'>
         <h1 className='font-semibold'>{projectAttr.name}</h1>
-        <h4 className='text-black-400 text-md font-normal'>
+        <h4 className='text-black-400 text-base font-normal'>
           Published {toUpdateDateString(projectAttr.updatedAt)}
         </h4>
-        <hr className='h-0.5 my-8 bg-black-200 border-0' />
+        <hr className='bg-black-200' />
         <BlocksRenderer content={content} />
       </div>
     </>

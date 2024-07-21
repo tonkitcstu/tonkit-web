@@ -8,13 +8,12 @@ const HightlightCard: React.FunctionComponent<HightlightCardProps> = (
   props
 ) => {
   return (
-    <div className='m-4 rounded-lg overflow-hidden'>
+    <div className='relative w-[20rem] h-[10rem] lg:w-[60rem] lg:h-[30rem] rounded-lg overflow-hidden'>
       <Image
         src={props.imageSrc}
         alt='@tonkit'
-        width={700}
-        height={475}
-        className='max-w-full h-auto'
+        layout='fill'
+        objectFit='cover'
       />
     </div>
   );
