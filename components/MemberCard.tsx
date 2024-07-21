@@ -19,7 +19,7 @@ const MemberCard: React.FunctionComponent<MemberCardProps> = (props) => {
         <Image
           className='object-none object-top'
           src={props.profileImageSrc}
-          alt='No Image'
+          alt='@tonkit'
           layout='fill'
           objectFit='cover'
         />
