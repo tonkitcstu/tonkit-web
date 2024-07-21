@@ -25,7 +25,7 @@ function customQuery(memberID: string) {
             populate: { profileImage: { fields: ['url'] } },
           },
           collaborators: {
-            fields: ['name'],
+            fields: ['name', 'href'],
             populate: { profileImage: { fields: ['url'] } },
           },
           tags: {
@@ -125,7 +125,7 @@ const ProjectPage = async ({ params }: { params: { id: string } }) => {
         collaborators.push({
           name: collaboratorAttr.name,
           profileImageSrc: profileImageSrc,
-          href: `/members/${collaborator.id}/projects`,
+          href: collaboratorAttr.href,
         });
       });
     }
@@ -151,9 +151,7 @@ const ProjectPage = async ({ params }: { params: { id: string } }) => {
           <ul className='grid gap-3 md:gap-4 mb-20'>{projectPreviewCards}</ul>
         </>
       ) : (
-        <div className='flex justify-center items-center h-dvh'>
-          <NotFound shortDescription='Projects Not Found' />
-        </div>
+        <></>
       )}
     </div>
   );

@@ -68,9 +68,7 @@ const PublicationPage = async ({ params }: { params: { id: string } }) => {
           </ul>
         </>
       ) : (
-        <div className='flex justify-center items-center h-dvh'>
-          <NotFound shortDescription='Publications Not Found' />
-        </div>
+        <></>
       )}
     </div>
   );
