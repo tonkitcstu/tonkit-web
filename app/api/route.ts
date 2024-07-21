@@ -6,8 +6,8 @@ export async function POST(request: Request) {
   const data = await request.json();
   if (data.model != null) {
     switch (data.model) {
-      case 'activity':
-        revalidateTag('activity');
+      case 'blogs':
+        revalidateTag('blogs');
         break;
       case 'project':
         revalidateTag('project');
