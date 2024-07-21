@@ -36,7 +36,7 @@ const Blog = async ({ params }: { params: { id: string } }) => {
   const content: BlocksContent = blogAttr.content;
 
   return (
-    <div >
+    <div>
       <Head>
         <title>{blogAttr.name} </title>
         <meta
