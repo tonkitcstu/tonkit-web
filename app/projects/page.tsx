@@ -157,9 +157,9 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
         <Suspense fallback={<Loading />}>
           {projectPreviewCards.length > 0 ? (
             <>
-              <h4 className='mb-3 text-4xl font-normal inline-block text-black'>
+              <h1 className='mb-3 text-4xl font-normal inline-block text-black'>
                 Projects
-              </h4>
+              </h1>
               <p className='block mb-10 line-clamp-3 w-full text-xl text-black'>
                 Welcome to the TONKIT Lab Blog! Our blog features the latest lab
                 blogs, activities, and insightful posts written by our talented

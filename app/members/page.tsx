@@ -70,8 +70,8 @@ const MemberPage = async () => {
 
   return (
     <div className='mx-10 max-w-[70rem]'>
-      <h1 className='text-5xl font-light inline-block bg-gradient-to-r from-blue via-blue-500 to-green text-transparent bg-clip-text'>
-        Our members
+      <h1 className='mb-3 text-4xl font-normal inline-block text-black'>
+        Our Members
       </h1>
       <p className='block mb-10'>
         This lab is running by these passionate people who is a hard-core
