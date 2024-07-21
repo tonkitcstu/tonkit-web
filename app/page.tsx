@@ -94,7 +94,7 @@ const Home = async () => {
           <h1 className='text-4xl'>Header Here</h1>
           <p className='text-xl'>Description Here</p>
         </div>
-        <Marquee className='[--duration:20s]'>{hightlights}</Marquee>
+        <Marquee className='[--duration:20s] w-full'>{hightlights}</Marquee>
       </div>
       <div className='bg-[#e7f5fc] w-full flex flex-col items-center justify-center p-20'>
         <div className='text-4xl font-normal text-blue-700 pb-16'>
