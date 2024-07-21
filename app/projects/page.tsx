@@ -22,7 +22,7 @@ function customQuery(queryString: string, currentPage: number) {
         populate: { profileImage: { fields: ['url'] } },
       },
       collaborators: {
-        fields: ['name'],
+        fields: ['name', 'href'],
         populate: { profileImage: { fields: ['url'] } },
       },
       tags: {
@@ -132,7 +132,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
         collaborators.push({
           name: collaboratorAttr.name,
           profileImageSrc: profileImageSrc,
-          href: `/members/${collaborator.id}/projects`,
+          href: collaboratorAttr.href,
         });
       });
     }
