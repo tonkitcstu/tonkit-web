@@ -96,13 +96,13 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
               <h4 className='mb-3 text-4xl font-normal inline-block text-black'>
                 Blogs
               </h4>
-              <p className='block mb-10 line-clamp-3 w-full text-md md:text-xl text-black'>
+              <p className='block line-clamp-3 w-full text-md md:text-xl text-black'>
                 Welcome to the TONKIT Lab Blog! Our blog features the latest lab
                 blogs, activities, and insightful posts written by our talented
                 team.
               </p>
               <div
-                className={`grid grid-cols-1 gap-2 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-4 mb-20 box-border`}
+                className={`grid grid-cols-1 gap-2 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-4 my-10 box-border`}
               >
                 {blogPreviewCards}
               </div>
