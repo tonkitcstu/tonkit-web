@@ -1,7 +1,7 @@
 import ProjectPreviewCard, {
   Tag,
   Contributor,
-  Collabolator,
+  Collaborator,
 } from '@/components/ProjectPreviewCard';
 import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
@@ -24,6 +24,10 @@ function customQuery(memberID: string) {
             fields: ['firstName', 'lastName'],
             populate: { profileImage: { fields: ['url'] } },
           },
+          collaborators: {
+            fields: ['name'],
+            populate: { profileImage: { fields: ['url'] } },
+          },
           tags: {
             fields: ['name'],
           },
@@ -42,7 +46,7 @@ function projectPreviewCard(
   href: string,
   tags: Tag[],
   contributors: Contributor[],
-  collabolators: Collabolator[]
+  collaborators: Collaborator[]
 ) {
   return (
     <ProjectPreviewCard
@@ -53,7 +57,7 @@ function projectPreviewCard(
       href={href}
       tags={tags}
       contributors={contributors}
-      collabolators={collabolators}
+      collaborators={collaborators}
     ></ProjectPreviewCard>
   );
 }
@@ -106,7 +110,25 @@ const ProjectPage = async ({ params }: { params: { id: string } }) => {
         });
       });
     }
-    const collabolators: Collabolator[] = [];
+
+    const collaborators: Collaborator[] = [];
+    if (projectAttr.collaborators != null) {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      projectAttr.collaborators.data.forEach((collaborator: any) => {
+        const collaboratorAttr = collaborator.attributes;
+        let profileImageSrc = '';
+        if (collaboratorAttr.profileImage) {
+          profileImageSrc =
+            process.env.BACKEND_URL +
+            collaboratorAttr.profileImage.data.attributes.url;
+        }
+        collaborators.push({
+          name: collaboratorAttr.name,
+          profileImageSrc: profileImageSrc,
+          href: `/members/${collaborator.id}/projects`,
+        });
+      });
+    }
 
     projectPreviewCards.push(
       projectPreviewCard(
@@ -117,7 +139,7 @@ const ProjectPage = async ({ params }: { params: { id: string } }) => {
         href,
         tags,
         contributors,
-        collabolators
+        collaborators
       )
     );
   }
