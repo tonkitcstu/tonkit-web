@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import SearchBar from './SearchBar';
 import SearchResult from './SearchResult';
+import NoOPTSearchBar from './NoOPTSearchBar';
 
 export interface Result {
   name: string;
@@ -22,7 +23,9 @@ const SearchBox = () => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger onClick={handleClick}>
-        <SearchBar onResultsChange={setResults} />
+        <div className='max-w-[10rem] lg:max-w-[30rem]'>
+          <NoOPTSearchBar />
+        </div>
       </DialogTrigger>
       <DialogContent className='flex flex-col gap-2 h-1/2 top-[30%]'>
         <div className='mt-5'>
