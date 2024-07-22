@@ -26,7 +26,7 @@ const BlogPreviewCard: React.FunctionComponent<BlogPreviewCardProps> = (
           objectFit='cover'
         />
       </div>
-      <div className='flex flex-col my-2 px-4 gap-[10px] h-40 md:h-52'>
+      <div className='flex flex-col my-2 px-4 gap-[10px] h-40'>
         <time className='text-sm text-black-400'>{props.updatedDate}</time>
         <Label className='text-lg font-semibold text-black-700 leading-tight line-clamp-3'>
           {props.name}

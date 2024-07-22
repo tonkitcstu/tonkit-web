@@ -25,9 +25,7 @@ export default function RootLayout({
   return (
     <html lang='en' className={`${kanit.variable} font-kanit`}>
       <body className={`flex min-h-screen flex-col bg-white`}>
-        <div className='sticky top-0 z-50'>
-          <Navbar />
-        </div>
+        <Navbar />
         <main className='mb-auto'>{children}</main>
         <Footer />
       </body>

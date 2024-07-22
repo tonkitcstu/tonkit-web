@@ -89,7 +89,7 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
   return (
     <>
-      <div className='max-w-[15rem] md:max-w-[40rem] lg:max-w-[70rem]'>
+      <div className='max-w-[18rem] md:max-w-[40rem] lg:max-w-[70rem]'>
         <Suspense fallback={<Loading />}>
           {blogPreviewCards.length > 0 ? (
             <>
@@ -102,7 +102,7 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
                 team.
               </p>
               <div
-                className={`grid grid-cols-1 gap-2 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 md:gap-4 my-10 box-border`}
+                className={`grid grid-cols-1 gap-4 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 my-10 box-border`}
               >
                 {blogPreviewCards}
               </div>

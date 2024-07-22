@@ -92,7 +92,7 @@ const SearchBar: React.FunctionComponent<SearchBarProps> = (props) => {
 
   return (
     <div className='relative text-black-400 h-fit'>
-      <Search className='absolute  left-3 top-2 pointer-events-none w-4 h-5' />
+      <Search className='absolute left-3 top-2 pointer-events-none w-4 h-5' />
       <input
         type='search'
         className='w-full h-9 ps-10 outline-none overflow-hidden rounded-md text-base focus:ring-blue-700 focus:border focus:border-blue-700 bg-[#e8e8e9]'
