@@ -63,10 +63,10 @@ export default async function Layout({
   ];
 
   return (
-    <div className='flex flex-col gap2 w-full mt-10 max-w-[70rem]'>
+    <div className='flex flex-col gap2 w-full mt-10 mx-6 lg:mx-0 max-w-[70rem]'>
       <Card className='flex rounded-lg overflow-hidden border-0 text-black shadow'>
-        <CardContent className='flex p-0 w-full'>
-          <div className='relative h-full w-full max-w-[18rem]'>
+        <CardContent className='md:flex p-0 w-full'>
+          <div className='relative h-[24rem] md:h-full w-full md:max-w-[18rem]'>
             <Image
               className='object-none object-top'
               src={imageSrc}
