@@ -103,28 +103,30 @@ const HorizontalPreviewCard: React.FunctionComponent<
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ul className='flex gap-2'>{tagComponents(props.tags)}</ul>
+        <ul className='flex flex-wrap gap-2'>{tagComponents(props.tags)}</ul>
       </CardContent>
-      <CardFooter className='flex gap-4'>
-        <div className='flex items-center space-x-4 '>
-          {contributors.length > 0 ? (
-            <div>
-              <Label className='text-sm font-normal'>Contributors</Label>
-              <ul className='flex gap-1 ps-1'>{contributors}</ul>
-            </div>
-          ) : (
-            <></>
-          )}
-        </div>
-        <div className='flex items-center space-x-4 '>
-          {collaborators.length > 0 ? (
-            <div>
-              <Label className='text-sm font-normal'>Collaborators</Label>
-              <ul className='flex gap-1 ps-1'>{collaborators}</ul>
-            </div>
-          ) : (
-            <></>
-          )}
+      <CardFooter>
+        <div className='flex flex-wrap gap-2 md:gap-4'>
+          <div className='flex items-center space-x-4'>
+            {contributors.length > 0 ? (
+              <div>
+                <Label className='text-sm font-normal'>Contributors</Label>
+                <ul className='flex gap-1 ps-1'>{contributors}</ul>
+              </div>
+            ) : (
+              <></>
+            )}
+          </div>
+          <div className='flex items-center space-x-4'>
+            {collaborators.length > 0 ? (
+              <div>
+                <Label className='text-sm font-normal'>Collaborators</Label>
+                <ul className='flex gap-1 ps-1'>{collaborators}</ul>
+              </div>
+            ) : (
+              <></>
+            )}
+          </div>
         </div>
       </CardFooter>
     </Card>
