@@ -5,10 +5,10 @@ import SideNavbarLink from './SideNavbarLink';
 import Image from 'next/image';
 import SearchBox from './Search/SearchBox';
 
-function MenuIcon(props) {
+function MenuIcon() {
   return (
     <svg
-      {...props}
+      className='h-6'
       xmlns='http://www.w3.org/2000/svg'
       width='24'
       height='24'
@@ -59,7 +59,7 @@ const Navbar: React.FunctionComponent = () => {
             <GitHubIcon />
             <SheetTrigger asChild>
               <button>
-                <MenuIcon className='h-6' />
+                <MenuIcon />
                 <span className='sr-only'>Tonkit Toggle navigation menu</span>
               </button>
             </SheetTrigger>
