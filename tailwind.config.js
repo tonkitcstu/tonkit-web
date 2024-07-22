@@ -18,7 +18,7 @@ module.exports = {
       },
     },
     fontFamily: {
-      kanit: ['Kanit', 'sans-serif'],
+      kanit: ['var(--font-kanit)'],
     },
     colors: {
       transparent: 'transparent',
