@@ -106,27 +106,35 @@ const HorizontalPreviewCard: React.FunctionComponent<
         <ul className='flex flex-wrap gap-2'>{tagComponents(props.tags)}</ul>
       </CardContent>
       <CardFooter>
-        <div className='flex flex-wrap gap-2 md:gap-4'>
-          <div className='flex items-center space-x-4'>
-            {contributors.length > 0 ? (
-              <div>
-                <Label className='text-sm font-normal'>Contributors</Label>
-                <ul className='flex gap-1 ps-1'>{contributors}</ul>
-              </div>
-            ) : (
-              <></>
-            )}
+        <div className='flex flex-col'>
+          <div className='flex flex-wrap gap-2 md:gap-4'>
+            <div className='flex items-center space-x-4'>
+              {contributors.length > 0 ? (
+                <div>
+                  <Label className='text-sm font-normal'>Contributors</Label>
+                  <ul className='flex gap-1 ps-1'>{contributors}</ul>
+                </div>
+              ) : (
+                <></>
+              )}
+            </div>
+            <div className='flex items-center space-x-4'>
+              {collaborators.length > 0 ? (
+                <div>
+                  <Label className='text-sm font-normal'>Collaborators</Label>
+                  <ul className='flex gap-1 ps-1'>{collaborators}</ul>
+                </div>
+              ) : (
+                <></>
+              )}
+            </div>
           </div>
-          <div className='flex items-center space-x-4'>
-            {collaborators.length > 0 ? (
-              <div>
-                <Label className='text-sm font-normal'>Collaborators</Label>
-                <ul className='flex gap-1 ps-1'>{collaborators}</ul>
-              </div>
-            ) : (
-              <></>
-            )}
-          </div>
+          <Link
+            href={props.href}
+            className='mt-10 text-blue-800 hover:text-blue-600 no-underline hover:underline underline-offset-4 decoration-blue-600'
+          >
+            Read more
+          </Link>
         </div>
       </CardFooter>
     </Card>
