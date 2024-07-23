@@ -87,6 +87,9 @@ const Blog = async ({ params }: { params: { id: string } }) => {
         <h1 className='text-black text-4xl lg:text-6xl font-semibold mb-4'>
           {blogAttr.name}
         </h1>
+        <div className='text-black-400 text-sm md:text-base font-normal mb-2 md:mb-4'>
+          Published {toUpdateDateString(blogAttr.updatedAt)}
+        </div>
         {authors.length > 0 ? (
           <div className='text-black-700 text-base font-normal mb-4'>
             <div className='mb-2'>Authors</div>
@@ -95,9 +98,6 @@ const Blog = async ({ params }: { params: { id: string } }) => {
         ) : (
           <></>
         )}
-        <div className='text-black-400 text-sm md:text-base font-normal mb-2 md:mb-4'>
-          Published {toUpdateDateString(blogAttr.updatedAt)}
-        </div>
       </header>
       <div className='prose prose-sm md:prose-xl md:mx-auto mx-10 mb-20'>
         <hr className='bg-black-200' />
