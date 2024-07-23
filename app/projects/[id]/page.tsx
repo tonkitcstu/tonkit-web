@@ -40,24 +40,20 @@ const Project = async ({ params }: { params: { id: string } }) => {
   const content: BlocksContent = projectAttr.content;
 
   return (
-    <>
-      <Head>
-        <title>{projectAttr.name}</title>
-        <meta
-          name='title'
-          property='og:title'
-          content={projectAttr.shortDescription}
-        />
-      </Head>
-      <div className='prose prose-sm  md:prose-xl md:mx-auto mx-10 mb-20'>
-        <h1 className='font-semibold'>{projectAttr.name}</h1>
-        <h4 className='text-black-400 text-base font-normal'>
+    <div>
+      <header className='mx-10 md:mx-0'>
+        <h1 className='text-black text-5xl lg:text-7xl font-semibold mb-4'>
+          {projectAttr.name}
+        </h1>
+        <div className='text-black-400 text-sm md:text-base font-normal mb-2 md:mb-4'>
           Published {toUpdateDateString(projectAttr.updatedAt)}
-        </h4>
+        </div>
+      </header>
+      <div className='prose prose-sm  md:prose-xl md:mx-auto mx-10 mb-20'>
         <hr className='bg-black-200' />
         <BlocksRenderer content={content} />
       </div>
-    </>
+    </div>
   );
 };
 
