@@ -28,13 +28,13 @@ const SearchResult: React.FunctionComponent<SearchResultProps> = (props) => {
             <li key={i}>
               <Link href={r.href} onClick={handleClick}>
                 <div className='flex flex-col gap-1 text-md'>
-                  <div className='flex font-semibold gap-2'>
-                    <div className='text-blue'>({r.type})</div>
-                    <div className='hover:underline hover:underline-offset-4 '>
-                      {r.name}
-                    </div>
+                  <div className='hover:bg-gray-100'>
+                    <p className='font-semibold hover:underline-offset-4'>
+                      <a className='text-blue mr-2'>({r.type})</a>
+                      <a className='hover:underline '>{r.name}</a>
+                    </p>
+                    <div className='font-light'>{r.shortDescription}</div>
                   </div>
-                  <div className='font-light'>{r.shortDescription}</div>
                   <hr className='bg-black-200 mb-3' />
                 </div>
               </Link>

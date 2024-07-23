@@ -66,10 +66,10 @@ const getProjects = async (term: string, results: Result[]) => {
   });
   const { data } = await res.json();
   for (let i = 0; i < data.length; i++) {
-    const blogAttr = data[i].attributes;
+    const projectAttr = data[i].attributes;
 
-    const name = blogAttr.name;
-    const shortDescription = blogAttr.shortDescription;
+    const name = projectAttr.name;
+    const shortDescription = projectAttr.shortDescription;
     const href = '/projects/' + data[i].id;
     results.push({
       name: name,
@@ -80,12 +80,49 @@ const getProjects = async (term: string, results: Result[]) => {
   }
 };
 
+function publicationQuery(queryString: string) {
+  const query = qs.stringify({
+    sort: ['updatedAt:desc'],
+    fields: ['name', 'abstract', 'href', 'updatedAt'],
+    filters: {
+      $or: [
+        { name: { $containsi: queryString } },
+        { abstract: { $containsi: queryString } },
+      ],
+    },
+  });
+  return query;
+}
+
+const getPublications = async (term: string, results: Result[]) => {
+  const url = new URL('/publications/api', process.env.NEXT_PUBLIC_TONKIT_URL);
+  url.search = publicationQuery(term);
+  const res = await fetch(url.href, {
+    method: 'POST',
+  });
+  const { data } = await res.json();
+  for (let i = 0; i < data.length; i++) {
+    const publicationAttr = data[i].attributes;
+
+    const name = publicationAttr.name;
+    const abstract = publicationAttr.abstract;
+    const href = publicationAttr.href;
+    results.push({
+      name: name,
+      shortDescription: abstract,
+      href: href,
+      type: 'Publication',
+    });
+  }
+};
+
 const SearchBar: React.FunctionComponent<SearchBarProps> = (props) => {
   const handleSearch = useDebouncedCallback(async (term: string) => {
     const results: Result[] = [];
 
     await getBlogs(term, results);
     await getProjects(term, results);
+    await getPublications(term, results);
 
     props.onResultsChange(results);
   }, 300);
