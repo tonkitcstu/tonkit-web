@@ -83,7 +83,7 @@ const Blog = async ({ params }: { params: { id: string } }) => {
 
   return (
     <div>
-      <header className='mx-10 md:mx-0 max-w-[50rem]'>
+      <header className='mx-10 md:mx-0 max-w-[53rem]'>
         <h1 className='text-black text-4xl lg:text-6xl font-semibold mb-4'>
           {blogAttr.name}
         </h1>
