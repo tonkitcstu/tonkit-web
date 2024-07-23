@@ -1,9 +1,12 @@
+'use client';
+
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Link from 'next/link';
 import NavbarLink from './NavbarLink';
 import SideNavbarLink from './SideNavbarLink';
 import Image from 'next/image';
 import SearchBox from './Search/SearchBox';
+import { useState } from 'react';
 
 function MenuIcon() {
   return (
@@ -49,9 +52,10 @@ function TonkitIcon() {
 }
 
 const Navbar: React.FunctionComponent = () => {
+  const [open, setOpen] = useState(false);
   return (
     <header className='md:sticky top-0 z-50'>
-      <Sheet>
+      <Sheet open={open} onOpenChange={setOpen}>
         <ul className='flex justify-between items-center w-dvw p-5 md:hidden'>
           <TonkitIcon />
           <ul className='flex space-x-5 items-center'>
@@ -66,15 +70,22 @@ const Navbar: React.FunctionComponent = () => {
           </ul>
         </ul>
         <SheetContent side='right'>
-          <Link href='#' className='mr-6 hidden lg:flex' prefetch={false}>
-            <span className='sr-only'>Acme Inc</span>
-          </Link>
           <div className='grid gap-2 py-6'>
-            <SideNavbarLink href='/'>Home</SideNavbarLink>
-            <SideNavbarLink href='/blogs'>Blogs</SideNavbarLink>
-            <SideNavbarLink href='/projects'>Projects</SideNavbarLink>
-            <SideNavbarLink href='/publications'>Publications</SideNavbarLink>
-            <SideNavbarLink href='/members'>Members</SideNavbarLink>
+            <SideNavbarLink onOpen={setOpen} href='/'>
+              Home
+            </SideNavbarLink>
+            <SideNavbarLink onOpen={setOpen} href='/blogs'>
+              Blogs
+            </SideNavbarLink>
+            <SideNavbarLink onOpen={setOpen} href='/projects'>
+              Projects
+            </SideNavbarLink>
+            <SideNavbarLink onOpen={setOpen} href='/publications'>
+              Publications
+            </SideNavbarLink>
+            <SideNavbarLink onOpen={setOpen} href='/members'>
+              Members
+            </SideNavbarLink>
           </div>
         </SheetContent>
       </Sheet>
