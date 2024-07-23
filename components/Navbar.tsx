@@ -62,14 +62,14 @@ const Navbar: React.FunctionComponent = () => {
             <SearchBox />
             <GitHubIcon />
             <SheetTrigger asChild>
-              <button>
+              <button className='outline-none'>
                 <MenuIcon />
                 <span className='sr-only'>Tonkit Toggle navigation menu</span>
               </button>
             </SheetTrigger>
           </ul>
         </ul>
-        <SheetContent side='right'>
+        <SheetContent side='right' className='outline-none'>
           <div className='grid gap-2 py-6'>
             <SideNavbarLink onOpen={setOpen} href='/'>
               Home
