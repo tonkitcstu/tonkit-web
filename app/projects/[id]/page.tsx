@@ -41,8 +41,8 @@ const Project = async ({ params }: { params: { id: string } }) => {
 
   return (
     <div>
-      <header className='mx-10 md:mx-0'>
-        <h1 className='text-black text-5xl lg:text-7xl font-semibold mb-4'>
+      <header className='mx-10 md:mx-0 max-w-[50rem]'>
+        <h1 className='text-black text-4xl lg:text-6xl font-semibold mb-4'>
           {projectAttr.name}
         </h1>
         <div className='text-black-400 text-sm md:text-base font-normal mb-2 md:mb-4'>
