@@ -1,9 +1,11 @@
 'use client';
 
+import { Dispatch, SetStateAction } from 'react';
 import Link from 'next/link';
 import { useSelectedLayoutSegment } from 'next/navigation';
 
 interface SideNavbarLinkProps extends React.PropsWithChildren {
+  onOpen: Dispatch<SetStateAction<boolean>>;
   href: string;
 }
 
@@ -24,8 +26,12 @@ const SideNavbarLink: React.FunctionComponent<SideNavbarLinkProps> = (
   } else {
     selectedSegment = '/' + selectedSegment;
   }
-
   const isActive = props.href === selectedSegment;
+
+  const handleClick = async () => {
+    props.onOpen(false);
+  };
+
   return (
     <Link
       href={props.href}
@@ -33,6 +39,7 @@ const SideNavbarLink: React.FunctionComponent<SideNavbarLinkProps> = (
         isActive
       )}`}
       prefetch={false}
+      onClick={handleClick}
     >
       {props.children}
     </Link>
