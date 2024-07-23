@@ -21,8 +21,8 @@ export async function POST(request: Request) {
       case 'collaborator':
         revalidateTag('collaborator');
         break;
-      case 'gallerie':
-        revalidateTag('gallerie');
+      case 'gallery':
+        revalidateTag('gallery');
         break;
     }
   }
