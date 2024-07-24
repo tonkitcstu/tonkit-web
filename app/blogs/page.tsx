@@ -89,7 +89,7 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
   return (
     <>
-      <div className='max-w-[18rem] md:max-w-[40rem] lg:max-w-[70rem]'>
+      <div className='max-w-[20rem] md:max-w-[40rem] lg:max-w-[70rem]'>
         <Suspense fallback={<Loading />}>
           {blogPreviewCards.length > 0 ? (
             <>

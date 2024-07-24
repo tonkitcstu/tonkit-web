@@ -94,11 +94,11 @@ const HorizontalPreviewCard: React.FunctionComponent<
     <Card className='text-black shadow-md'>
       <CardHeader>
         <Link href={props.href}>
-          <CardTitle className='text-2xl font-normal hover:underline underline-offset-4'>
+          <CardTitle className='text-xl md:text-2xl font-normal hover:underline underline-offset-4'>
             {props.name}
           </CardTitle>
         </Link>
-        <CardDescription className='text-black text-lg font-light'>
+        <CardDescription className='text-black text-md md:text-lg font-light'>
           {props.shortDescription}
         </CardDescription>
       </CardHeader>

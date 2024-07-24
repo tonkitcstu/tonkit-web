@@ -71,14 +71,14 @@ const PublicationPage = async ({
   }
 
   return (
-    <div className='mx-10 max-w-[70rem]'>
+    <div className='mx-7 max-w-[70rem]'>
       <Suspense fallback={<Loading />}>
         {publicationPreviewCards.length > 0 ? (
           <>
-            <h1 className='mb-3 text-4xl font-normal inline-block text-black'>
+            <h1 className='mb-3 text-3xl md:text-4xl font-normal inline-block text-black'>
               Publications
             </h1>
-            <p className='block mb-10 line-clamp-3 w-full text-xl text-black'>
+            <p className='block mb-10 line-clamp-3 w-full text-md md:text-xl text-black'>
               Welcome to the TONKIT Lab Blog! Our blog features the latest lab
               blogs, activities, and insightful posts written by our talented
               team.
