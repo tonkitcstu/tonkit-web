@@ -110,18 +110,20 @@ const MemberPage = async () => {
   }
 
   return (
-    <div className='mx-10 max-w-[70rem]'>
-      <h1 className='mb-3 text-4xl font-normal inline-block text-black'>
+    <div className='max-w-[20rem] md:max-w-[40rem] lg:max-w-[70rem]'>
+      <h1 className='mb-3 text-3xl md:text-4xl font-normal inline-block text-black'>
         Our Members
       </h1>
-      <p className='block mb-10'>
+      <p className='block line-clamp-3 w-full text-md md:text-xl text-black'>
         This lab is running by these passionate people who is a hard-core
         computer nerd
       </p>
-      {memberSection('Professors', professors)}
-      {memberSection('Graduate Students', graduateStudents)}
-      {memberSection('Undergraduate Students', undergraduateStudents)}
-      {memberSection('Alumni', alumni)}
+      <div className='my-10'>
+        {memberSection('Professors', professors)}
+        {memberSection('Graduate Students', graduateStudents)}
+        {memberSection('Undergraduate Students', undergraduateStudents)}
+        {memberSection('Alumni', alumni)}
+      </div>
     </div>
   );
 };
