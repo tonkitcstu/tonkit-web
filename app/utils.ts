@@ -57,7 +57,7 @@ export async function getGalleries(query: string) {
   const url = new URL('/api/galleries', process.env.BACKEND_URL);
   url.search = query;
 
-  const res = await fetch(url.href, { next: { tags: ['gallerie'] } });
+  const res = await fetch(url.href, { next: { tags: ['gallery'] } });
   if (!res.ok) {
     throw new Error('Failed to fetch data');
   }
