@@ -1,29 +1,50 @@
 import Link from 'next/link';
 
-interface PublicationPreviewCardProps {
-  name: string;
-  abstract: string;
+export interface PubilcationAuthor {
+  firstName: string;
+  lastName: string;
   href: string;
 }
 
+interface PublicationPreviewCardProps {
+  name: string;
+  abstract: string;
+  publishedIn: string;
+  href: string;
+  authors: PubilcationAuthor[];
+}
+
 // TODO handle too many tags
-const HorizontalPreviewCard: React.FunctionComponent<
+const PublicationPreviewCard: React.FunctionComponent<
   PublicationPreviewCardProps
 > = (props) => {
+  const linkTextStyle =
+    'text-blue-800 no-underline hover:underline underline-offset-4';
+
   return (
-    <div className='flex flex-col text-blue border-0 shadow-none bg-white'>
-      <Link href={props.href}>
-        <h1 className='text-xl md:text-2xl font-normal hover:underline underline-offset-4 mb-1'>
-          {props.name}
-        </h1>
-      </Link>
-      <p className='text-black text-md md:text-lg font-light mb-4'>
-        {props.abstract}
-      </p>
-      <Link
-        href={props.href}
-        className='mb-4 text-blue-800 hover:text-blue-600 no-underline hover:underline underline-offset-4 decoration-blue-600'
-      >
+    <div className='flex flex-col border-0 shadow-none bg-white text-black text-lg'>
+      <div className='mb-2'>
+        <h1 className={`text-xl md:text-2xl font-normal`}>{props.name}</h1>
+        <ul className='flex gap-2'>
+          <div>Authors:</div>
+          {props.authors.length == 0 ? (
+            <span>-</span>
+          ) : (
+            props.authors.map((author, index) => {
+              return (
+                <Link key={index} href={author.href}>
+                  <span className={`inline-block ${linkTextStyle}`}>
+                    {author.firstName} {author.lastName}
+                  </span>
+                  <span>;</span>
+                </Link>
+              );
+            })
+          )}
+        </ul>
+        <span>{props.publishedIn}</span>
+      </div>
+      <Link href={props.href} className={`mb-4 ${linkTextStyle}`}>
         Read Full Article
       </Link>
       <hr className='bg-black-200' />
@@ -31,4 +52,4 @@ const HorizontalPreviewCard: React.FunctionComponent<
   );
 };
 
-export default HorizontalPreviewCard;
+export default PublicationPreviewCard;

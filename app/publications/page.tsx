@@ -1,5 +1,7 @@
 import CustomPagination from '@/components/CustomPagination';
-import PublicationPreviewCard from '@/components/PublicationPreviewCard';
+import PublicationPreviewCard, {
+  PubilcationAuthor,
+} from '@/components/PublicationPreviewCard';
 import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
 import { Suspense } from 'react';
@@ -10,12 +12,15 @@ function customQuery(queryString: string, currentPage: number) {
   const pageSize = 8;
   const query = qs.stringify({
     sort: ['updatedAt:desc'],
-    fields: ['name', 'href', 'abstract'],
+    fields: ['name', 'href', 'abstract', 'publishedIn'],
     filters: {
       $or: [
         { name: { $containsi: queryString } },
         { abstract: { $containsi: queryString } },
       ],
+    },
+    populate: {
+      authors: { fields: ['firstName', 'lastName', 'href'] },
     },
     pagination: {
       pageSize: pageSize,
@@ -36,14 +41,18 @@ function publicationPreviewCard(
   id: string,
   name: string,
   abstract: string,
-  href: string
+  publishedIn: string,
+  href: string,
+  authors: PubilcationAuthor[]
 ) {
   return (
     <PublicationPreviewCard
       key={id}
       name={name}
       abstract={abstract}
+      publishedIn={publishedIn}
       href={href}
+      authors={authors}
     ></PublicationPreviewCard>
   );
 }
@@ -64,9 +73,21 @@ const PublicationPage = async ({
     const name = publicationAttr.name;
     const abstract = publicationAttr.abstract;
     const href = publicationAttr.href;
+    const publishedIn = publicationAttr.publishedIn;
+
+    const authors: PubilcationAuthor[] = publicationAttr.authors.data.map(
+      (author: any) => {
+        const newAuthor: PubilcationAuthor = {
+          firstName: author.attributes.firstName,
+          lastName: author.attributes.lastName,
+          href: author.attributes.href,
+        };
+        return newAuthor;
+      }
+    );
 
     publicationPreviewCards.push(
-      publicationPreviewCard(id, name, abstract, href)
+      publicationPreviewCard(id, name, abstract, publishedIn, href, authors)
     );
   }
 
