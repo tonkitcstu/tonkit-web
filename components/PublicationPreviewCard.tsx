@@ -31,7 +31,13 @@ const PublicationPreviewCard: React.FunctionComponent<
             <span>-</span>
           ) : (
             props.authors.map((author, index) => {
-              return (
+              return author.href == '' ? (
+                <>
+                  <span className={`inline-block`}>
+                    {author.firstName} {author.lastName};
+                  </span>
+                </>
+              ) : (
                 <Link key={index} href={author.href}>
                   <span className={`inline-block ${linkTextStyle}`}>
                     {author.firstName} {author.lastName}
