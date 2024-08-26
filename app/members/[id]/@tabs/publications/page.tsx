@@ -64,9 +64,9 @@ const PublicationPage = async ({ params }: { params: { id: string } }) => {
     const authors: PubilcationAuthor[] = publicationAttr.authors.data.map(
       (author: any) => {
         const newAuthor: PubilcationAuthor = {
-          firstName: author.attributes.firstName,
-          lastName: author.attributes.lastName,
-          href: author.attributes.href,
+          firstName: author.attributes.firstName ?? '',
+          lastName: author.attributes.lastName ?? '',
+          href: author.attributes.href ?? '',
         };
         return newAuthor;
       }
