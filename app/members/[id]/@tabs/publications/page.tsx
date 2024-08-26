@@ -1,9 +1,8 @@
-import CustomPagination from '@/components/CustomPagination';
-import PublicationPreviewCard from '@/components/PublicationPreviewCard';
-import NotFound from '@/components/NotFound';
+import PublicationPreviewCard, {
+  PubilcationAuthor,
+} from '@/components/PublicationPreviewCard';
 import * as qs from 'qs';
-import { Suspense } from 'react';
-import { getMembers, getPublications } from '@/utils/getPublications';
+import { getMembers } from '@/utils/getPublications';
 
 function customQuery(memberID: string) {
   const query = qs.stringify({
@@ -14,7 +13,10 @@ function customQuery(memberID: string) {
     sort: ['updatedAt:desc'],
     populate: {
       publications: {
-        fields: ['name', 'href', 'abstract'],
+        fields: ['name', 'href', 'abstract', 'publishedIn'],
+        populate: {
+          authors: { fields: ['firstName', 'lastName', 'href'] },
+        },
       },
     },
   });
@@ -25,14 +27,18 @@ function publicationPreviewCard(
   id: string,
   name: string,
   abstract: string,
-  href: string
+  publishedIn: string,
+  href: string,
+  authors: PubilcationAuthor[]
 ) {
   return (
     <PublicationPreviewCard
       key={id}
       name={name}
       abstract={abstract}
+      publishedIn={publishedIn}
       href={href}
+      authors={authors}
     ></PublicationPreviewCard>
   );
 }
@@ -53,9 +59,21 @@ const PublicationPage = async ({ params }: { params: { id: string } }) => {
     const name = publicationAttr.name;
     const abstract = publicationAttr.abstract;
     const href = publicationAttr.href;
+    const publishedIn = publicationAttr.publishedIn;
+
+    const authors: PubilcationAuthor[] = publicationAttr.authors.data.map(
+      (author: any) => {
+        const newAuthor: PubilcationAuthor = {
+          firstName: author.attributes.firstName,
+          lastName: author.attributes.lastName,
+          href: author.attributes.href,
+        };
+        return newAuthor;
+      }
+    );
 
     publicationPreviewCards.push(
-      publicationPreviewCard(id, name, abstract, href)
+      publicationPreviewCard(id, name, abstract, publishedIn, href, authors)
     );
   }
 
