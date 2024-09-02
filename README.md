@@ -26,13 +26,14 @@ check your code **formatting**.
 pnpm run format
 ```
 
-Future plans
-
-[] Subject Tag filtering
-[] Contact Form
-
 check your code **linting**. (This command will also run automatically when you commit your code.)
 
 ```
 pnpm run lint
 ```
+
+
+Future plans
+
+- [ ] Subject Tag filtering
+- [ ] Contact Form
