@@ -31,3 +31,9 @@ check your code **linting**. (This command will also run automatically when you 
 ```
 pnpm run lint
 ```
+
+
+Future plans
+
+- [ ] Subject Tag filtering
+- [ ] Contact Form
