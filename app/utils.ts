@@ -53,13 +53,49 @@ export async function getCollaborators(query: string) {
   return res.json();
 }
 
-export async function getGalleries(query: string) {
-  const url = new URL('/api/galleries', process.env.BACKEND_URL);
-  url.search = query;
+export const query = async <T extends object>({
+  url,
+  tags,
+}: {
+  url: URL;
+  tags: Array<string>;
+}): Promise<StrapiResponse<T>> => {
+  const response = await fetch(url, { next: { tags } });
+  // if (!response.ok) {
+  //   const error: StrapiError = await response.json();
+  //   throw error;
+  // }
+  return await response.json();
+};
 
-  const res = await fetch(url.href, { next: { tags: ['gallery'] } });
-  if (!res.ok) {
-    throw new Error('Failed to fetch data');
+export const urlBuilder = (endpoint: string, query?: string) => {
+  const url = new URL(endpoint, process.env.BACKEND_URL);
+  if (query) {
+    url.search = query;
   }
-  return res.json();
-}
+  return url;
+};
+
+type StrapiError = {
+  status: string;
+  name: string;
+  message: string;
+};
+
+type StrapiResponse<T extends object> = {
+  data: Array<StrapiData<T>>;
+  meta?: {
+    pagination: {
+      page: number;
+      pageSize: number;
+      pageCount: number;
+      total: number;
+    };
+  };
+  error?: StrapiError;
+};
+
+export type StrapiData<T extends object> = {
+  id: number;
+  attributes: T;
+};

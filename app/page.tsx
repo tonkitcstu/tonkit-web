@@ -1,8 +1,9 @@
 import CollaboratorCard from '@/components/CollaboratorCard';
-import { getCollaborators, getGalleries } from './utils';
+import { getCollaborators } from './utils';
 import * as qs from 'qs';
-import HightlightCard from '@/components/HightlightCard';
-import Marquee from '@/components/magicui/marquee';
+import { Suspense } from 'react';
+import Loader from '@/components/Loader';
+import Highlight from '@/components/Home/Highlight';
 
 function customCollaboratorQuery() {
   const query = qs.stringify({
@@ -10,22 +11,6 @@ function customCollaboratorQuery() {
     fields: ['name', 'href'],
     populate: {
       profileImage: {
-        fields: ['url'],
-      },
-    },
-  });
-  return query;
-}
-
-function customGalleryQuery(targetGallery: string) {
-  const query = qs.stringify({
-    filters: {
-      name: targetGallery,
-    },
-    sort: ['updatedAt:desc'],
-    fields: ['name', 'updatedAt'],
-    populate: {
-      images: {
         fields: ['url'],
       },
     },
@@ -56,26 +41,9 @@ async function collaboratorCards() {
   return collaborators;
 }
 
-async function hightlightCards() {
-  const { data } = await getGalleries(customGalleryQuery('homeHightlight'));
-  const galleries = [];
-  for (let i = 0; i < data.length; i++) {
-    const galleryAttr = data[i].attributes;
-
-    if (galleryAttr.images) {
-      for (let j = 0; j < galleryAttr.images.data.length; j++) {
-        const imageSrc =
-          process.env.BACKEND_URL + galleryAttr.images.data[j].attributes.url;
-        galleries.push(<HightlightCard imageSrc={imageSrc} />);
-      }
-    }
-  }
-  return galleries;
-}
-
 const Home = async () => {
   const collaborators = await collaboratorCards();
-  const hightlights = await hightlightCards();
+
   return (
     <div className='flex flex-col justify-center items-center'>
       <div className='flex flex-col justify-center items-center w-screen h-screen'>
@@ -89,13 +57,9 @@ const Home = async () => {
           </span>
         </div>
       </div>
-      <div className='h-screen w-full flex flex-col justify-center items-center bg-[#f1f9fd]'>
-        <div className='text-black font-normal mb-20 text-center'>
-          <h1 className='text-4xl'>Header Here</h1>
-          <p className='text-xl'>Description Here</p>
-        </div>
-        <Marquee className='[--duration:20s] w-full'>{hightlights}</Marquee>
-      </div>
+      <Suspense fallback={<Loader />}>
+        <Highlight />
+      </Suspense>
       <div className='bg-[#e7f5fc] w-full flex flex-col items-center justify-center p-20 text-center'>
         <div className='text-2xl md:text-4xl font-normal text-blue-700 pb-16'>
           OUR COLLABORATORS
