@@ -4,7 +4,7 @@ import BlogPreviewCard from '@/components/BlogPreviewCard';
 import { toUpdateDateString } from '@/lib/utils';
 import { getBlogs } from '@/utils/getBlogs';
 import { Suspense } from 'react';
-import Loading from './loading';
+import Loader from '@/components/Loader';
 import * as qs from 'qs';
 
 function customQuery(queryString: string, currentPage: number) {
@@ -90,7 +90,7 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   return (
     <>
       <div className='max-w-[20rem] md:max-w-[40rem] lg:max-w-[70rem]'>
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<Loader />}>
           {blogPreviewCards.length > 0 ? (
             <>
               <h4 className='mb-3 text-4xl font-normal inline-block text-black'>

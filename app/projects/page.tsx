@@ -8,7 +8,7 @@ import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
 import { toUpdateDateString } from '@/lib/utils';
 import { Suspense } from 'react';
-import Loading from '../blogs/loading';
+import Loader from '@/components/Loader';
 import { getProjects } from '@/utils/getProjects';
 
 function customQuery(queryString: string, currentPage: number) {
@@ -154,7 +154,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   return (
     <div>
       <div className='mx-7 max-w-[70rem]'>
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<Loader />}>
           {projectPreviewCards.length > 0 ? (
             <>
               <h1 className='mb-3 text-3xl md:text-4xl font-normal inline-block text-black'>

@@ -5,7 +5,7 @@ import PublicationPreviewCard, {
 import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
 import { Suspense } from 'react';
-import Loading from '../blogs/loading';
+import Loader from '@/components/Loader';
 import { getPublications } from '@/utils/getPublications';
 
 function customQuery(queryString: string, currentPage: number) {
@@ -93,7 +93,7 @@ const PublicationPage = async ({
 
   return (
     <div className='mx-7 max-w-[70rem]'>
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loader />}>
         {publicationPreviewCards.length > 0 ? (
           <>
             <h1 className='mb-3 text-3xl md:text-4xl font-normal inline-block text-black'>
