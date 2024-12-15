@@ -75,7 +75,7 @@ const MemberPage = async () => {
     const href = `/members/${id}/projects`;
 
     let profileImageSrc = '';
-    if (memberAttr.profileImage) {
+    if (memberAttr.profileImage && memberAttr.profileImage.data) {
       profileImageSrc =
         process.env.BACKEND_URL + memberAttr.profileImage.data.attributes.url;
     }
