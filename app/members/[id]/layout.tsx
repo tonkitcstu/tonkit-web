@@ -50,7 +50,7 @@ export default async function Layout({
   const memberAttr = data[0].attributes;
 
   let imageSrc = '';
-  if (memberAttr.profileImage != null) {
+  if (memberAttr.profileImage && memberAttr.profileImage.data) {
     imageSrc =
       process.env.BACKEND_URL + memberAttr.profileImage.data.attributes.url;
   }
