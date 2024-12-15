@@ -71,6 +71,8 @@ const MemberPage = async () => {
     const id = data[i].id;
     const firstName = memberAttr.firstName;
     const lastName = memberAttr.lastName;
+
+    // TODO  Handle this shit
     const roleName = memberAttr.role.data.attributes.name;
     const href = `/members/${id}/projects`;
 
@@ -115,8 +117,8 @@ const MemberPage = async () => {
         Our Members
       </h1>
       <p className='block line-clamp-3 w-full text-md md:text-xl text-black'>
-        This lab is running by these passionate people who is a hard-core
-        computer nerd
+        This lab is operated by a team of passionate individuals who are
+        dedicated and highly skilled in the field of computer science.
       </p>
       <div className='my-10'>
         {memberSection('Professors', professors)}
