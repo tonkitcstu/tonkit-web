@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import * as qs from 'qs';
 import { getMembers } from '@/app/utils';
+import TextWithLineBreak from '@/components/TextWithLineBreak';
 
 export async function generateStaticParams() {
   const url = new URL('/api/members', process.env.BACKEND_URL);
@@ -83,7 +84,7 @@ export default async function Layout({
             <div className='flex flex-col mt-3'>
               <div className='text-lg'>Research Interest</div>
               <div className='text-md text-black-400'>
-                {memberAttr.researchInterest ?? '-'}
+                <TextWithLineBreak text={memberAttr.researchInterest ?? '-'} />
               </div>
             </div>
             <div className='flex flex-col mt-3'>
