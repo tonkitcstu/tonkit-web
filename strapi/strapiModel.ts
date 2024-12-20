@@ -26,42 +26,36 @@ export type StrapiResponse<T extends object> = {
   error?: StrapiError;
 };
 
-type BaseStrapiFields = {
+type BaseStrapiField = {
   id: number;
-  documentId: string;
-  createdAt: string;
-  updatedAt: string;
-  publishedAt: string;
+  documentID: string;
+  createdAt?: string;
+  updatedAt?: string;
+  publishedAt?: string;
 };
 
-export type Gallery = BaseStrapiFields & {
-  id: number;
-  name: string;
-  images: StrapiData<StrapiImageData>;
-};
-
-export type Blog = BaseStrapiFields & {
+export type Blog = BaseStrapiField & {
   name: string;
   shortDescription: string;
   coverImage: StrapiImageData;
   content: string;
-  authors: StrapiData<Member>;
+  authors: StrapiData<Author>;
 };
 
-export type Role = BaseStrapiFields & {
+export type Role = BaseStrapiField & {
   name: string;
   group: 'professor' | 'graduate_student' | 'ungraduate_student';
-  priority: 'priority-1' | 'priority-2' | 'priority-3';
+  priority: 'priority-1' | 'priority-2' | 'priority-3' | 'priority-4';
 };
 
-export type Author = BaseStrapiFields & {
+export type Author = BaseStrapiField & {
   firstName: string;
   lastName: string;
   href: string;
   publications: StrapiData<Publication>;
 };
 
-export type Publication = BaseStrapiFields & {
+export type Publication = BaseStrapiField & {
   name: string;
   href: string;
   abstract: string;
@@ -70,7 +64,7 @@ export type Publication = BaseStrapiFields & {
   publishedIn: string;
 };
 
-export type Member = BaseStrapiFields & {
+export type Member = BaseStrapiField & {
   firstName: string;
   lastName: string;
   profileImage: StrapiImageData;
@@ -83,12 +77,12 @@ export type Member = BaseStrapiFields & {
   blogs: StrapiData<Blog>;
 };
 
-export type Tag = BaseStrapiFields & {
+export type Tag = BaseStrapiField & {
   name: string;
   projects: StrapiData<Project>;
 };
 
-export type Project = BaseStrapiFields & {
+export type Project = BaseStrapiField & {
   name: string;
   shortDescription: string;
   content: string;
@@ -97,7 +91,7 @@ export type Project = BaseStrapiFields & {
   collaborators: StrapiData<Collaborator>;
 };
 
-export type Collaborator = BaseStrapiFields & {
+export type Collaborator = BaseStrapiField & {
   name: string;
   profileImage: string;
   project: StrapiData<Project>;

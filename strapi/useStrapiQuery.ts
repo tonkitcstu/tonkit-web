@@ -11,7 +11,7 @@ export default async function useStrapiQuery<T extends object>({
 }): Promise<StrapiResponse<T>> {
   const url = new URL(path, process.env.BACKEND_URL);
   url.search = queryString;
-
+  // TODO Improve error handling
   const response = await fetch(url, { next: { tags } });
 
   const json = await response.json();
