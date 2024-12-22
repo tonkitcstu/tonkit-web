@@ -87,7 +87,7 @@ export type Project = BaseStrapiField & {
 
 export type Collaborator = BaseStrapiField & {
   name: string;
-  profileImage: string;
+  profileImage: StrapiImageData;
   project: StrapiData<Project>;
   href: string;
 };
