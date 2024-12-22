@@ -2,12 +2,14 @@ import CustomPagination from '@/components/CustomPagination';
 import NotFound from '@/components/NotFound';
 import BlogPreviewCard from '@/components/BlogPreviewCard';
 import { toUpdateDateString } from '@/lib/utils';
-import { getBlogs } from '@/utils/getBlogs';
-import { Suspense } from 'react';
+import { ReactElement, Suspense } from 'react';
 import Loader from '@/components/Loader';
 import * as qs from 'qs';
+import { find } from '../../strapi/api';
+import { BlogAPI } from '../../strapi/api';
+import { Blog } from '../../strapi/response';
 
-function customQuery(queryString: string, currentPage: number) {
+function blogQuery(queryString: string, currentPage: number): string {
   const pageSize = 8;
   const query = qs.stringify({
     sort: ['updatedAt:desc'],
@@ -33,59 +35,31 @@ interface SearchParamsProps {
   };
 }
 
-function blogPreviewCard(
-  id: string,
-  name: string,
-  shortDescription: string,
-  imageSrc: string,
-  updatedDate: string,
-  href: string
-) {
-  return (
-    <BlogPreviewCard
-      key={id}
-      name={name}
-      shortDescription={shortDescription}
-      imageSrc={imageSrc}
-      updatedDate={updatedDate}
-      href={href}
-    ></BlogPreviewCard>
-  );
-}
-
 const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
-  const { data, meta } = await getBlogs(customQuery(query, currentPage));
+  const blogs = await find<Blog>({
+    path: BlogAPI.path,
+    queryString: blogQuery(query, currentPage),
+    tags: [BlogAPI.validateTag],
+  });
 
-  const blogPreviewCards = [];
-  for (let i = 0; i < data.length; i++) {
-    const blogAttr = data[i].attributes;
-
-    const id = data[i].id;
-    const name = blogAttr.name;
-    const shortDescription = blogAttr.shortDescription;
-    const updatedDateString = toUpdateDateString(blogAttr.updatedAt);
-    const href = '/blogs/' + id;
-
-    let imageSrc = '';
-    if (blogAttr.coverImage != null) {
-      imageSrc =
-        process.env.BACKEND_URL + blogAttr.coverImage.data.attributes.url;
-    }
-
+  const blogPreviewCards: ReactElement[] = [];
+  blogs.data?.forEach(function (blog) {
     blogPreviewCards.push(
-      blogPreviewCard(
-        id,
-        name,
-        shortDescription,
-        imageSrc,
-        updatedDateString,
-        href
-      )
+      <BlogPreviewCard
+        key={blog.id}
+        name={blog.name}
+        shortDescription={blog.shortDescription}
+        imageSrc={
+          blog.coverImage ? process.env.BACKEND_URL + blog.coverImage.url : ''
+        }
+        updatedDate={toUpdateDateString(blog.updatedAt ?? '')}
+        href={'/blogs/' + blog.id}
+      ></BlogPreviewCard>
     );
-  }
+  });
 
   return (
     <>
@@ -107,10 +81,14 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
                 {blogPreviewCards}
               </div>
               <div className='flex justify-center mb-20'>
-                <CustomPagination
-                  currentPage={meta.pagination.page}
-                  pageCount={meta.pagination.pageCount}
-                ></CustomPagination>
+                {blogs.meta ? (
+                  <CustomPagination
+                    currentPage={blogs.meta.pagination.page}
+                    pageCount={blogs.meta.pagination.pageCount}
+                  ></CustomPagination>
+                ) : (
+                  <></>
+                )}
               </div>
             </>
           ) : (
