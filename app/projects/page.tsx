@@ -1,17 +1,23 @@
 import CustomPagination from '@/components/CustomPagination';
 import ProjectPreviewCard, {
-  Tag,
-  Contributor,
-  Collaborator,
+  Tag as CardTag,
+  Contributor as CardContributor,
+  Collaborator as CardCollaborator,
 } from '@/components/ProjectPreviewCard';
 import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
 import { toUpdateDateString } from '@/lib/utils';
-import { Suspense } from 'react';
+import { ReactElement, Suspense } from 'react';
 import Loader from '@/components/Loader';
-import { getProjects } from '@/utils/getProjects';
+import {
+  Project,
+  Tag as ProjectTag,
+  Member as ProjectContributor,
+  Collaborator as ProjectCollaborator,
+} from '../../strapi/response';
+import { ProjectAPI, find } from '../../strapi/api';
 
-function customQuery(queryString: string, currentPage: number) {
+function projectQuery(queryString: string, currentPage: number) {
   const pageSize = 8;
   const query = qs.stringify({
     sort: ['updatedAt:desc'],
@@ -47,109 +53,69 @@ interface SearchParamsProps {
   };
 }
 
-function projectPreviewCard(
-  id: string,
-  name: string,
-  shortDescription: string,
-  updatedDate: string,
-  href: string,
-  tags: Tag[],
-  contributors: Contributor[],
-  collaborators: Collaborator[]
-) {
-  return (
-    <ProjectPreviewCard
-      key={id}
-      name={name}
-      shortDescription={shortDescription}
-      updatedDate={updatedDate}
-      href={href}
-      tags={tags}
-      contributors={contributors}
-      collaborators={collaborators}
-    ></ProjectPreviewCard>
-  );
-}
-
 const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
-  const { data, meta } = await getProjects(customQuery(query, currentPage));
+  const projects = await find<Project>({
+    path: ProjectAPI.path,
+    queryString: projectQuery(query, currentPage),
+    tags: [ProjectAPI.validateTag],
+  });
 
-  const projectPreviewCards = [];
-  for (let i = 0; i < data.length; i++) {
-    const projectAttr = data[i].attributes;
-
-    const id = data[i].id;
-    const name = projectAttr.name;
-    const shortDescription = projectAttr.shortDescription;
-    const updatedDateString = toUpdateDateString(projectAttr.updatedAt);
-    const href = '/projects/' + id;
-
-    const tags: Tag[] = [];
-    if (projectAttr.tags != null) {
-      /* eslint-disable @typescript-eslint/no-explicit-any */
-      projectAttr.tags.data.forEach((tag: any) => {
-        const tagAttr = tag.attributes;
+  const projectPreviewCards: ReactElement[] = [];
+  projects.data?.forEach(function (project) {
+    const tags: CardTag[] = [];
+    if (project.tags != null) {
+      project.tags.data?.forEach((tag: ProjectTag) => {
         tags.push({
-          name: tagAttr.name,
+          name: tag.name,
         });
       });
     }
 
-    const contributors: Contributor[] = [];
-    if (projectAttr.contributors != null) {
-      /* eslint-disable @typescript-eslint/no-explicit-any */
-      projectAttr.contributors.data.forEach((contributor: any) => {
-        const contributorAttr = contributor.attributes;
-        let profileImageSrc = '';
-        if (contributorAttr.profileImage) {
-          profileImageSrc =
-            process.env.BACKEND_URL +
-            contributorAttr.profileImage.data.attributes.url;
-        }
+    const contributors: CardContributor[] = [];
+    if (project.contributors != null) {
+      project.contributors.data?.forEach((contributor: ProjectContributor) => {
         contributors.push({
-          firstName: contributorAttr.firstName,
-          lastName: contributorAttr.lastName,
-          profileImageSrc: profileImageSrc,
+          firstName: contributor.firstName,
+          lastName: contributor.lastName,
+          profileImageSrc: contributor.profileImage
+            ? process.env.BACKEND_URL + contributor.profileImage.url
+            : '',
           href: `/members/${contributor.id}/projects`,
         });
       });
     }
 
-    const collaborators: Collaborator[] = [];
-    if (projectAttr.collaborators != null) {
-      /* eslint-disable @typescript-eslint/no-explicit-any */
-      projectAttr.collaborators.data.forEach((collaborator: any) => {
-        const collaboratorAttr = collaborator.attributes;
-        let profileImageSrc = '';
-        if (collaboratorAttr.profileImage) {
-          profileImageSrc =
-            process.env.BACKEND_URL +
-            collaboratorAttr.profileImage.data.attributes.url;
+    const collaborators: CardCollaborator[] = [];
+    if (project.collaborators != null) {
+      project.collaborators.data?.forEach(
+        (collaborator: ProjectCollaborator) => {
+          collaborators.push({
+            name: collaborator.name,
+            profileImageSrc: collaborator.profileImage
+              ? process.env.BACKEND_URL + collaborator.profileImage.url
+              : '',
+            href: collaborator.href,
+          });
         }
-        collaborators.push({
-          name: collaboratorAttr.name,
-          profileImageSrc: profileImageSrc,
-          href: collaboratorAttr.href,
-        });
-      });
+      );
     }
 
     projectPreviewCards.push(
-      projectPreviewCard(
-        id,
-        name,
-        shortDescription,
-        updatedDateString,
-        href,
-        tags,
-        contributors,
-        collaborators
-      )
+      <ProjectPreviewCard
+        key={project.id}
+        name={project.name}
+        shortDescription={project.shortDescription}
+        updatedDate={toUpdateDateString(project.updatedAt ?? '')}
+        href={'/projects/' + project.id}
+        tags={tags}
+        contributors={contributors}
+        collaborators={collaborators}
+      />
     );
-  }
+  });
 
   return (
     <div>
@@ -170,10 +136,14 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
               </ul>
 
               <div className='flex justify-center mb-20'>
-                <CustomPagination
-                  currentPage={meta.pagination.page}
-                  pageCount={meta.pagination.pageCount}
-                ></CustomPagination>
+                {projects.meta ? (
+                  <CustomPagination
+                    currentPage={projects.meta.pagination.page}
+                    pageCount={projects.meta.pagination.pageCount}
+                  ></CustomPagination>
+                ) : (
+                  <></>
+                )}
               </div>
             </>
           ) : (

@@ -7,7 +7,7 @@ import { toUpdateDateString } from '@/lib/utils';
 import * as qs from 'qs';
 import { find } from '../../../strapi/api';
 import { BlogAPI } from '../../../strapi/api';
-import { Author, Blog, Member, StrapiData } from '../../../strapi/response';
+import { Blog, Member } from '../../../strapi/response';
 import { ReactElement } from 'react';
 
 export async function generateStaticParams() {
@@ -20,24 +20,6 @@ export async function generateStaticParams() {
   return blogs.data?.map((blog: Blog) => ({
     id: blog.id.toString(),
   }));
-}
-
-function authorAvatars(
-  id: string,
-  firstName: string,
-  lastName: string,
-  profileImageSrc: string,
-  href: string
-) {
-  return (
-    <CustomAvatar
-      key={id}
-      firstName={firstName}
-      lastName={lastName}
-      profileImageSrc={profileImageSrc}
-      href={href}
-    />
-  );
 }
 
 function blogQuery(id: string) {

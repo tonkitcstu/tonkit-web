@@ -5,7 +5,6 @@ import {
 } from '@strapi/blocks-react-renderer';
 import * as qs from 'qs';
 import { toUpdateDateString } from '@/lib/utils';
-import { getProjects } from '@/utils/getProjects';
 
 export async function generateStaticParams() {
   const url = new URL('/api/projects', process.env.BACKEND_URL);
