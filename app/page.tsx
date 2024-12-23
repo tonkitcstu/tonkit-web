@@ -2,9 +2,7 @@ import CollaboratorCard from '@/components/CollaboratorCard';
 import * as qs from 'qs';
 import { ReactElement, Suspense } from 'react';
 import Loader from '@/components/Loader';
-import Highlight from '@/components/Home/Highlight';
-import { find } from '../strapi/api';
-import { CollaboratorAPI } from '../strapi/api';
+import { find, CollaboratorAPI } from '../strapi/api';
 import { Collaborator } from '../strapi/response';
 
 function collaboratorQuery() {

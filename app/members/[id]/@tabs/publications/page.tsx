@@ -37,7 +37,7 @@ const PublicationPage = async ({ params }: { params: { id: string } }) => {
   }
   const publicationPreviewCards: ReactElement[] = [];
 
-  members.data[0].publications.forEach(function (publication: Publication) {
+  members.data![0].publications.forEach(function (publication: Publication) {
     const authors: PubilcationAuthor[] = [];
     publication.authors?.forEach(function (author: PubilcationAuthor) {
       authors.push({

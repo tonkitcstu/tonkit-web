@@ -5,8 +5,7 @@ import {
 import CustomAvatar from '@/components/CustomAvatar';
 import { toUpdateDateString } from '@/lib/utils';
 import * as qs from 'qs';
-import { find } from '../../../strapi/api';
-import { BlogAPI } from '../../../strapi/api';
+import { find, BlogAPI } from '../../../strapi/api';
 import { Blog, Member } from '../../../strapi/response';
 import { ReactElement } from 'react';
 
@@ -17,9 +16,13 @@ export async function generateStaticParams() {
     tags: [BlogAPI.validateTag],
   });
 
-  return blogs.data?.map((blog: Blog) => ({
-    id: blog.id.toString(),
-  }));
+  const blogIDs: { id: string }[] = [];
+  blogs.data?.map(function (blog: Blog) {
+    blogIDs.push({
+      id: blog.id.toString(),
+    });
+  });
+  return blogIDs;
 }
 
 function blogQuery(id: string) {
@@ -38,7 +41,7 @@ function blogQuery(id: string) {
   return query;
 }
 
-const Blog = async ({ params }: { params: { id: string } }) => {
+const BlogPage = async ({ params }: { params: { id: string } }) => {
   const blogs = await find<Blog>({
     path: BlogAPI.path,
     queryString: blogQuery(params.id),
@@ -47,7 +50,11 @@ const Blog = async ({ params }: { params: { id: string } }) => {
 
   // TODO handle no content
   // But right now, strapi content field is mandatory.
-  const blog = blogs.data[0];
+  if (blogs.data?.length === 0) {
+    return <>404</>;
+  }
+
+  const blog = blogs.data![0];
   const content: BlocksContent = blog.content;
 
   const authors: ReactElement[] = [];
@@ -95,4 +102,4 @@ const Blog = async ({ params }: { params: { id: string } }) => {
   );
 };
 
-export default Blog;
+export default BlogPage;

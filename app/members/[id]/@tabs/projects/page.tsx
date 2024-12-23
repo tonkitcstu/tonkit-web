@@ -57,7 +57,7 @@ const ProjectPage = async ({ params }: { params: { id: string } }) => {
   }
 
   const projectPreviewCards: ReactElement[] = [];
-  members.data[0].projects.forEach(function (project: Project) {
+  members.data![0].projects.forEach(function (project: Project) {
     const tags: CardTag[] = [];
     if (project.tags != null) {
       project.tags?.forEach((tag: ProjectTag) => {

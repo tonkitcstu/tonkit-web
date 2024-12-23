@@ -5,8 +5,7 @@ import { toUpdateDateString } from '@/lib/utils';
 import { ReactElement, Suspense } from 'react';
 import Loader from '@/components/Loader';
 import * as qs from 'qs';
-import { find } from '../../strapi/api';
-import { BlogAPI } from '../../strapi/api';
+import { find, BlogAPI } from '../../strapi/api';
 import { Blog } from '../../strapi/response';
 
 function blogQuery(queryString: string, currentPage: number): string {

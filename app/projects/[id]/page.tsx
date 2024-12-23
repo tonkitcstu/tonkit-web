@@ -14,9 +14,13 @@ export async function generateStaticParams() {
     tags: [ProjectAPI.validateTag],
   });
 
-  return projects.data?.map((project: Project) => ({
-    id: project.id.toString(),
-  }));
+  const projectIDs: { id: string }[] = [];
+  projects.data?.map(function (project: Project) {
+    projectIDs.push({
+      id: project.id.toString(),
+    });
+  });
+  return projectIDs;
 }
 
 function projectQuery(id: string) {
@@ -34,7 +38,7 @@ function projectQuery(id: string) {
   return query;
 }
 
-const Project = async ({ params }: { params: { id: string } }) => {
+const ProjectPage = async ({ params }: { params: { id: string } }) => {
   const projects = await find<Project>({
     path: ProjectAPI.path,
     queryString: projectQuery(params.id),
@@ -43,7 +47,7 @@ const Project = async ({ params }: { params: { id: string } }) => {
 
   // TODO handle no content
   // But right now, strapi content field is mandatory.
-  const project = projects.data[0];
+  const project = projects.data![0];
   const content: BlocksContent = project.content;
 
   return (
@@ -64,4 +68,4 @@ const Project = async ({ params }: { params: { id: string } }) => {
   );
 };
 
-export default Project;
+export default ProjectPage;
