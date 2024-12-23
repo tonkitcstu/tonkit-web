@@ -1,4 +1,11 @@
 import { revalidateTag } from 'next/cache';
+import {
+  BlogAPI,
+  CollaboratorAPI,
+  MemberAPI,
+  ProjectAPI,
+  PublicationAPI,
+} from '../../strapi/api';
 
 // TODO
 // Implement token auth when HTTPs is ready.
@@ -6,23 +13,20 @@ export async function POST(request: Request) {
   const data = await request.json();
   if (data.model != null) {
     switch (data.model) {
-      case 'blog':
-        revalidateTag('blog');
+      case BlogAPI.validateTag:
+        revalidateTag(BlogAPI.validateTag);
         break;
-      case 'project':
-        revalidateTag('project');
+      case ProjectAPI.validateTag:
+        revalidateTag(ProjectAPI.validateTag);
         break;
-      case 'publication':
-        revalidateTag('publication');
+      case PublicationAPI.validateTag:
+        revalidateTag(PublicationAPI.validateTag);
         break;
-      case 'member':
-        revalidateTag('member');
+      case MemberAPI.validateTag:
+        revalidateTag(MemberAPI.validateTag);
         break;
-      case 'collaborator':
-        revalidateTag('collaborator');
-        break;
-      case 'gallery':
-        revalidateTag('gallery');
+      case CollaboratorAPI.validateTag:
+        revalidateTag(CollaboratorAPI.validateTag);
         break;
     }
   }

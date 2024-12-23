@@ -23,15 +23,13 @@ const CollaboratorCard: React.FunctionComponent<CollaboratorCardProps> = (
       </HoverCardContent>
       <HoverCardTrigger asChild>
         <Link href={props.href}>
-          <div>
-            <Image
-              src={props.profileImageSrc}
-              alt='@tonkit'
-              width={700}
-              height={475}
-              className='max-w-full h-auto'
-            />
-          </div>
+          <Image
+            src={props.profileImageSrc}
+            alt='@tonkit'
+            width={700}
+            height={475}
+            className='max-w-full h-auto'
+          />
         </Link>
       </HoverCardTrigger>
     </HoverCard>

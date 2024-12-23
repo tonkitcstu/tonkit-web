@@ -1,37 +1,19 @@
 import MemberCard from '@/components/MemberCard';
 import * as qs from 'qs';
-import { getMembers } from '../utils';
+import { MemberAPI, find } from '../../strapi/api';
+import { Member } from '../../strapi/response';
+import { ReactElement } from 'react';
 
-function customQuery() {
+function memberQuery() {
   const query = qs.stringify({
     fields: ['firstName', 'lastName', 'updatedAt'],
     populate: {
       profileImage: { fields: 'url' },
-      role: { fields: ['name', 'group', 'priority'] },
+      role: { fields: ['name', 'group', 'rank'] },
     },
-    sort: ['role.priority'],
+    sort: ['role.rank'],
   });
   return query;
-}
-
-function memberCard(
-  id: string,
-  firstName: string,
-  lastName: string,
-  profileImageSrc: string,
-  role: string,
-  href: string
-) {
-  return (
-    <MemberCard
-      key={id}
-      firstName={firstName}
-      lastName={lastName}
-      profileImageSrc={profileImageSrc}
-      role={role}
-      href={href}
-    ></MemberCard>
-  );
 }
 
 function memberSection(sectionName: string, members: React.ReactNode[]) {
@@ -55,61 +37,52 @@ function memberSection(sectionName: string, members: React.ReactNode[]) {
 }
 
 const MemberPage = async () => {
-  const { data } = await getMembers(customQuery());
+  const professors: ReactElement[] = [];
+  const graduateStudents: ReactElement[] = [];
+  const undergraduateStudents: ReactElement[] = [];
+  const alumni: ReactElement[] = [];
 
-  const professors = [];
-  const graduateStudents = [];
-  const undergraduateStudents = [];
-  const alumni = [];
+  const members = await find<Member>({
+    path: MemberAPI.path,
+    queryString: memberQuery(),
+    tags: [MemberAPI.validateTag],
+  });
 
-  for (let i = 0; i < data.length; i++) {
-    const memberAttr = data[i].attributes;
-    if (!memberAttr.role) {
-      throw new Error('Role is the required relation');
-    }
-
-    const id = data[i].id;
-    const firstName = memberAttr.firstName;
-    const lastName = memberAttr.lastName;
-
-    // TODO  Handle this shit
-    const roleName = memberAttr.role.data.attributes.name;
-    const href = `/members/${id}/projects`;
-
-    let profileImageSrc = '';
-    if (memberAttr.profileImage && memberAttr.profileImage.data) {
-      profileImageSrc =
-        process.env.BACKEND_URL + memberAttr.profileImage.data.attributes.url;
-    }
-
-    const card = memberCard(
-      id,
-      firstName,
-      lastName,
-      profileImageSrc,
-      roleName,
-      href
+  members.data?.forEach(function (member: Member) {
+    const memberCard: ReactElement = (
+      <MemberCard
+        key={member.id}
+        firstName={member.firstName}
+        lastName={member.lastName}
+        profileImageSrc={
+          member.profileImage
+            ? process.env.BACKEND_URL + member.profileImage.url
+            : ''
+        }
+        role={member.role.name}
+        href={`/member/${member.id}/projects`}
+      ></MemberCard>
     );
 
-    switch (memberAttr.role.data.attributes.group) {
+    switch (member.role.group) {
       case 'professor': {
-        professors.push(card);
+        professors.push(memberCard);
         break;
       }
       case 'graduate_student': {
-        graduateStudents.push(card);
+        graduateStudents.push(memberCard);
         break;
       }
       case 'undergraduate_student': {
-        undergraduateStudents.push(card);
+        undergraduateStudents.push(memberCard);
         break;
       }
       case 'alumni': {
-        alumni.push(card);
+        alumni.push(memberCard);
         break;
       }
     }
-  }
+  });
 
   return (
     <div className='max-w-[20rem] md:max-w-[40rem] lg:max-w-[70rem]'>

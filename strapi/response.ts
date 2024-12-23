@@ -1,6 +1,4 @@
-export type StrapiData<T extends object | string> = {
-  data: Array<T>;
-};
+import { type BlocksContent } from '@strapi/blocks-react-renderer';
 
 export type StrapiImageData = {
   name: string;
@@ -38,62 +36,62 @@ export type Blog = BaseStrapiField & {
   name: string;
   shortDescription: string;
   coverImage: StrapiImageData;
-  content: string;
-  authors: StrapiData<Author>;
+  content: BlocksContent;
+  authors: Array<Member>;
 };
 
 export type Role = BaseStrapiField & {
   name: string;
-  group: 'professor' | 'graduate_student' | 'ungraduate_student';
-  priority: 'priority-1' | 'priority-2' | 'priority-3' | 'priority-4';
-};
-
-export type Author = BaseStrapiField & {
-  firstName: string;
-  lastName: string;
-  href: string;
-  publications: StrapiData<Publication>;
+  group: 'professor' | 'graduate_student' | 'undergraduate_student' | 'alumni';
+  rank: 'rank-1' | 'rank-2' | 'rank-3' | 'rank-4';
 };
 
 export type Publication = BaseStrapiField & {
   name: string;
   href: string;
   abstract: string;
-  members: StrapiData<Member>;
-  authors: StrapiData<Author>;
+  member: Array<Member>;
+  authors: Array<PublicationAuthor>;
   publishedIn: string;
+};
+
+export type PublicationAuthor = BaseStrapiField & {
+  firstName: string;
+  lastName: string;
+  href: string;
+  publications: Array<Publication>;
 };
 
 export type Member = BaseStrapiField & {
   firstName: string;
   lastName: string;
   profileImage: StrapiImageData;
-  projects: StrapiData<Project>;
-  publications: StrapiData<Publication>;
+  projects: Array<Project>;
+  publications: Array<Publication>;
   email: string;
   gitHub: string;
   researchInterest: string;
-  role: StrapiData<Role>;
-  blogs: StrapiData<Blog>;
+  role: Role;
+  blogs: Array<Blog>;
 };
 
 export type Tag = BaseStrapiField & {
   name: string;
-  projects: StrapiData<Project>;
+  projects: Array<Project>;
 };
 
 export type Project = BaseStrapiField & {
   name: string;
   shortDescription: string;
-  content: string;
-  contributors: StrapiData<Member>;
-  tags: StrapiData<Tag>;
-  collaborators: StrapiData<Collaborator>;
+  content: BlocksContent;
+  contributors: Array<Member>;
+  tags: Array<Tag>;
+  collaborators: Array<Collaborator>;
 };
 
 export type Collaborator = BaseStrapiField & {
   name: string;
-  profileImage: string;
-  project: StrapiData<Project>;
+  profileImage: StrapiImageData;
+  project: Array<Project>;
   href: string;
 };

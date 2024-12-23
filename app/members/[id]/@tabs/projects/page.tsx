@@ -1,15 +1,22 @@
 import ProjectPreviewCard, {
-  Tag,
-  Contributor,
-  Collaborator,
+  Tag as CardTag,
+  Contributor as CardContributor,
+  Collaborator as CardCollaborator,
 } from '@/components/ProjectPreviewCard';
 import NotFound from '@/components/NotFound';
 import * as qs from 'qs';
 import { toUpdateDateString } from '@/lib/utils';
-import { Suspense } from 'react';
-import { getMembers, getProjects } from '@/utils/getProjects';
+import { ReactElement, Suspense } from 'react';
+import { MemberAPI, find } from '../../../../../strapi/api';
+import {
+  Project,
+  Tag as ProjectTag,
+  Member,
+  Member as ProjectContributor,
+  Collaborator as ProjectCollaborator,
+} from '../../../../../strapi/response';
 
-function customQuery(memberID: string) {
+function memberQuery(memberID: string) {
   const query = qs.stringify({
     filters: {
       id: memberID,
@@ -38,111 +45,68 @@ function customQuery(memberID: string) {
   return query;
 }
 
-function projectPreviewCard(
-  id: string,
-  name: string,
-  shortDescription: string,
-  updatedDate: string,
-  href: string,
-  tags: Tag[],
-  contributors: Contributor[],
-  collaborators: Collaborator[]
-) {
-  return (
-    <ProjectPreviewCard
-      key={id}
-      name={name}
-      shortDescription={shortDescription}
-      updatedDate={updatedDate}
-      href={href}
-      tags={tags}
-      contributors={contributors}
-      collaborators={collaborators}
-    ></ProjectPreviewCard>
-  );
-}
-
 const ProjectPage = async ({ params }: { params: { id: string } }) => {
-  const { data } = await getMembers(customQuery(params.id));
-  if (data.length === 0) {
+  const members = await find<Member>({
+    path: MemberAPI.path,
+    queryString: memberQuery(params.id),
+    tags: [MemberAPI.validateTag],
+  });
+
+  if (members.data?.length === 0) {
     return <></>;
   }
 
-  const projectData = data[0].attributes.projects.data;
-  const projectPreviewCards = [];
-
-  for (let i = 0; i < projectData.length; i++) {
-    const projectAttr = projectData[i].attributes;
-
-    const id = projectData[i].id;
-    const name = projectAttr.name;
-    const shortDescription = projectAttr.shortDescription;
-    const updatedDateString = toUpdateDateString(projectAttr.updatedAt);
-    const href = '/projects/' + id;
-
-    const tags: Tag[] = [];
-    if (projectAttr.tags != null) {
-      /* eslint-disable @typescript-eslint/no-explicit-any */
-      projectAttr.tags.data.forEach((tag: any) => {
-        const tagAttr = tag.attributes;
+  const projectPreviewCards: ReactElement[] = [];
+  members.data![0].projects.forEach(function (project: Project) {
+    const tags: CardTag[] = [];
+    if (project.tags != null) {
+      project.tags?.forEach((tag: ProjectTag) => {
         tags.push({
-          name: tagAttr.name,
+          name: tag.name,
         });
       });
     }
 
-    const contributors: Contributor[] = [];
-    if (projectAttr.contributors != null) {
-      /* eslint-disable @typescript-eslint/no-explicit-any */
-      projectAttr.contributors.data.forEach((contributor: any) => {
-        const contributorAttr = contributor.attributes;
-        let profileImageSrc = '';
-        if (contributorAttr.profileImage) {
-          profileImageSrc =
-            process.env.BACKEND_URL +
-            contributorAttr.profileImage.data.attributes.url;
-        }
+    const contributors: CardContributor[] = [];
+    if (project.contributors != null) {
+      project.contributors?.forEach((contributor: ProjectContributor) => {
         contributors.push({
-          firstName: contributorAttr.firstName,
-          lastName: contributorAttr.lastName,
-          profileImageSrc: profileImageSrc,
+          firstName: contributor.firstName,
+          lastName: contributor.lastName,
+          profileImageSrc: contributor.profileImage
+            ? process.env.BACKEND_URL + contributor.profileImage.url
+            : '',
           href: `/members/${contributor.id}/projects`,
         });
       });
     }
 
-    const collaborators: Collaborator[] = [];
-    if (projectAttr.collaborators != null) {
-      /* eslint-disable @typescript-eslint/no-explicit-any */
-      projectAttr.collaborators.data.forEach((collaborator: any) => {
-        const collaboratorAttr = collaborator.attributes;
-        let profileImageSrc = '';
-        if (collaboratorAttr.profileImage) {
-          profileImageSrc =
-            process.env.BACKEND_URL +
-            collaboratorAttr.profileImage.data.attributes.url;
-        }
+    const collaborators: CardCollaborator[] = [];
+    if (project.collaborators != null) {
+      project.collaborators?.forEach((collaborator: ProjectCollaborator) => {
         collaborators.push({
-          name: collaboratorAttr.name,
-          profileImageSrc: profileImageSrc,
-          href: collaboratorAttr.href,
+          name: collaborator.name,
+          profileImageSrc: collaborator.profileImage
+            ? process.env.BACKEND_URL + collaborator.profileImage.url
+            : '',
+          href: collaborator.href,
         });
       });
     }
 
     projectPreviewCards.push(
-      projectPreviewCard(
-        id,
-        name,
-        shortDescription,
-        updatedDateString,
-        href,
-        tags,
-        contributors,
-        collaborators
-      )
+      <ProjectPreviewCard
+        key={project.id}
+        name={project.name}
+        shortDescription={project.shortDescription}
+        updatedDate={toUpdateDateString(project.updatedAt ?? '')}
+        href={'/projects/' + project.id}
+        tags={tags}
+        contributors={contributors}
+        collaborators={collaborators}
+      />
     );
-  }
+  });
 
   return (
     <div>
