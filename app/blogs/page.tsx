@@ -85,7 +85,7 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
                   <CustomPagination
                     currentPage={blogs.meta.pagination.page}
                     pageCount={blogs.meta.pagination.pageCount}
-                  ></CustomPagination>
+                  />
                 ) : (
                   <></>
                 )}

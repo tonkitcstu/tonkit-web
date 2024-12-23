@@ -67,7 +67,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   projects.data?.forEach(function (project) {
     const tags: CardTag[] = [];
     if (project.tags != null) {
-      project.tags.data?.forEach((tag: ProjectTag) => {
+      project.tags?.forEach((tag: ProjectTag) => {
         tags.push({
           name: tag.name,
         });
@@ -76,7 +76,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
     const contributors: CardContributor[] = [];
     if (project.contributors != null) {
-      project.contributors.data?.forEach((contributor: ProjectContributor) => {
+      project.contributors?.forEach((contributor: ProjectContributor) => {
         contributors.push({
           firstName: contributor.firstName,
           lastName: contributor.lastName,
@@ -90,17 +90,15 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
 
     const collaborators: CardCollaborator[] = [];
     if (project.collaborators != null) {
-      project.collaborators.data?.forEach(
-        (collaborator: ProjectCollaborator) => {
-          collaborators.push({
-            name: collaborator.name,
-            profileImageSrc: collaborator.profileImage
-              ? process.env.BACKEND_URL + collaborator.profileImage.url
-              : '',
-            href: collaborator.href,
-          });
-        }
-      );
+      project.collaborators?.forEach((collaborator: ProjectCollaborator) => {
+        collaborators.push({
+          name: collaborator.name,
+          profileImageSrc: collaborator.profileImage
+            ? process.env.BACKEND_URL + collaborator.profileImage.url
+            : '',
+          href: collaborator.href,
+        });
+      });
     }
 
     projectPreviewCards.push(
@@ -140,7 +138,7 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
                   <CustomPagination
                     currentPage={projects.meta.pagination.page}
                     pageCount={projects.meta.pagination.pageCount}
-                  ></CustomPagination>
+                  />
                 ) : (
                   <></>
                 )}

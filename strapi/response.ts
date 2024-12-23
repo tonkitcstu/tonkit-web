@@ -1,9 +1,5 @@
 import { type BlocksContent } from '@strapi/blocks-react-renderer';
 
-export type StrapiData<T extends object | string> = {
-  data: Array<T>;
-};
-
 export type StrapiImageData = {
   name: string;
   url: string;
@@ -41,7 +37,7 @@ export type Blog = BaseStrapiField & {
   shortDescription: string;
   coverImage: StrapiImageData;
   content: BlocksContent;
-  authors: StrapiData<Member>;
+  authors: Array<Member>;
 };
 
 export type Role = BaseStrapiField & {
@@ -54,40 +50,48 @@ export type Publication = BaseStrapiField & {
   name: string;
   href: string;
   abstract: string;
-  members: StrapiData<Member>;
+  member: Array<Member>;
+  authors: Array<PublicationAuthor>;
   publishedIn: string;
+};
+
+export type PublicationAuthor = BaseStrapiField & {
+  firstName: string;
+  lastName: string;
+  href: string;
+  publications: Array<Publication>;
 };
 
 export type Member = BaseStrapiField & {
   firstName: string;
   lastName: string;
   profileImage: StrapiImageData;
-  projects: StrapiData<Project>;
-  publications: StrapiData<Publication>;
+  projects: Array<Project>;
+  publications: Array<Publication>;
   email: string;
   gitHub: string;
   researchInterest: string;
-  role: StrapiData<Role>;
-  blogs: StrapiData<Blog>;
+  role: Array<Role>;
+  blogs: Array<Blog>;
 };
 
 export type Tag = BaseStrapiField & {
   name: string;
-  projects: StrapiData<Project>;
+  projects: Array<Project>;
 };
 
 export type Project = BaseStrapiField & {
   name: string;
   shortDescription: string;
   content: BlocksContent;
-  contributors: StrapiData<Member>;
-  tags: StrapiData<Tag>;
-  collaborators: StrapiData<Collaborator>;
+  contributors: Array<Member>;
+  tags: Array<Tag>;
+  collaborators: Array<Collaborator>;
 };
 
 export type Collaborator = BaseStrapiField & {
   name: string;
   profileImage: StrapiImageData;
-  project: StrapiData<Project>;
+  project: Array<Project>;
   href: string;
 };

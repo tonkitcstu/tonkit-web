@@ -52,7 +52,7 @@ const Blog = async ({ params }: { params: { id: string } }) => {
 
   const authors: ReactElement[] = [];
   if (blog.authors != null) {
-    blog.authors.data?.forEach((author: Member) => {
+    blog.authors?.forEach((author: Member) => {
       authors.push(
         <CustomAvatar
           key={author.id}
