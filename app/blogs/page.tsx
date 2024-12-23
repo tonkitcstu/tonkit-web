@@ -46,7 +46,7 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
   });
 
   const blogPreviewCards: ReactElement[] = [];
-  blogs.data?.forEach(function (blog) {
+  blogs.data?.forEach(function (blog: Blog) {
     blogPreviewCards.push(
       <BlogPreviewCard
         key={blog.id}

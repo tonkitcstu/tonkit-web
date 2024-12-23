@@ -42,7 +42,7 @@ export type Blog = BaseStrapiField & {
 
 export type Role = BaseStrapiField & {
   name: string;
-  group: 'professor' | 'graduate_student' | 'ungraduate_student';
+  group: 'professor' | 'graduate_student' | 'undergraduate_student' | 'alumni';
   rank: 'rank-1' | 'rank-2' | 'rank-3' | 'rank-4';
 };
 
@@ -71,7 +71,7 @@ export type Member = BaseStrapiField & {
   email: string;
   gitHub: string;
   researchInterest: string;
-  role: Array<Role>;
+  role: Role;
   blogs: Array<Blog>;
 };
 
