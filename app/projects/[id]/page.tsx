@@ -1,25 +1,29 @@
-import Head from 'next/head';
 import {
   BlocksRenderer,
   type BlocksContent,
 } from '@strapi/blocks-react-renderer';
 import * as qs from 'qs';
 import { toUpdateDateString } from '@/lib/utils';
-import { getProjects } from '@/utils/getProjects';
+import { Project } from '../../../strapi/response';
+import { ProjectAPI, find } from '../../../strapi/api';
 
 export async function generateStaticParams() {
-  const url = new URL('/api/projects', process.env.BACKEND_URL);
-  const projects = await fetch(url.href, {
-    next: { tags: ['project'] },
-  }).then((res) => res.json());
+  const projects = await find<Project>({
+    path: ProjectAPI.path,
+    queryString: '',
+    tags: [ProjectAPI.validateTag],
+  });
 
-  /* eslint-disable @typescript-eslint/no-explicit-any */
-  return projects['data'].map((p: any) => ({
-    id: p.id.toString(),
-  }));
+  const projectIDs: { id: string }[] = [];
+  projects.data?.map(function (project: Project) {
+    projectIDs.push({
+      id: project.id.toString(),
+    });
+  });
+  return projectIDs;
 }
 
-function customQuery(id: string) {
+function projectQuery(id: string) {
   const query = qs.stringify({
     fields: ['name', 'content', 'updatedAt'],
     populate: {
@@ -34,19 +38,26 @@ function customQuery(id: string) {
   return query;
 }
 
-const Project = async ({ params }: { params: { id: string } }) => {
-  const { data } = await getProjects(customQuery(params.id));
-  const projectAttr = data[0].attributes;
-  const content: BlocksContent = projectAttr.content;
+const ProjectPage = async ({ params }: { params: { id: string } }) => {
+  const projects = await find<Project>({
+    path: ProjectAPI.path,
+    queryString: projectQuery(params.id),
+    tags: [ProjectAPI.validateTag],
+  });
+
+  // TODO handle no content
+  // But right now, strapi content field is mandatory.
+  const project = projects.data![0];
+  const content: BlocksContent = project.content;
 
   return (
     <div>
       <header className='mx-10 md:mx-0 max-w-[53rem]'>
         <h1 className='text-black text-4xl lg:text-6xl font-semibold mb-4'>
-          {projectAttr.name}
+          {project.name}
         </h1>
         <div className='text-black-400 text-sm md:text-base font-normal mb-2 md:mb-4'>
-          Published {toUpdateDateString(projectAttr.updatedAt)}
+          Published {toUpdateDateString(project.updatedAt ?? '')}
         </div>
       </header>
       <div className='prose prose-sm  md:prose-xl md:mx-auto mx-10 mb-20'>
@@ -57,4 +68,4 @@ const Project = async ({ params }: { params: { id: string } }) => {
   );
 };
 
-export default Project;
+export default ProjectPage;

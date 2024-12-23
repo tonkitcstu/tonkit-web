@@ -2,9 +2,11 @@ import PublicationPreviewCard, {
   PubilcationAuthor,
 } from '@/components/PublicationPreviewCard';
 import * as qs from 'qs';
-import { getMembers } from '@/utils/getPublications';
+import { Member, Publication } from '../../../../../strapi/response';
+import { MemberAPI, find } from '../../../../../strapi/api';
+import { ReactElement } from 'react';
 
-function customQuery(memberID: string) {
+function memberQuery(memberID: string) {
   const query = qs.stringify({
     filters: {
       id: memberID,
@@ -23,59 +25,39 @@ function customQuery(memberID: string) {
   return query;
 }
 
-function publicationPreviewCard(
-  id: string,
-  name: string,
-  abstract: string,
-  publishedIn: string,
-  href: string,
-  authors: PubilcationAuthor[]
-) {
-  return (
-    <PublicationPreviewCard
-      key={id}
-      name={name}
-      abstract={abstract}
-      publishedIn={publishedIn}
-      href={href}
-      authors={authors}
-    ></PublicationPreviewCard>
-  );
-}
-
 const PublicationPage = async ({ params }: { params: { id: string } }) => {
-  const { data } = await getMembers(customQuery(params.id));
-  if (data.length === 0) {
+  const members = await find<Member>({
+    path: MemberAPI.path,
+    queryString: memberQuery(params.id),
+    tags: [MemberAPI.validateTag],
+  });
+
+  if (members.data?.length === 0) {
     return <></>;
   }
+  const publicationPreviewCards: ReactElement[] = [];
 
-  const publicationData = data[0].attributes.publications.data;
-  const publicationPreviewCards = [];
-
-  for (let i = 0; i < publicationData.length; i++) {
-    const publicationAttr = publicationData[i].attributes;
-
-    const id = publicationData[i].id;
-    const name = publicationAttr.name;
-    const abstract = publicationAttr.abstract;
-    const href = publicationAttr.href;
-    const publishedIn = publicationAttr.publishedIn;
-
-    const authors: PubilcationAuthor[] = publicationAttr.authors.data.map(
-      (author: any) => {
-        const newAuthor: PubilcationAuthor = {
-          firstName: author.attributes.firstName ?? '',
-          lastName: author.attributes.lastName ?? '',
-          href: author.attributes.href ?? '',
-        };
-        return newAuthor;
-      }
-    );
+  members.data![0].publications.forEach(function (publication: Publication) {
+    const authors: PubilcationAuthor[] = [];
+    publication.authors?.forEach(function (author: PubilcationAuthor) {
+      authors.push({
+        firstName: author.firstName ?? '',
+        lastName: author.lastName ?? '',
+        href: author.href ?? '',
+      });
+    });
 
     publicationPreviewCards.push(
-      publicationPreviewCard(id, name, abstract, publishedIn, href, authors)
+      <PublicationPreviewCard
+        key={publication.id}
+        name={publication.name}
+        abstract={publication.abstract}
+        publishedIn={publication.publishedIn}
+        href={publication.href ?? ''}
+        authors={authors}
+      />
     );
-  }
+  });
 
   return (
     <div>

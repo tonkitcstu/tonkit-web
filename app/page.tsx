@@ -1,11 +1,11 @@
 import CollaboratorCard from '@/components/CollaboratorCard';
-import { getCollaborators } from './utils';
 import * as qs from 'qs';
-import { Suspense } from 'react';
+import { ReactElement, Suspense } from 'react';
 import Loader from '@/components/Loader';
-import Highlight from '@/components/Home/Highlight';
+import { find, CollaboratorAPI } from '../strapi/api';
+import { Collaborator } from '../strapi/response';
 
-function customCollaboratorQuery() {
+function collaboratorQuery() {
   const query = qs.stringify({
     sort: ['updatedAt:desc'],
     fields: ['name', 'href'],
@@ -18,31 +18,28 @@ function customCollaboratorQuery() {
   return query;
 }
 
-async function collaboratorCards() {
-  const { data } = await getCollaborators(customCollaboratorQuery());
-  const collaborators = [];
-  for (let i = 0; i < data.length; i++) {
-    const collaboratorAttr = data[i].attributes;
+const Home = async () => {
+  const collaborators = await find<Collaborator>({
+    path: CollaboratorAPI.path,
+    queryString: collaboratorQuery(),
+    tags: [CollaboratorAPI.validateTag],
+  });
 
-    const name = collaboratorAttr.name;
-    const href = collaboratorAttr.href ?? '';
-    const profileImageSrc =
-      process.env.BACKEND_URL +
-      collaboratorAttr.profileImage.data.attributes.url;
-
-    collaborators.push(
+  const collaboratorCards: ReactElement[] = [];
+  collaborators.data?.forEach(function (collaborator) {
+    collaboratorCards.push(
       <CollaboratorCard
-        name={name}
-        href={href}
-        profileImageSrc={profileImageSrc}
+        key={collaborator.id}
+        name={collaborator.name}
+        href={collaborator.href ?? ''}
+        profileImageSrc={
+          collaborator.profileImage
+            ? process.env.BACKEND_URL + collaborator.profileImage.url
+            : ''
+        }
       />
     );
-  }
-  return collaborators;
-}
-
-const Home = async () => {
-  const collaborators = await collaboratorCards();
+  });
 
   return (
     <div className='flex flex-col justify-center items-center'>
@@ -57,19 +54,19 @@ const Home = async () => {
           </span>
         </div>
       </div>
-      <Suspense fallback={<Loader />}>
-        <Highlight />
-      </Suspense>
+      <Suspense fallback={<Loader />}></Suspense>
       <div className='bg-[#e7f5fc] w-full flex flex-col items-center justify-center p-20 text-center'>
         <div className='text-2xl md:text-4xl font-normal text-blue-700 pb-16'>
           OUR COLLABORATORS
         </div>
         <div className='grid grid-cols-3 gap-x-6 md:gap-x-36 gap-y-10 items-center max-w-3xl'>
-          {collaborators}
+          {collaboratorCards}
         </div>
       </div>
     </div>
   );
 };
+
+//<Highlight />
 
 export default Home;
