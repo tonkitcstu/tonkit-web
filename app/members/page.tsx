@@ -59,12 +59,12 @@ const MemberPage = async () => {
             ? process.env.BACKEND_URL + member.profileImage.url
             : ''
         }
-        role={member.role.name}
+        role={member.role?.name}
         href={`/member/${member.id}/projects`}
       ></MemberCard>
     );
 
-    switch (member.role.group) {
+    switch (member.role?.group) {
       case 'professor': {
         professors.push(memberCard);
         break;
