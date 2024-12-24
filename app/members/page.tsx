@@ -60,7 +60,7 @@ const MemberPage = async () => {
             : ''
         }
         role={member.role?.name}
-        href={`/member/${member.id}/projects`}
+        href={`/members/${member.id}/projects`}
       ></MemberCard>
     );
 
