@@ -18,9 +18,11 @@ export async function POST(request: Request) {
         break;
       case ProjectAPI.validateTag:
         revalidateTag(ProjectAPI.validateTag);
+        revalidateTag(MemberAPI.validateTag);
         break;
       case PublicationAPI.validateTag:
         revalidateTag(PublicationAPI.validateTag);
+        revalidateTag(MemberAPI.validateTag);
         break;
       case MemberAPI.validateTag:
         revalidateTag(MemberAPI.validateTag);
