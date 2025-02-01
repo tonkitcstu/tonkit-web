@@ -59,7 +59,7 @@ const Home = async () => {
         <div className='text-2xl md:text-4xl font-normal text-blue-700 pb-16'>
           OUR COLLABORATORS
         </div>
-        <div className='grid grid-cols-3 gap-x-6 md:gap-x-36 gap-y-10 items-center max-w-3xl'>
+        <div className='grid grid-cols-3 md:grid-cols-4 gap-x-6 md:gap-x-36 gap-y-10 items-center max-w-3xl'>
           {collaboratorCards}
         </div>
       </div>
