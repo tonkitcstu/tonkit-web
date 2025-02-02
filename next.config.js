@@ -8,6 +8,7 @@ const nextConfig = {
   },
   output: 'standalone',
   images: {
+    domains: [`${process.env.BACKEND_HOST}`],
     remotePatterns: [
       {
         protocol: `${process.env.BACKEND_SCHEME}`,
