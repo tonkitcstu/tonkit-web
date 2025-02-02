@@ -38,3 +38,4 @@ Future plans
 - [ ] Subject Tag filtering
 - [ ] Contact Form
 - [ ] News
+- [ ] New Project Cards
