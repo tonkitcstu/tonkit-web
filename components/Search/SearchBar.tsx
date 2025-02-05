@@ -3,6 +3,8 @@ import { Search } from 'lucide-react';
 import * as qs from 'qs';
 import { Result } from './SearchBox';
 import { useDebouncedCallback } from 'use-debounce';
+import { Blog, Project, Publication } from '../../strapi/response';
+import { BlogAPI, ProjectAPI, PublicationAPI, find } from '../../strapi/api';
 
 interface SearchBarProps {
   onResultsChange: Dispatch<SetStateAction<Result[]>>;
@@ -23,25 +25,20 @@ function blogQuery(queryString: string) {
 }
 
 const getBlogs = async (term: string, results: Result[]) => {
-  const url = new URL('/blogs/api', process.env.NEXT_PUBLIC_TONKIT_URL);
-  url.search = blogQuery(term);
-  const res = await fetch(url.href, {
-    method: 'POST',
+  const blogs = await find<Blog>({
+    path: BlogAPI.path,
+    queryString: blogQuery(term),
+    tags: [BlogAPI.validateTag],
   });
-  const { data } = await res.json();
-  for (let i = 0; i < data.length; i++) {
-    const blogAttr = data[i].attributes;
 
-    const name = blogAttr.name;
-    const shortDescription = blogAttr.shortDescription;
-    const href = '/blogs/' + data[i].id;
+  blogs.data?.forEach(function (blog: Blog) {
     results.push({
-      name: name,
-      shortDescription: shortDescription,
-      href: href,
+      name: blog.name,
+      shortDescription: blog.shortDescription,
+      href: '/blogs/' + blog.id,
       type: 'Blog',
     });
-  }
+  });
 };
 
 function projectQuery(queryString: string) {
@@ -59,25 +56,20 @@ function projectQuery(queryString: string) {
 }
 
 const getProjects = async (term: string, results: Result[]) => {
-  const url = new URL('/projects/api', process.env.NEXT_PUBLIC_TONKIT_URL);
-  url.search = projectQuery(term);
-  const res = await fetch(url.href, {
-    method: 'POST',
+  const projects = await find<Project>({
+    path: ProjectAPI.path,
+    queryString: projectQuery(term),
+    tags: [ProjectAPI.validateTag],
   });
-  const { data } = await res.json();
-  for (let i = 0; i < data.length; i++) {
-    const projectAttr = data[i].attributes;
 
-    const name = projectAttr.name;
-    const shortDescription = projectAttr.shortDescription;
-    const href = '/projects/' + data[i].id;
+  projects.data?.forEach(function (project: Project) {
     results.push({
-      name: name,
-      shortDescription: shortDescription,
-      href: href,
+      name: project.name,
+      shortDescription: project.shortDescription,
+      href: '/projects/' + project.id,
       type: 'Project',
     });
-  }
+  });
 };
 
 function publicationQuery(queryString: string) {
@@ -95,25 +87,20 @@ function publicationQuery(queryString: string) {
 }
 
 const getPublications = async (term: string, results: Result[]) => {
-  const url = new URL('/publications/api', process.env.NEXT_PUBLIC_TONKIT_URL);
-  url.search = publicationQuery(term);
-  const res = await fetch(url.href, {
-    method: 'POST',
+  const publications = await find<Publication>({
+    path: PublicationAPI.path,
+    queryString: publicationQuery(term),
+    tags: [PublicationAPI.validateTag],
   });
-  const { data } = await res.json();
-  for (let i = 0; i < data.length; i++) {
-    const publicationAttr = data[i].attributes;
 
-    const name = publicationAttr.name;
-    const abstract = publicationAttr.abstract;
-    const href = publicationAttr.href;
+  publications.data?.forEach(function (publication: Publication) {
     results.push({
-      name: name,
-      shortDescription: abstract,
-      href: href,
+      name: publication.name,
+      shortDescription: publication.abstract,
+      href: publication.href,
       type: 'Publication',
     });
-  }
+  });
 };
 
 const SearchBar: React.FunctionComponent<SearchBarProps> = (props) => {
