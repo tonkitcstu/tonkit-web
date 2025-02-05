@@ -125,9 +125,10 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
                 Projects
               </h1>
               <p className='block mb-10 line-clamp-3 w-full text-md md:text-xl text-black'>
-                Welcome to the TONKIT Lab Blog! Our blog features the latest lab
-                blogs, activities, and insightful posts written by our talented
-                team.
+                Explore the innovative projects at TONKIT Lab. From cutting-edge
+                developments to practical applications, our projects showcase
+                our commitment to technological advancement and real-world
+                impact.
               </p>
               <ul className='grid gap-3 md:gap-4 mb-20'>
                 {projectPreviewCards}

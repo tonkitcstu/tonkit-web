@@ -82,9 +82,10 @@ const PublicationPage = async ({
               Publications
             </h1>
             <p className='block mb-10 line-clamp-3 w-full text-md md:text-xl text-black'>
-              Welcome to the TONKIT Lab Blog! Our publication features the
-              latest lab publications, activities, and insightful posts written
-              by our talented team.
+              Discover the latest research and findings from the TONKIT Lab. Our
+              publications showcase innovative studies and contributions to the
+              field, highlighting our commitment to advancing knowledge and
+              technology.
             </p>
             <ul className='grid gap-3 md:gap-4 mb-20'>
               {publicationPreviewCards}
