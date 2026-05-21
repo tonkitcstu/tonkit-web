@@ -90,7 +90,7 @@ const PublicationPage = async ({
           'linear-gradient(120.02deg, #f9fafb 0%, #ffffff 50%, #eff6ff 100%)',
       }}
     >
-      <div className='max-w-5xl mx-auto px-6 md:px-10 py-20'>
+      <div className='max-w-6xl mx-auto px-6 md:px-10 py-20'>
         <Suspense fallback={<Loader />}>
           {/* Page header */}
           <h1 className='text-5xl font-bold text-[#101828] mb-4'>
