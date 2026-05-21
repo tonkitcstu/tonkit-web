@@ -2,7 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Kanit } from 'next/font/google';
+import { Inter } from 'next/font/google';
 
 export const metadata: Metadata = {
   title: 'Tonkit Lab',
@@ -10,11 +10,10 @@ export const metadata: Metadata = {
   viewport: 'width=device-width, initial-scale=1.0',
 };
 
-const kanit = Kanit({
+const inter = Inter({
   weight: ['400', '500', '600', '700'],
-  variable: '--font-kanit',
-  style: ['normal', 'italic'],
-  subsets: ['latin', 'thai'],
+  variable: '--font-inter',
+  subsets: ['latin'],
 });
 
 export default function RootLayout({
@@ -23,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang='en' className={`${kanit.variable} font-kanit`}>
+    <html lang='en' className={`${inter.variable} font-inter`}>
       <body className={`flex min-h-screen flex-col bg-white`}>
         <Navbar />
         <main className='mb-auto'>{children}</main>

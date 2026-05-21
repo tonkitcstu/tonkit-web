@@ -5,7 +5,6 @@ import Link from 'next/link';
 import NavbarLink from './NavbarLink';
 import SideNavbarLink from './SideNavbarLink';
 import Image from 'next/image';
-import SearchBox from './Search/SearchBox';
 import { useState } from 'react';
 
 function MenuIcon() {
@@ -56,10 +55,9 @@ const Navbar: React.FunctionComponent = () => {
   return (
     <header className='md:sticky top-0 z-50'>
       <Sheet open={open} onOpenChange={setOpen}>
-        <ul className='flex justify-between items-center w-dvw p-5 md:hidden'>
+        <ul className='flex justify-between items-center w-dvw px-5 py-3 md:hidden border-b border-[#f3f4f6]'>
           <TonkitIcon />
-          <ul className='flex space-x-5 items-center'>
-            <SearchBox />
+          <ul className='flex items-center gap-4'>
             <GitHubIcon />
             <SheetTrigger asChild>
               <button className='outline-none'>
@@ -89,17 +87,14 @@ const Navbar: React.FunctionComponent = () => {
           </div>
         </SheetContent>
       </Sheet>
-      <nav className='hidden justify-between items-center md:flex h-15 w-screen md:px-5 lg:px-20 py-2 bg-white backdrop-blur-lg bg-opacity-30'>
+      <nav className='hidden justify-between items-center md:flex h-[61px] w-screen md:px-5 lg:px-20 bg-white border-b border-[#f3f4f6]'>
         <TonkitIcon />
-        <ul className='flex items-center space-x-2 lg:space-x-5'>
-          <SearchBox />
-          <div className='text-gray-500 font-light'>|</div>
+        <ul className='flex items-center gap-6'>
           <NavbarLink href='/'>Home</NavbarLink>
           <NavbarLink href='/blogs'>Blogs</NavbarLink>
           <NavbarLink href='/projects'>Projects</NavbarLink>
           <NavbarLink href='/publications'>Publications</NavbarLink>
           <NavbarLink href='/members'>Members</NavbarLink>
-          <div className='text-gray-500 font-light'>|</div>
           <GitHubIcon />
         </ul>
       </nav>
