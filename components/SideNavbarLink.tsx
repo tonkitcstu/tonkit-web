@@ -11,8 +11,8 @@ interface SideNavbarLinkProps extends React.PropsWithChildren {
 
 function linkStyle(isActive: boolean) {
   return isActive
-    ? 'cursor-pointer text-base font-medium text-[#0092b8]'
-    : 'cursor-pointer text-base font-normal text-[#4a5565] hover:text-[#0092b8]';
+    ? 'cursor-pointer text-base font-bold text-[#0092b8]'
+    : 'cursor-pointer text-base font-semibold text-[#4a5565] hover:text-[#0092b8]';
 }
 
 const SideNavbarLink: React.FunctionComponent<SideNavbarLinkProps> = (

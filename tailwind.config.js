@@ -18,6 +18,7 @@ module.exports = {
       },
     },
     fontFamily: {
+      sans: ['var(--font-inter)', 'sans-serif'],
       inter: ['var(--font-inter)', 'sans-serif'],
     },
     colors: {
