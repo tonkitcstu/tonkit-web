@@ -9,8 +9,8 @@ interface NavbarLinkProps extends React.PropsWithChildren {
 
 function linkStyle(isActive: boolean) {
   return isActive
-    ? 'cursor-pointer text-sm font-medium text-[#0092b8] border-b-2 border-[#00b8db] pb-0.5'
-    : 'cursor-pointer text-sm font-normal text-[#4a5565] hover:text-[#0092b8] pb-0.5';
+    ? 'cursor-pointer text-sm font-bold text-[#0092b8] border-b-2 border-[#00b8db] pb-0.5'
+    : 'cursor-pointer text-sm font-semibold text-[#4a5565] hover:text-[#0092b8] pb-0.5';
 }
 
 const NavbarLink: React.FunctionComponent<NavbarLinkProps> = (props) => {
