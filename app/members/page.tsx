@@ -47,8 +47,8 @@ function MemberSection({
   if (cards.length === 0) return null;
   return (
     <div className='mb-14'>
-      <h2 className='text-[30px] font-bold text-[#101828] mb-8'>{title}</h2>
-      <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6'>
+      <h2 className='text-xl sm:text-[30px] font-bold text-[#101828] mb-5 sm:mb-8'>{title}</h2>
+      <div className='grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6'>
         {cards}
       </div>
     </div>
@@ -141,8 +141,8 @@ const MemberPage = async () => {
       }}
     >
       <div className='max-w-6xl mx-auto px-6 md:px-10 py-20'>
-        <h1 className='text-5xl font-bold text-[#101828] mb-4'>Our Members</h1>
-        <p className='text-lg font-normal text-[#4a5565] mb-16'>
+        <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold text-[#101828] mb-3 sm:mb-4'>Our Members</h1>
+        <p className='text-base sm:text-lg font-normal text-[#4a5565] mb-10 sm:mb-16'>
           This lab is operated by a team of passionate individuals who are
           dedicated and highly skilled in the field of computer science.
         </p>
