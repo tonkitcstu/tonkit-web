@@ -5,6 +5,26 @@ import { MemberAPI, find } from '../../strapi/api';
 import { Member } from '../../strapi/response';
 import { ReactElement } from 'react';
 
+const mockMembers = [
+  { id: 1,  firstName: 'Wannida',   lastName: 'Putthividhya, Ph.D.',    profileImageSrc: '', role: 'Assistant Professor', group: 'professor'             as const },
+  { id: 2,  firstName: 'Praepoom', lastName: 'Ratanajaroenpong, Ph.D.', profileImageSrc: '', role: 'Assistant Professor', group: 'professor'             as const },
+  { id: 3,  firstName: 'Thapana',  lastName: 'Boonchoo, Ph.D.',         profileImageSrc: '', role: 'Assistant Professor', group: 'professor'             as const },
+  { id: 4,  firstName: 'Peeraput', lastName: 'Padboonthorn',            profileImageSrc: '', role: 'PhD Student',         group: 'graduate_student'      as const },
+  { id: 5,  firstName: 'Thithwan', lastName: 'Srivalikhanukit',         profileImageSrc: '', role: 'PhD Student',         group: 'graduate_student'      as const },
+  { id: 6,  firstName: 'Supavit',  lastName: 'Tangpanithandee',         profileImageSrc: '', role: "Master's Student",    group: 'graduate_student'      as const },
+  { id: 7,  firstName: 'Janunchai',lastName: 'Srisawat',                profileImageSrc: '', role: "Master's Student",    group: 'graduate_student'      as const },
+  { id: 8,  firstName: 'Pannipa',  lastName: 'Srimona',                 profileImageSrc: '', role: "Master's Student",    group: 'graduate_student'      as const },
+  { id: 9,  firstName: 'Danvaleeb',lastName: 'Aridsawai',               profileImageSrc: '', role: "Master's Student",    group: 'graduate_student'      as const },
+  { id: 10, firstName: 'Chayanan', lastName: 'Kheerat',                 profileImageSrc: '', role: 'Senior',              group: 'undergraduate_student' as const },
+  { id: 11, firstName: 'Winakom',  lastName: 'Pongpawat',               profileImageSrc: '', role: 'Senior',              group: 'undergraduate_student' as const },
+  { id: 12, firstName: 'Prachon',  lastName: 'Kheesward',               profileImageSrc: '', role: 'Junior',              group: 'undergraduate_student' as const },
+  { id: 13, firstName: 'Tanaspon', lastName: 'Techavanichkul',          profileImageSrc: '', role: 'Freshman',            group: 'undergraduate_student' as const },
+  { id: 14, firstName: 'Suthida',  lastName: 'Sutima',                  profileImageSrc: '', role: 'Alumni',              group: 'alumni'                as const },
+  { id: 15, firstName: 'Titaree',  lastName: 'Jumrungmeuam',            profileImageSrc: '', role: 'Alumni',              group: 'alumni'                as const },
+  { id: 16, firstName: 'Krittika', lastName: 'Lertsawat',               profileImageSrc: '', role: 'Alumni',              group: 'alumni'                as const },
+  { id: 17, firstName: 'Sutthida', lastName: 'Potimaknupong',           profileImageSrc: '', role: 'Alumni',              group: 'alumni'                as const },
+];
+
 function memberQuery() {
   const query = qs.stringify({
     fields: ['firstName', 'lastName', 'email', 'gitHub', 'updatedAt'],
@@ -82,7 +102,28 @@ const MemberPage = async () => {
       }
     });
   } catch {
-    // Strapi unavailable
+    // Strapi unavailable — use mock
+  }
+
+  if (professors.length + graduateStudents.length + undergraduateStudents.length + alumni.length === 0) {
+    mockMembers.forEach((member) => {
+      const card = (
+        <MemberCard
+          key={member.id}
+          firstName={member.firstName}
+          lastName={member.lastName}
+          profileImageSrc={member.profileImageSrc}
+          role={member.role}
+          href={`/members/${member.id}/projects`}
+        />
+      );
+      switch (member.group) {
+        case 'professor':            professors.push(card); break;
+        case 'graduate_student':     graduateStudents.push(card); break;
+        case 'undergraduate_student':undergraduateStudents.push(card); break;
+        case 'alumni':               alumni.push(card); break;
+      }
+    });
   }
 
   const totalMembers =

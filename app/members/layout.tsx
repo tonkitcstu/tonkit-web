@@ -3,5 +3,5 @@ export default function MemberLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return <div className='mt-10 flex justify-center'>{children}</div>;
 }
