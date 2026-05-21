@@ -1,5 +1,6 @@
 import CustomPagination from '@/components/CustomPagination';
 import BlogPreviewCard from '@/components/BlogPreviewCard';
+import EmptyState from '@/components/EmptyState';
 import { toUpdateDateString } from '@/lib/utils';
 import { Suspense } from 'react';
 import Loader from '@/components/Loader';
@@ -7,35 +8,6 @@ import * as qs from 'qs';
 import { find, BlogAPI } from '../../strapi/api';
 import { Blog } from '../../strapi/response';
 
-const mockBlogs = [
-  {
-    id: 1,
-    name: 'Lab Meeting',
-    shortDescription:
-      "TONKIT Lab encourages lab students to present and update their research progress twice a month, fostering knowledge sharing across the team.",
-    imageSrc: '',
-    updatedDate: '19 Feb 2025',
-    href: '/blogs/1',
-  },
-  {
-    id: 2,
-    name: 'IoT Workshop 2025',
-    shortDescription:
-      'Join us for an intensive hands-on workshop exploring the latest trends in Internet of Things and edge computing technologies.',
-    imageSrc: '',
-    updatedDate: '15 Feb 2025',
-    href: '/blogs/2',
-  },
-  {
-    id: 3,
-    name: 'Research Collaboration Summit',
-    shortDescription:
-      'TONKIT Lab hosted international researchers for a collaborative summit on cloud networking and distributed systems.',
-    imageSrc: '',
-    updatedDate: '10 Feb 2025',
-    href: '/blogs/3',
-  },
-];
 
 function blogQuery(queryString: string, currentPage: number): string {
   const pageSize = 9;
@@ -75,8 +47,6 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
     // Strapi not available — mock data shown below
   }
 
-  const hasStrapi = (blogs.data?.length ?? 0) > 0;
-
   return (
     <div
       className='min-h-screen w-full'
@@ -95,36 +65,33 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
           </p>
 
           {/* Grid */}
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16'>
-            {hasStrapi
-              ? blogs.data?.map((blog: Blog) => (
-                  <BlogPreviewCard
-                    key={blog.id}
-                    name={blog.name}
-                    shortDescription={blog.shortDescription}
-                    imageSrc={
-                      blog.coverImage
-                        ? process.env.BACKEND_URL + blog.coverImage.url
-                        : ''
-                    }
-                    updatedDate={toUpdateDateString(blog.updatedAt ?? '')}
-                    href={'/blogs/' + blog.id}
-                  />
-                ))
-              : mockBlogs.map((blog) => (
-                  <BlogPreviewCard
-                    key={blog.id}
-                    name={blog.name}
-                    shortDescription={blog.shortDescription}
-                    imageSrc={blog.imageSrc}
-                    updatedDate={blog.updatedDate}
-                    href={blog.href}
-                  />
-                ))}
-          </div>
+          {(blogs.data?.length ?? 0) > 0 ? (
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16'>
+              {blogs.data?.map((blog: Blog) => (
+                <BlogPreviewCard
+                  key={blog.id}
+                  name={blog.name}
+                  shortDescription={blog.shortDescription}
+                  imageSrc={
+                    blog.coverImage
+                      ? process.env.BACKEND_URL + blog.coverImage.url
+                      : ''
+                  }
+                  updatedDate={toUpdateDateString(blog.updatedAt ?? '')}
+                  href={'/blogs/' + blog.id}
+                />
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              icon={<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/><line x1='16' y1='13' x2='8' y2='13'/><line x1='16' y1='17' x2='8' y2='17'/><polyline points='10 9 9 9 8 9'/></svg>}
+              title='No blogs yet'
+              description='Check back soon — new posts from the lab are on their way.'
+            />
+          )}
 
-          {/* Pagination (only when using real Strapi data) */}
-          {hasStrapi && blogs.meta && (
+          {/* Pagination */}
+          {(blogs.data?.length ?? 0) > 0 && blogs.meta && (
             <div className='flex justify-center'>
               <CustomPagination
                 currentPage={blogs.meta.pagination.page}

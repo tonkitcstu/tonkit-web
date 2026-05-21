@@ -1,4 +1,5 @@
 import CustomPagination from '@/components/CustomPagination';
+import EmptyState from '@/components/EmptyState';
 import ProjectPreviewCard, {
   Tag as CardTag,
   Contributor as CardContributor,
@@ -16,53 +17,6 @@ import {
 } from '../../strapi/response';
 import { ProjectAPI, find } from '../../strapi/api';
 
-const mockProjects = [
-  {
-    id: 1,
-    name: 'Noise Map',
-    shortDescription:
-      'Developing tools to create noise exposure contour data using IoT devices, mobile applications, and chatbots with geographic position overlay on a map.',
-    updatedDate: '19 Feb 2025',
-    href: '/projects/1',
-    tags: [{ name: 'Internet of Things' }],
-    contributors: [
-      { firstName: 'Alice', lastName: 'Smith', profileImageSrc: '', href: '' },
-      { firstName: 'Bob', lastName: 'Lee', profileImageSrc: '', href: '' },
-      { firstName: 'Carol', lastName: 'Chen', profileImageSrc: '', href: '' },
-    ],
-    collaborators: [],
-  },
-  {
-    id: 2,
-    name: 'Aircraft Noise Calculator',
-    shortDescription:
-      'A calculation algorithm using machine learning for a single flyover aircraft noise event to determine cumulative aircraft noise levels.',
-    updatedDate: '15 Feb 2025',
-    href: '/projects/2',
-    tags: [{ name: 'Machine Learning' }, { name: 'Data Science' }],
-    contributors: [
-      { firstName: 'David', lastName: 'Park', profileImageSrc: '', href: '' },
-      { firstName: 'Eve', lastName: 'Wilson', profileImageSrc: '', href: '' },
-    ],
-    collaborators: [],
-  },
-  {
-    id: 3,
-    name: 'Smart City Traffic Analytics',
-    shortDescription:
-      'Real-time traffic monitoring and prediction system using IoT sensors and AI-powered analytics to optimize urban traffic flow and reduce congestion.',
-    updatedDate: '10 Feb 2025',
-    href: '/projects/3',
-    tags: [{ name: 'IoT' }, { name: 'Artificial Intelligence' }],
-    contributors: [
-      { firstName: 'Frank', lastName: 'Brown', profileImageSrc: '', href: '' },
-      { firstName: 'Grace', lastName: 'Kim', profileImageSrc: '', href: '' },
-      { firstName: 'Henry', lastName: 'Tan', profileImageSrc: '', href: '' },
-      { firstName: 'Iris', lastName: 'Wu', profileImageSrc: '', href: '' },
-    ],
-    collaborators: [],
-  },
-];
 
 function projectQuery(queryString: string, currentPage: number) {
   const pageSize = 9;
@@ -118,12 +72,9 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
     // Strapi not available — mock data shown below
   }
 
-  const hasStrapi = (projects.data?.length ?? 0) > 0;
-
   const projectPreviewCards: ReactElement[] = [];
 
-  if (hasStrapi) {
-    projects.data?.forEach(function (project) {
+  projects.data?.forEach(function (project) {
       const tags: CardTag[] = [];
       if (project.tags != null) {
         project.tags?.forEach((tag: ProjectTag) => {
@@ -171,22 +122,6 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
         />
       );
     });
-  } else {
-    mockProjects.forEach((project) => {
-      projectPreviewCards.push(
-        <ProjectPreviewCard
-          key={project.id}
-          name={project.name}
-          shortDescription={project.shortDescription}
-          updatedDate={project.updatedDate}
-          href={project.href}
-          tags={project.tags}
-          contributors={project.contributors}
-          collaborators={project.collaborators}
-        />
-      );
-    });
-  }
 
   return (
     <div
@@ -205,12 +140,20 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
           </p>
 
           {/* Grid */}
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16'>
-            {projectPreviewCards}
-          </div>
+          {projectPreviewCards.length > 0 ? (
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16'>
+              {projectPreviewCards}
+            </div>
+          ) : (
+            <EmptyState
+              icon={<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'><path d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'/></svg>}
+              title='No projects yet'
+              description='Research projects will appear here once they are published.'
+            />
+          )}
 
-          {/* Pagination (only when using real Strapi data) */}
-          {hasStrapi && projects.meta && (
+          {/* Pagination */}
+          {(projects.data?.length ?? 0) > 0 && projects.meta && (
             <div className='flex justify-center'>
               <CustomPagination
                 currentPage={projects.meta.pagination.page}

@@ -2,49 +2,12 @@ import CustomPagination from '@/components/CustomPagination';
 import PublicationPreviewCard, {
   PubilcationAuthor,
 } from '@/components/PublicationPreviewCard';
+import EmptyState from '@/components/EmptyState';
 import * as qs from 'qs';
 import { ReactElement, Suspense } from 'react';
 import Loader from '@/components/Loader';
 import { Publication } from '../../strapi/response';
 import { PublicationAPI, find } from '../../strapi/api';
-
-const mockPublications = [
-  {
-    id: 1,
-    name: 'Algorithm for Calculation of the Measured Single Fly-over Aircraft Noise',
-    abstract: '',
-    publishedIn: '2023',
-    href: '#',
-    authors: [
-      { firstName: 'Krittika', lastName: 'Lertsawat', href: '' },
-      { firstName: 'Thapana', lastName: 'Boonchoo', href: '' },
-    ],
-  },
-  {
-    id: 2,
-    name: 'Analysis of the short-term noise situation around Bangkok International Airport prior to the second phase of airport expansion begins',
-    abstract: '',
-    publishedIn: 'Inter-noise 2023 At: Chiba, Japan',
-    href: '#',
-    authors: [
-      { firstName: 'Krittika', lastName: 'Lertsawat', href: '' },
-      { firstName: 'Alongkorn', lastName: 'Pimpin', href: '' },
-      { firstName: 'Pornnapas', lastName: 'Huntrakool', href: '' },
-    ],
-  },
-  {
-    id: 3,
-    name: 'Deep Learning Approaches for IoT-Based Smart Agriculture: A Comprehensive Review',
-    abstract: '',
-    publishedIn: 'IEEE Transactions on Agriculture Technology',
-    href: '#',
-    authors: [
-      { firstName: 'John', lastName: 'Smith', href: '' },
-      { firstName: 'Jane', lastName: 'Doe', href: '' },
-      { firstName: 'Michael', lastName: 'Chen', href: '' },
-    ],
-  },
-];
 
 function publicationQuery(queryString: string, currentPage: number) {
   const pageSize = 8;
@@ -95,46 +58,29 @@ const PublicationPage = async ({
     // Strapi not available — mock data shown below
   }
 
-  const hasStrapi = (publications.data?.length ?? 0) > 0;
-
   const publicationPreviewCards: ReactElement[] = [];
 
-  if (hasStrapi) {
-    publications.data?.forEach(function (publication: Publication) {
-      const authors: PubilcationAuthor[] = [];
-      publication.authors?.forEach(function (author: PubilcationAuthor) {
-        authors.push({
-          firstName: author.firstName ?? '',
-          lastName: author.lastName ?? '',
-          href: author.href ?? '',
-        });
+  publications.data?.forEach(function (publication: Publication) {
+    const authors: PubilcationAuthor[] = [];
+    publication.authors?.forEach(function (author: PubilcationAuthor) {
+      authors.push({
+        firstName: author.firstName ?? '',
+        lastName: author.lastName ?? '',
+        href: author.href ?? '',
       });
+    });
 
-      publicationPreviewCards.push(
-        <PublicationPreviewCard
-          key={publication.id}
-          name={publication.name}
-          abstract={publication.abstract}
-          publishedIn={publication.publishedIn}
-          href={publication.href}
-          authors={authors}
-        />
-      );
-    });
-  } else {
-    mockPublications.forEach((publication) => {
-      publicationPreviewCards.push(
-        <PublicationPreviewCard
-          key={publication.id}
-          name={publication.name}
-          abstract={publication.abstract}
-          publishedIn={publication.publishedIn}
-          href={publication.href}
-          authors={publication.authors}
-        />
-      );
-    });
-  }
+    publicationPreviewCards.push(
+      <PublicationPreviewCard
+        key={publication.id}
+        name={publication.name}
+        abstract={publication.abstract}
+        publishedIn={publication.publishedIn}
+        href={publication.href}
+        authors={authors}
+      />
+    );
+  });
 
   return (
     <div
@@ -156,12 +102,20 @@ const PublicationPage = async ({
           </p>
 
           {/* List */}
-          <ul className='divide-y divide-[#e5e7eb] mb-16'>
-            {publicationPreviewCards}
-          </ul>
+          {publicationPreviewCards.length > 0 ? (
+            <ul className='divide-y divide-[#e5e7eb] mb-16'>
+              {publicationPreviewCards}
+            </ul>
+          ) : (
+            <EmptyState
+              icon={<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/></svg>}
+              title='No publications yet'
+              description='Research papers and articles will be listed here once available.'
+            />
+          )}
 
-          {/* Pagination (only when using real Strapi data) */}
-          {hasStrapi && publications.meta && (
+          {/* Pagination */}
+          {(publications.data?.length ?? 0) > 0 && publications.meta && (
             <div className='flex justify-center'>
               <CustomPagination
                 currentPage={publications.meta.pagination.page}
