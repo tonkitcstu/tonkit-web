@@ -30,6 +30,11 @@ export const CollaboratorAPI: api = {
   validateTag: 'collaborator',
 };
 
+export const CommunityImageAPI: api = {
+  path: '/api/communityimages',
+  validateTag: 'communityimage',
+};
+
 export async function find<T extends object>({
   path,
   queryString,

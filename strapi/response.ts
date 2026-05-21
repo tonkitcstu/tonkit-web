@@ -95,3 +95,7 @@ export type Collaborator = BaseStrapiField & {
   project: Array<Project>;
   href: string;
 };
+
+export type CommunityImage = BaseStrapiField & {
+  image: StrapiImageData;
+};

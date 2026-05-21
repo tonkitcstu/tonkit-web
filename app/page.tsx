@@ -1,17 +1,16 @@
-import CollaboratorCard from '@/components/CollaboratorCard';
+import CollaboratorGrid from '@/components/CollaboratorGrid';
 import * as qs from 'qs';
-import { ReactElement, Suspense } from 'react';
+import { Suspense } from 'react';
 import Loader from '@/components/Loader';
-import { find, CollaboratorAPI } from '../strapi/api';
-import { Collaborator } from '../strapi/response';
+import { find, CollaboratorAPI, CommunityImageAPI } from '../strapi/api';
+import { Collaborator, CommunityImage } from '../strapi/response';
 
-// Community event images — sourced from Figma, expire after 7 days. Replace with permanent CDN URLs.
-const communityImages = [
-  'https://www.figma.com/api/mcp/asset/cb46d2fc-072e-444b-904e-8a2a060a8e60',
-  'https://www.figma.com/api/mcp/asset/5372c81d-8d13-457d-80ea-d1dd0487f208',
-  'https://www.figma.com/api/mcp/asset/59ee6e33-9524-44c7-ba8c-359797f0635b',
-  'https://www.figma.com/api/mcp/asset/930d7bdc-b460-4a6e-9933-b7b60de5e60b',
-];
+
+function communityImageQuery() {
+  return qs.stringify({
+    populate: { image: { fields: ['url'] } },
+  });
+}
 
 function collaboratorQuery() {
   const query = qs.stringify({
@@ -27,27 +26,47 @@ function collaboratorQuery() {
 }
 
 const Home = async () => {
-  const collaborators = await find<Collaborator>({
-    path: CollaboratorAPI.path,
-    queryString: collaboratorQuery(),
-    tags: [CollaboratorAPI.validateTag],
-  });
+  const allCollaborators: {
+    id: string;
+    name: string;
+    href: string;
+    profileImageSrc: string;
+  }[] = [];
+  let communityImages: string[] = [];
 
-  const collaboratorCards: ReactElement[] = [];
-  collaborators.data?.forEach(function (collaborator) {
-    collaboratorCards.push(
-      <CollaboratorCard
-        key={collaborator.id}
-        name={collaborator.name}
-        href={collaborator.href ?? ''}
-        profileImageSrc={
-          collaborator.profileImage
-            ? process.env.BACKEND_URL + collaborator.profileImage.url
-            : ''
-        }
-      />
-    );
-  });
+  try {
+    const [collaborators, communityImagesRes] = await Promise.all([
+      find<Collaborator>({
+        path: CollaboratorAPI.path,
+        queryString: collaboratorQuery(),
+        tags: [CollaboratorAPI.validateTag],
+      }),
+      find<CommunityImage>({
+        path: CommunityImageAPI.path,
+        queryString: communityImageQuery(),
+        tags: [CommunityImageAPI.validateTag],
+      }),
+    ]);
+
+    collaborators.data?.forEach(function (collaborator) {
+      allCollaborators.push({
+        id: `strapi-${collaborator.id}`,
+        name: collaborator.name,
+        href: collaborator.href ?? '',
+        profileImageSrc: collaborator.profileImage
+          ? process.env.BACKEND_URL + collaborator.profileImage.url
+          : '',
+      });
+    });
+
+    if ((communityImagesRes.data?.length ?? 0) > 0) {
+      communityImages = communityImagesRes.data!.map(
+        (item) => process.env.BACKEND_URL + item.image.url
+      );
+    }
+  } catch {
+    // Strapi unavailable
+  }
 
   return (
     <div className='flex flex-col items-center'>
@@ -214,9 +233,7 @@ const Home = async () => {
             backgroundImage: 'linear-gradient(to right, #00d3f2, #2b7fff)',
           }}
         />
-        <div className='grid grid-cols-3 md:grid-cols-5 gap-6 md:gap-10 items-center max-w-3xl'>
-          {collaboratorCards}
-        </div>
+        <CollaboratorGrid collaborators={allCollaborators} />
       </div>
     </div>
   );
