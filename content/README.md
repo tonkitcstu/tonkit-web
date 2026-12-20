@@ -115,8 +115,3 @@ No body.
 communityImages:                 # photos in the community carousel, in order
   - /images/community/img-4957.jpg
 ```
-
-## `legacy-ids.json`
-
-Maps the old Strapi numeric URLs (e.g. `/projects/84`) to the new file names, so
-old links redirect. You don't need to edit it for new content.

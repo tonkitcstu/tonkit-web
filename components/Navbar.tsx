@@ -6,6 +6,7 @@ import NavbarLink from './NavbarLink';
 import SideNavbarLink from './SideNavbarLink';
 import Image from 'next/image';
 import { useState } from 'react';
+import { withBasePath } from '@/lib/base-path';
 
 function MenuIcon() {
   return (
@@ -43,7 +44,7 @@ function TonkitIcon() {
     <Link href='/'>
       <Image
         className='flex items-center'
-        src='/images/icon.svg'
+        src={withBasePath('/images/icon.svg')}
         alt='@tonkit'
         width={58}
         height={58}

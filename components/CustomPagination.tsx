@@ -1,5 +1,3 @@
-'use client';
-
 import {
   Pagination,
   PaginationContent,
@@ -10,7 +8,12 @@ import {
   PaginationPrevious,
 } from '@/components/ui/pagination';
 
-import { usePathname, useSearchParams } from 'next/navigation';
+import { withBasePath } from '@/lib/base-path';
+
+/** URL of a list page: /projects for page 1, /projects/page/2/ after that. */
+export function pageHref(route: string, page: number) {
+  return page <= 1 ? `${route}/` : `${route}/page/${page}/`;
+}
 
 interface CustomPaginationButtonProps {
   direction: 'left' | 'right';
@@ -50,20 +53,18 @@ const CustomPaginationButton: React.FunctionComponent<
 interface CustomPaginationProps {
   currentPage: number;
   pageCount: number;
+  /** List route, e.g. "/projects". */
+  route: string;
 }
 
 function CustomPagination({
   currentPage,
   pageCount,
+  route,
 }: Readonly<CustomPaginationProps>) {
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
-
-  const createPageURL = (pageNumber: number | string) => {
-    const params = new URLSearchParams(searchParams);
-    params.set('page', pageNumber.toString());
-    return `${pathname}?${params.toString()}`;
-  };
+  // Pagination renders plain <a> tags, so the base path is added here.
+  const createPageURL = (pageNumber: number) =>
+    withBasePath(pageHref(route, Math.min(Math.max(1, pageNumber), pageCount)));
 
   const links = [];
   for (let p = 1; p <= pageCount; p++) {

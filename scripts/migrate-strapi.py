@@ -328,11 +328,4 @@ for c in entries(lambda u: '/api/communityimages' in u)[0]['data']:
                                  src_dir=CMS_UPLOADS))
 write_md(os.path.join(CONTENT, 'home.md'), {'communityImages': community})
 
-# ---------------------------------------------------------------- legacy URL map
-legacy = {
-    'members': {str(i): s for i, s in member_slugs.items()},
-    'projects': {str(i): s for i, s in PROJECT_SLUGS.items()},
-    'blogs': {'13': 'lab-meeting'},
-}
-json.dump(legacy, open(os.path.join(CONTENT, 'legacy-ids.json'), 'w'), indent=2)
 print('\n'.join(report) or 'ok')
