@@ -4,26 +4,9 @@ import EmptyState from '@/components/EmptyState';
 import { toUpdateDateString } from '@/lib/utils';
 import { Suspense } from 'react';
 import Loader from '@/components/Loader';
-import * as qs from 'qs';
-import { find, BlogAPI } from '../../strapi/api';
-import { Blog } from '../../strapi/response';
+import { getBlogs, paginate } from '@/lib/content';
 
-
-function blogQuery(queryString: string, currentPage: number): string {
-  const pageSize = 9;
-  const query = qs.stringify({
-    sort: ['updatedAt:desc'],
-    populate: '*',
-    filters: {
-      $or: [
-        { name: { $containsi: queryString } },
-        { shortDescription: { $containsi: queryString } },
-      ],
-    },
-    pagination: { pageSize, page: currentPage },
-  });
-  return query;
-}
+const PAGE_SIZE = 9;
 
 interface SearchParamsProps {
   searchParams?: {
@@ -32,20 +15,11 @@ interface SearchParamsProps {
   };
 }
 
-const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
+const BlogPage = ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
-  let blogs: Awaited<ReturnType<typeof find<Blog>>> = { data: [], meta: undefined };
-  try {
-    blogs = await find<Blog>({
-      path: BlogAPI.path,
-      queryString: blogQuery(query, currentPage),
-      tags: [BlogAPI.validateTag],
-    });
-  } catch {
-    // Strapi not available — mock data shown below
-  }
+  const blogs = paginate(getBlogs(query), currentPage, PAGE_SIZE);
 
   return (
     <div
@@ -65,20 +39,16 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
           </p>
 
           {/* Grid */}
-          {(blogs.data?.length ?? 0) > 0 ? (
+          {blogs.items.length > 0 ? (
             <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16'>
-              {blogs.data?.map((blog: Blog) => (
+              {blogs.items.map((blog) => (
                 <BlogPreviewCard
-                  key={blog.id}
+                  key={blog.slug}
                   name={blog.name}
                   shortDescription={blog.shortDescription}
-                  imageSrc={
-                    blog.coverImage
-                      ? process.env.BACKEND_URL + blog.coverImage.url
-                      : ''
-                  }
-                  updatedDate={toUpdateDateString(blog.updatedAt ?? '')}
-                  href={'/blogs/' + blog.id}
+                  imageSrc={blog.cover ?? ''}
+                  updatedDate={toUpdateDateString(blog.date.toISOString())}
+                  href={'/blogs/' + blog.slug}
                 />
               ))}
             </div>
@@ -91,11 +61,11 @@ const BlogPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
           )}
 
           {/* Pagination */}
-          {(blogs.data?.length ?? 0) > 0 && blogs.meta && (
+          {blogs.items.length > 0 && (
             <div className='flex justify-center'>
               <CustomPagination
-                currentPage={blogs.meta.pagination.page}
-                pageCount={blogs.meta.pagination.pageCount}
+                currentPage={blogs.page}
+                pageCount={blogs.pageCount}
               />
             </div>
           )}

@@ -1,35 +1,11 @@
 import CustomPagination from '@/components/CustomPagination';
-import PublicationPreviewCard, {
-  PubilcationAuthor,
-} from '@/components/PublicationPreviewCard';
+import PublicationPreviewCard from '@/components/PublicationPreviewCard';
 import EmptyState from '@/components/EmptyState';
-import * as qs from 'qs';
-import { ReactElement, Suspense } from 'react';
+import { Suspense } from 'react';
 import Loader from '@/components/Loader';
-import { Publication } from '../../strapi/response';
-import { PublicationAPI, find } from '../../strapi/api';
+import { getPublications, paginate } from '@/lib/content';
 
-function publicationQuery(queryString: string, currentPage: number) {
-  const pageSize = 8;
-  const query = qs.stringify({
-    sort: ['updatedAt:desc'],
-    fields: ['name', 'href', 'abstract', 'publishedIn'],
-    filters: {
-      $or: [
-        { name: { $containsi: queryString } },
-        { abstract: { $containsi: queryString } },
-      ],
-    },
-    populate: {
-      authors: { fields: ['firstName', 'lastName', 'href'] },
-    },
-    pagination: {
-      pageSize: pageSize,
-      page: currentPage,
-    },
-  });
-  return query;
-}
+const PAGE_SIZE = 8;
 
 interface SearchParamsProps {
   searchParams?: {
@@ -38,49 +14,28 @@ interface SearchParamsProps {
   };
 }
 
-const PublicationPage = async ({
+const PublicationPage = ({
   searchParams,
 }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
-  let publications: Awaited<ReturnType<typeof find<Publication>>> = {
-    data: [],
-    meta: undefined,
-  };
-  try {
-    publications = await find<Publication>({
-      path: PublicationAPI.path,
-      queryString: publicationQuery(query, currentPage),
-      tags: [PublicationAPI.validateTag],
-    });
-  } catch {
-    // Strapi not available — mock data shown below
-  }
+  const publications = paginate(getPublications(query), currentPage, PAGE_SIZE);
 
-  const publicationPreviewCards: ReactElement[] = [];
-
-  publications.data?.forEach(function (publication: Publication) {
-    const authors: PubilcationAuthor[] = [];
-    publication.authors?.forEach(function (author: PubilcationAuthor) {
-      authors.push({
-        firstName: author.firstName ?? '',
-        lastName: author.lastName ?? '',
+  const publicationPreviewCards = publications.items.map((publication) => (
+    <PublicationPreviewCard
+      key={publication.slug}
+      name={publication.name}
+      abstract={publication.body}
+      publishedIn={publication.publishedIn ?? ''}
+      href={publication.href ?? ''}
+      authors={publication.authors.map((author) => ({
+        firstName: author.firstName,
+        lastName: author.lastName,
         href: author.href ?? '',
-      });
-    });
-
-    publicationPreviewCards.push(
-      <PublicationPreviewCard
-        key={publication.id}
-        name={publication.name}
-        abstract={publication.abstract}
-        publishedIn={publication.publishedIn}
-        href={publication.href}
-        authors={authors}
-      />
-    );
-  });
+      }))}
+    />
+  ));
 
   return (
     <div
@@ -115,11 +70,11 @@ const PublicationPage = async ({
           )}
 
           {/* Pagination */}
-          {(publications.data?.length ?? 0) > 0 && publications.meta && (
+          {publications.items.length > 0 && (
             <div className='flex justify-center'>
               <CustomPagination
-                currentPage={publications.meta.pagination.page}
-                pageCount={publications.meta.pagination.pageCount}
+                currentPage={publications.page}
+                pageCount={publications.pageCount}
               />
             </div>
           )}

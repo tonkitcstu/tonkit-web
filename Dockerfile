@@ -40,6 +40,8 @@ RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
 COPY --from=builder /app/public ./public
+# Markdown content is read at request time by the paginated list pages.
+COPY --from=builder /app/content ./content
 
 RUN mkdir .next
 RUN chown nextjs:nodejs .next

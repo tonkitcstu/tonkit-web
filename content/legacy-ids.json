@@ -1,0 +1,38 @@
+{
+  "members": {
+    "11": "sutima-sutima",
+    "14": "peemapat-podsoonthorn",
+    "20": "titaree-jumnongnusorn",
+    "26": "chayanon-khanrit",
+    "30": "wirakarn-ponpraserd",
+    "32": "thitiwan-sirivadhanakul",
+    "34": "krittika-lertsawat",
+    "44": "sutthida-patimakornpong",
+    "22": "supawit-tangpanithandee",
+    "36": "jarunchai-srisawat",
+    "56": "pamica-srimora",
+    "65": "wanida-putthividhya",
+    "66": "prapaporn-rattanatamrong",
+    "67": "thapana-boonchoo",
+    "68": "praphon-khaosaard",
+    "70": "danaidech-ardsamai",
+    "53": "tanapon-tachaannatakit",
+    "38": "pakaphorn-vitayavijit"
+  },
+  "projects": {
+    "84": "aircraft-noise-calculator",
+    "71": "digital-twin-visualization-sage2",
+    "78": "digital-twins-prototype-cstu-building",
+    "20": "jupyterhub-collaborative-learning-environment",
+    "22": "federated-learning-eeg-eye-state",
+    "80": "web-based-issue-reporting-system",
+    "24": "thai-fake-news-naive-bayes",
+    "87": "noise-map",
+    "74": "decision-making-digital-twins-display-environments",
+    "82": "noise-field-recorder-data-management",
+    "83": "sentiment-analysis"
+  },
+  "blogs": {
+    "13": "lab-meeting"
+  }
+}

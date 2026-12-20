@@ -1,72 +1,16 @@
 import CollaboratorGrid from '@/components/CollaboratorGrid';
-import * as qs from 'qs';
 import { Suspense } from 'react';
 import Loader from '@/components/Loader';
-import { find, CollaboratorAPI, CommunityImageAPI } from '../strapi/api';
-import { Collaborator, CommunityImage } from '../strapi/response';
+import { getCollaborators, getHome } from '@/lib/content';
 
-
-function communityImageQuery() {
-  return qs.stringify({
-    populate: { image: { fields: ['url'] } },
-  });
-}
-
-function collaboratorQuery() {
-  const query = qs.stringify({
-    sort: ['updatedAt:desc'],
-    fields: ['name', 'href'],
-    populate: {
-      profileImage: {
-        fields: ['url'],
-      },
-    },
-  });
-  return query;
-}
-
-const Home = async () => {
-  const allCollaborators: {
-    id: string;
-    name: string;
-    href: string;
-    profileImageSrc: string;
-  }[] = [];
-  let communityImages: string[] = [];
-
-  try {
-    const [collaborators, communityImagesRes] = await Promise.all([
-      find<Collaborator>({
-        path: CollaboratorAPI.path,
-        queryString: collaboratorQuery(),
-        tags: [CollaboratorAPI.validateTag],
-      }),
-      find<CommunityImage>({
-        path: CommunityImageAPI.path,
-        queryString: communityImageQuery(),
-        tags: [CommunityImageAPI.validateTag],
-      }),
-    ]);
-
-    collaborators.data?.forEach(function (collaborator) {
-      allCollaborators.push({
-        id: `strapi-${collaborator.id}`,
-        name: collaborator.name,
-        href: collaborator.href ?? '',
-        profileImageSrc: collaborator.profileImage
-          ? process.env.BACKEND_URL + collaborator.profileImage.url
-          : '',
-      });
-    });
-
-    if ((communityImagesRes.data?.length ?? 0) > 0) {
-      communityImages = communityImagesRes.data!.map(
-        (item) => process.env.BACKEND_URL + item.image.url
-      );
-    }
-  } catch {
-    // Strapi unavailable
-  }
+const Home = () => {
+  const allCollaborators = getCollaborators().map((c) => ({
+    id: c.slug,
+    name: c.name,
+    href: c.href ?? '',
+    profileImageSrc: c.image ?? '',
+  }));
+  const communityImages = getHome().communityImages;
 
   return (
     <div className='flex flex-col items-center'>

@@ -1,51 +1,12 @@
 import CustomPagination from '@/components/CustomPagination';
 import EmptyState from '@/components/EmptyState';
-import ProjectPreviewCard, {
-  Tag as CardTag,
-  Contributor as CardContributor,
-  Collaborator as CardCollaborator,
-} from '@/components/ProjectPreviewCard';
-import * as qs from 'qs';
+import ProjectPreviewCard from '@/components/ProjectPreviewCard';
 import { toUpdateDateString } from '@/lib/utils';
-import { ReactElement, Suspense } from 'react';
+import { Suspense } from 'react';
 import Loader from '@/components/Loader';
-import {
-  Project,
-  Tag as ProjectTag,
-  Member as ProjectContributor,
-  Collaborator as ProjectCollaborator,
-} from '../../strapi/response';
-import { ProjectAPI, find } from '../../strapi/api';
+import { getProjects, paginate, toProjectCard } from '@/lib/content';
 
-
-function projectQuery(queryString: string, currentPage: number) {
-  const pageSize = 9;
-  const query = qs.stringify({
-    sort: ['updatedAt:desc'],
-    fields: ['name', 'shortDescription', 'updatedAt'],
-    populate: {
-      contributors: {
-        fields: ['firstName', 'lastName'],
-        populate: { profileImage: { fields: ['url'] } },
-      },
-      collaborators: {
-        fields: ['name', 'href'],
-        populate: { profileImage: { fields: ['url'] } },
-      },
-      tags: {
-        fields: ['name'],
-      },
-    },
-    filters: {
-      $or: [{ name: { $containsi: queryString } }],
-    },
-    pagination: {
-      pageSize: pageSize,
-      page: currentPage,
-    },
-  });
-  return query;
-}
+const PAGE_SIZE = 9;
 
 interface SearchParamsProps {
   searchParams?: {
@@ -54,74 +15,22 @@ interface SearchParamsProps {
   };
 }
 
-const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
+const ProjectPage = ({ searchParams }: Readonly<SearchParamsProps>) => {
   const query = searchParams?.query ?? '';
   const currentPage = Number(searchParams?.page) || 1;
 
-  let projects: Awaited<ReturnType<typeof find<Project>>> = {
-    data: [],
-    meta: undefined,
-  };
-  try {
-    projects = await find<Project>({
-      path: ProjectAPI.path,
-      queryString: projectQuery(query, currentPage),
-      tags: [ProjectAPI.validateTag],
-    });
-  } catch {
-    // Strapi not available — mock data shown below
-  }
+  const projects = paginate(getProjects(query), currentPage, PAGE_SIZE);
 
-  const projectPreviewCards: ReactElement[] = [];
-
-  projects.data?.forEach(function (project) {
-      const tags: CardTag[] = [];
-      if (project.tags != null) {
-        project.tags?.forEach((tag: ProjectTag) => {
-          tags.push({ name: tag.name });
-        });
-      }
-
-      const contributors: CardContributor[] = [];
-      if (project.contributors != null) {
-        project.contributors?.forEach((contributor: ProjectContributor) => {
-          contributors.push({
-            firstName: contributor.firstName,
-            lastName: contributor.lastName,
-            profileImageSrc: contributor.profileImage
-              ? process.env.BACKEND_URL + contributor.profileImage.url
-              : '',
-            href: `/members/${contributor.id}/projects`,
-          });
-        });
-      }
-
-      const collaborators: CardCollaborator[] = [];
-      if (project.collaborators != null) {
-        project.collaborators?.forEach((collaborator: ProjectCollaborator) => {
-          collaborators.push({
-            name: collaborator.name,
-            profileImageSrc: collaborator.profileImage
-              ? process.env.BACKEND_URL + collaborator.profileImage.url
-              : '',
-            href: collaborator.href,
-          });
-        });
-      }
-
-      projectPreviewCards.push(
-        <ProjectPreviewCard
-          key={project.id}
-          name={project.name}
-          shortDescription={project.shortDescription}
-          updatedDate={toUpdateDateString(project.updatedAt ?? '')}
-          href={'/projects/' + project.id}
-          tags={tags}
-          contributors={contributors}
-          collaborators={collaborators}
-        />
-      );
-    });
+  const projectPreviewCards = projects.items.map((project) => {
+    const card = toProjectCard(project);
+    return (
+      <ProjectPreviewCard
+        key={project.slug}
+        {...card}
+        updatedDate={toUpdateDateString(card.date.toISOString())}
+      />
+    );
+  });
 
   return (
     <div
@@ -153,11 +62,11 @@ const ProjectPage = async ({ searchParams }: Readonly<SearchParamsProps>) => {
           )}
 
           {/* Pagination */}
-          {(projects.data?.length ?? 0) > 0 && projects.meta && (
+          {projects.items.length > 0 && (
             <div className='flex justify-center'>
               <CustomPagination
-                currentPage={projects.meta.pagination.page}
-                pageCount={projects.meta.pagination.pageCount}
+                currentPage={projects.page}
+                pageCount={projects.pageCount}
               />
             </div>
           )}
