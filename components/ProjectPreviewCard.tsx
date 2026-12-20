@@ -1,16 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
-import CustomAvatar from './CustomAvatar';
+import { ArrowRight } from 'lucide-react';
 
 export interface Tag {
   name: string;
@@ -37,108 +27,99 @@ interface ProjectPreviewCardProps {
   contributors: Contributor[];
   collaborators: Collaborator[];
   tags: Tag[];
+  imageSrc?: string;
 }
 
-function contributorComponents(contributors: Contributor[]) {
-  const components = [];
-  for (let i = 0; i < contributors.length; i++) {
-    components.push(
-      <CustomAvatar
-        firstName={contributors[i].firstName}
-        lastName={contributors[i].lastName}
-        profileImageSrc={contributors[i].profileImageSrc}
-        href={contributors[i].href}
-      />
-    );
-  }
-  return components;
-}
+const ProjectPreviewCard: React.FunctionComponent<ProjectPreviewCardProps> = (
+  props
+) => {
+  const avatars = props.contributors.slice(0, 4);
 
-function collaboratorComponents(collaborators: Collaborator[]) {
-  const components = [];
-  for (let i = 0; i < collaborators.length; i++) {
-    components.push(
-      <CustomAvatar
-        firstName={collaborators[i].name}
-        lastName=''
-        profileImageSrc={collaborators[i].profileImageSrc}
-        href={collaborators[i].href}
-      />
-    );
-  }
-  return components;
-}
-
-function tagComponents(tags: Tag[]) {
-  const components = [];
-  for (let i = 0; i < tags.length; i++) {
-    components.push(
-      <Badge
-        variant='outline'
-        className='text-sm font-normal border-0 text-white bg-blue-500'
-      >
-        {tags[i].name}
-      </Badge>
-    );
-  }
-  return components;
-}
-
-// TODO handle too many tags
-const HorizontalPreviewCard: React.FunctionComponent<
-  ProjectPreviewCardProps
-> = (props) => {
-  const contributors = contributorComponents(props.contributors);
-  const collaborators = collaboratorComponents(props.collaborators);
   return (
-    <Card className='text-black shadow-md'>
-      <CardHeader>
-        <Link href={props.href}>
-          <CardTitle className='text-xl md:text-2xl font-normal hover:underline underline-offset-4'>
-            {props.name}
-          </CardTitle>
-        </Link>
-        <CardDescription className='text-black text-md md:text-lg font-light'>
+    <Link
+      href={props.href}
+      className='group flex flex-col bg-white rounded-[14px] overflow-hidden shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.1),0px_4px_6px_-4px_rgba(0,0,0,0.1)] hover:shadow-xl transition-shadow'
+    >
+      {/* Cover image */}
+      <div className='relative h-[176px] w-full shrink-0'>
+        {props.imageSrc ? (
+          <Image
+            src={props.imageSrc}
+            alt={props.name}
+            fill
+            className='object-cover'
+          />
+        ) : (
+          <div className='absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200' />
+        )}
+      </div>
+
+      {/* Content */}
+      <div className='flex flex-col p-5 flex-1'>
+        {/* Title */}
+        <h3 className='text-lg font-bold leading-7 text-[#101828] mb-2 line-clamp-2'>
+          {props.name}
+        </h3>
+
+        {/* Description */}
+        <p className='text-sm leading-[22.75px] text-[#4a5565] line-clamp-2 mb-3'>
           {props.shortDescription}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ul className='flex flex-wrap gap-2'>{tagComponents(props.tags)}</ul>
-      </CardContent>
-      <CardFooter>
-        <div className='flex flex-col'>
-          <div className='flex flex-wrap gap-2 md:gap-4'>
-            <div className='flex items-center space-x-4'>
-              {contributors.length > 0 ? (
-                <div>
-                  <Label className='text-sm font-normal'>Contributors</Label>
-                  <ul className='flex gap-1 ps-1'>{contributors}</ul>
-                </div>
-              ) : (
-                <></>
-              )}
-            </div>
-            <div className='flex items-center space-x-4'>
-              {collaborators.length > 0 ? (
-                <div>
-                  <Label className='text-sm font-normal'>Collaborators</Label>
-                  <ul className='flex gap-1 ps-1'>{collaborators}</ul>
-                </div>
-              ) : (
-                <></>
-              )}
-            </div>
-          </div>
-          <Link
-            href={props.href}
-            className='mt-10 text-blue-800 hover:text-blue-600 no-underline hover:underline underline-offset-4 decoration-blue-600'
-          >
-            Read more
-          </Link>
+        </p>
+
+        {/* Tags */}
+        <div className='flex flex-wrap gap-1.5 mb-auto'>
+          {props.tags.map((tag, i) => (
+            <span
+              key={i}
+              className='bg-[#ecfeff] text-[#0092b8] text-xs font-medium px-2.5 py-0.5 rounded-full'
+            >
+              {tag.name}
+            </span>
+          ))}
         </div>
-      </CardFooter>
-    </Card>
+
+        {/* Footer row */}
+        <div className='flex items-center justify-between mt-4 pt-3 border-t border-[#f3f4f6]'>
+          {/* Stacked contributor avatars */}
+          <div className='flex items-center gap-2'>
+            {avatars.length > 0 && (
+              <div className='flex'>
+                {avatars.map((contributor, i) => (
+                  <div
+                    key={i}
+                    className='relative w-6 h-6 rounded-full border-[1.8px] border-white overflow-hidden bg-gray-200'
+                    style={{ marginLeft: i === 0 ? 0 : -8, zIndex: i }}
+                  >
+                    {contributor.profileImageSrc ? (
+                      <Image
+                        src={contributor.profileImageSrc}
+                        alt={`${contributor.firstName} ${contributor.lastName}`}
+                        fill
+                        className='object-cover'
+                      />
+                    ) : (
+                      <div className='w-full h-full bg-gradient-to-br from-[#a2f4fd] to-[#8ec5ff]' />
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+            {props.contributors.length > 0 && (
+              <span className='text-xs text-[#6a7282]'>
+                {props.contributors.length}
+              </span>
+            )}
+          </div>
+
+          {/* View link */}
+          <div className='flex items-center gap-1 text-xs font-medium text-[#0092b8]'>
+            View
+            <ArrowRight className='w-3 h-3' />
+          </div>
+        </div>
+      </div>
+    </Link>
   );
 };
 
-export default HorizontalPreviewCard;
+export default ProjectPreviewCard;

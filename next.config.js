@@ -1,4 +1,10 @@
 /** @type {import('next').NextConfig} */
+
+// The site is a static export served by GitHub Pages. On a project page
+// (tonkitcstu.github.io/tonkit-web) everything lives under /tonkit-web;
+// on a custom domain, build with NEXT_PUBLIC_BASE_PATH unset.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 const nextConfig = {
   eslint: {
     dirs: ['./'],
@@ -6,16 +12,13 @@ const nextConfig = {
   typescript: {
     tsconfigPath: './tsconfig.json',
   },
-  output: 'standalone',
+  output: 'export',
+  basePath,
+  // Emit /projects/index.html etc., which static hosts serve at /projects/.
+  trailingSlash: true,
   images: {
-    domains: [`${process.env.BACKEND_HOST}`],
-    remotePatterns: [
-      {
-        protocol: `${process.env.BACKEND_SCHEME}`,
-        hostname: `${process.env.BACKEND_HOST}`,
-        port: `${process.env.BACKEND_PORT}`,
-      },
-    ],
+    // No image optimization server on static hosting.
+    unoptimized: true,
   },
 };
 
