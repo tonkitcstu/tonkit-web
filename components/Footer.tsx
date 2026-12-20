@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { withBasePath } from '@/lib/base-path';
 
 const Footer = () => {
   return (
@@ -10,7 +11,7 @@ const Footer = () => {
           <div className='flex flex-col gap-3'>
             <Link href='/'>
               <Image
-                src='/images/icon.svg'
+                src={withBasePath('/images/icon.svg')}
                 alt='TONKIT'
                 width={48}
                 height={48}
@@ -38,7 +39,7 @@ const Footer = () => {
               href='https://github.com/tonkitcstu'
               className='flex items-center gap-2 text-sm text-black-500 hover:text-black transition-colors w-fit'
             >
-              <Image src='/images/github.svg' alt='GitHub' width={18} height={18} />
+              <Image src={withBasePath('/images/github.svg')} alt='GitHub' width={18} height={18} />
               GitHub
             </Link>
           </div>

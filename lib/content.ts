@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { z } from 'zod';
+import { withBasePath } from './base-path';
 
 /**
  * Markdown content layer.
@@ -55,6 +56,9 @@ const optionalString = z
   .string()
   .nullish()
   .transform((v) => (v ? v : undefined));
+
+/** A path under /public; returned with the site's base path applied. */
+const assetPath = optionalString.transform((v) => withBasePath(v));
 
 const stringList = z
   .array(z.string())
@@ -132,7 +136,7 @@ const memberSchema = z.object({
   /** Sort order within the group, lowest first. */
   order: z.number().default(999),
   /** Path under /public, e.g. /images/members/jane-doe.jpg */
-  image: optionalString,
+  image: assetPath,
   email: optionalString,
   github: optionalString,
   researchInterests: stringList,
@@ -185,7 +189,7 @@ const collaboratorSchema = z.object({
   name: z.string(),
   href: optionalString,
   /** Logo, path under /public. */
-  image: optionalString,
+  image: assetPath,
   /** Position on the home page, lowest first. */
   order: z.number().default(999),
 });
@@ -319,7 +323,7 @@ const blogSchema = z.object({
   shortDescription: z.string(),
   date: z.coerce.date(),
   /** Cover image for the list card, path under /public. */
-  cover: optionalString,
+  cover: assetPath,
   /** Member slugs. */
   authors: stringList,
 });
@@ -351,7 +355,7 @@ export function getBlog(slug: string): Blog | undefined {
 
 const homeSchema = z.object({
   /** Photos in the community carousel, in order. Paths under /public. */
-  communityImages: stringList,
+  communityImages: stringList.transform((list) => list.map(withBasePath)),
 });
 
 export function getHome() {

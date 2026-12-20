@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { cn } from '@/lib/utils';
+import { withBasePath } from '@/lib/base-path';
 
 /**
  * Renders markdown with no wrapper element, so it can be dropped into an
@@ -13,6 +14,8 @@ export function MarkdownBody({ children }: { children: string }) {
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
+        // eslint-disable-next-line @next/next/no-img-element
+        img: ({ src, alt }) => <img src={withBasePath(src)} alt={alt ?? ''} />,
         a: ({ href = '', children }) =>
           href.startsWith('/') ? (
             <Link href={href}>{children}</Link>

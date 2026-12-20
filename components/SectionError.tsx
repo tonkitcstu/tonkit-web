@@ -1,11 +1,12 @@
 'use client';
 import Image from 'next/image';
+import { withBasePath } from '@/lib/base-path';
 
 export default function SectionError({ name }: { name: string }) {
   return (
     <div className='w-full text-center  p-10'>
       <Image
-        src={'/images/icon-disabled.svg'}
+        src={withBasePath('/images/icon-disabled.svg')}
         alt='icon-error'
         width={92}
         height={75}

@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 
-// Old Strapi numeric IDs -> content slugs, so links to the previous site keep working.
-const legacyIds = require('./content/legacy-ids.json');
+// The site is a static export served by GitHub Pages. On a project page
+// (tonkitcstu.github.io/tonkit-web) everything lives under /tonkit-web;
+// on a custom domain, build with NEXT_PUBLIC_BASE_PATH unset.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const nextConfig = {
   eslint: {
@@ -10,28 +12,13 @@ const nextConfig = {
   typescript: {
     tsconfigPath: './tsconfig.json',
   },
-  output: 'standalone',
-  async redirects() {
-    const legacy = Object.entries(legacyIds).flatMap(([collection, ids]) =>
-      Object.entries(ids).map(([id, slug]) => ({
-        // Member pages used to live under /members/:id/projects|publications.
-        source:
-          collection === 'members'
-            ? `/members/${id}/:tab(projects|publications)?`
-            : `/${collection}/${id}`,
-        destination: `/${collection}/${slug}`,
-        permanent: true,
-      }))
-    );
-    return [
-      ...legacy,
-      // Member pages used to be split into tabs; they are now one page.
-      {
-        source: '/members/:slug/:tab(projects|publications)',
-        destination: '/members/:slug',
-        permanent: true,
-      },
-    ];
+  output: 'export',
+  basePath,
+  // Emit /projects/index.html etc., which static hosts serve at /projects/.
+  trailingSlash: true,
+  images: {
+    // No image optimization server on static hosting.
+    unoptimized: true,
   },
 };
 
